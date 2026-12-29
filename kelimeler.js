@@ -1,0 +1,25 @@
+// İleride "Kitaplar", "Nesneler" gibi yeni havuzları aynı yapıya ekleyebilirsin.
+export const KELIME_HAVUZLARI = {
+  "Türk Yemekleri": [
+    "İskender", "Adana Kebap", "Urfa Kebap", "Lahmacun", "Kuşbaşılı Pide",
+    "Kıymalı Pide", "Kaşarlı Pide", "Mantı", "Karnıyarık", "İmam Bayıldı",
+    "Kuru Fasulye", "Nohut Yemeği", "Mercimek Çorbası", "Tarhana Çorbası", "Ezogelin Çorbası",
+    "Yayla Çorbası", "İşkembe Çorbası", "Kelle Paça", "Tavuk Suyu Çorbası", "Yaprak Sarma",
+    "Biber Dolması", "Lahana Sarması", "Hünkar Beğendi", "Tas Kebabı", "Orman Kebabı",
+    "Cağ Kebabı", "Beyti Kebap", "Patlıcan Kebabı", "Ali Nazik", "Çökertme Kebabı",
+    "Testi Kebabı", "Kokoreç", "Midye Dolma", "Çiğ Köfte", "İçli Köfte",
+    "İnegöl Köfte", "Tekirdağ Köftesi", "İzmir Köfte", "Akçaabat Köftesi", "Kadınbudu Köfte",
+    "Sulu Köfte", "Döner", "Arnavut Ciğeri", "Tantuni", "Kumpir",
+    "Islak Hamburger", "Balık Ekmek", "Hamsi Tava", "Hamsili Pilav", "Mücver",
+    "Menemen", "Sucuklu Yumurta", "Mıhlama", "Gözleme", "Su Böreği",
+    "Sigara Böreği", "Tepsi Böreği", "Çiğ Börek", "Pişi", "Simit",
+    "Poğaça", "Açma", "Boyoz", "Katmer", "Bazlama",
+    "Pirinç Pilavı", "Bulgur Pilavı", "Taze Fasulye", "Ispanak Yemeği", "Türlü",
+    "Güveç", "Kısır", "Mercimek Köftesi", "Haydari", "Cacık",
+    "Humus", "Piyaz", "Şakşuka", "Turşu", "Baklava",
+    "Künefe", "Sütlaç", "Kazandibi", "Tavukgöğsü", "Güllaç",
+    "Aşure", "Lokma", "Tulumba Tatlısı", "Revani", "Şekerpare",
+    "İrmik Helvası", "Un Helvası", "Kemalpaşa Tatlısı", "Trileçe", "Kabak Tatlısı",
+    "Ayva Tatlısı", "Höşmerim", "Pişmaniye", "Lokum", "Cezerye",
+  ],
+};

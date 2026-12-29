@@ -65,19 +65,31 @@
 
     <!-- ALT ALAN: Masa ve Defter Yeri -->
     <div class="masa-alani">
-      <div class="defter-kabugu">
-        <div class="defter-sayfa sol-sayfa">
-          <div class="defter-baslik">Kelime Defteri</div>
-          <p id="defter-bilgi" class="defter-yer-tutucu">
-            2. adımda buraya 40 / 60 / 80 kelimelik sayfa sistemi ve ofset uçlu kalem-silgi katmanı gelecek.
-          </p>
+      <div class="defter-arac-cubugu" role="toolbar" aria-label="Defter araçları">
+        <div class="arac-grup">
+          <button id="btn-arac-kalem" class="btn-arac aktif" type="button">Kalem</button>
+          <button id="btn-arac-silgi" class="btn-arac" type="button">Silgi</button>
         </div>
-        <div class="defter-sayfa sag-sayfa">
-          <div class="defter-baslik">Sayfa 2</div>
-          <p class="defter-yer-tutucu">
-            Bilgisayarda iki sayfa yan yana görünür; telefonda tek sayfa olarak açılır.
-          </p>
+
+        <div class="arac-grup renk-grubu" aria-label="Kalem rengi">
+          <button class="btn-renk secili" type="button" data-renk="#1f2937" style="--renk:#1f2937" aria-label="Siyah"></button>
+          <button class="btn-renk" type="button" data-renk="#c84b31" style="--renk:#c84b31" aria-label="Kırmızı"></button>
+          <button class="btn-renk" type="button" data-renk="#2563eb" style="--renk:#2563eb" aria-label="Mavi"></button>
         </div>
+
+        <div class="arac-grup">
+          <button id="btn-ofset-toggle" class="btn-arac aktif" type="button" title="Telefonda parmağın ucu örtmemesi için çizgiyi biraz yukarıdan çizer">Ofset: Açık</button>
+          <button id="btn-defter-geri-al" class="btn-arac" type="button">Geri Al</button>
+          <button id="btn-defter-temizle" class="btn-arac" type="button">Temizle</button>
+        </div>
+      </div>
+
+      <div id="defter-kabugu" class="defter-kabugu"></div>
+
+      <div class="defter-sayfa-cubugu">
+        <button id="btn-sayfa-onceki" class="btn btn-kucuk" type="button">← Önceki</button>
+        <span id="defter-sayfa-gostergesi" class="sayfa-gostergesi">Sayfa 1 / 2</span>
+        <button id="btn-sayfa-sonraki" class="btn btn-kucuk" type="button">Sonraki →</button>
       </div>
     </div>
   </section>
