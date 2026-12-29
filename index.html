@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ben Kimim?</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 1) ANA EKRAN -->
+  <main id="ekran-ana" class="ekran aktif">
+    <div class="ana-kart">
+      <button id="btn-nasil-oynanir" class="btn-ikon sag-ust" type="button" aria-label="Nasıl Oynanır">?</button>
+
+      <div class="logo-alani">
+        <h1>Ben Kimim?</h1>
+        <p class="alt-baslik">Arkadaşlarla ve aileyle masada hızlı tahmin oyunu</p>
+      </div>
+
+      <div class="ana-butonlar">
+        <button id="btn-oda-kur-ac" class="btn btn-ana" type="button">Oda Kur</button>
+        <button id="btn-oda-katil-ac" class="btn btn-ikincil" type="button">Odaya Katıl</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 2) BEKLEME ODASI (LOBİ) -->
+  <section id="ekran-lobi" class="ekran">
+    <div class="lobi-kart">
+      <header class="lobi-ust">
+        <div>
+          <span class="etiket">Oda Kodu</span>
+          <div class="kod-satiri">
+            <strong id="lobi-oda-kodu">----</strong>
+            <button id="btn-kodu-kopyala" class="btn btn-kucuk" type="button">Kopyala</button>
+          </div>
+        </div>
+        <div id="lobi-ayar-ozeti" class="ayar-ozeti"></div>
+      </header>
+
+      <div class="lobi-liste-baslik">Oyuncular (Önizleme)</div>
+      <div id="lobi-oyuncu-listesi" class="lobi-oyuncular"></div>
+
+      <div class="lobi-alt-butonlar">
+        <button id="btn-lobiden-cik" class="btn btn-ikincil" type="button">Ana Ekran</button>
+        <button id="btn-oyunu-baslat" class="btn btn-ana" type="button">Oyunu Başlat</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) OYUN EKRANI (Üstte Oyuncular, Altta Masa + Defter) -->
+  <section id="ekran-oyun" class="ekran">
+    <header class="oyun-ust-cubuk">
+      <button id="btn-lobiye-don" class="btn btn-kucuk" type="button">← Lobi</button>
+      <div class="oyun-bilgi">
+        <span id="oyun-oda-etiket">Oda: ----</span>
+        <span class="ayrac">•</span>
+        <span id="oyun-kelime-etiket">Türk Yemekleri · 40 kelime</span>
+      </div>
+    </header>
+
+    <!-- ÜST ALAN: Oyuncular -->
+    <div id="oyun-oyuncular" class="oyuncular-alani"></div>
+
+    <!-- ALT ALAN: Masa ve Defter Yeri -->
+    <div class="masa-alani">
+      <div class="defter-kabugu">
+        <div class="defter-sayfa sol-sayfa">
+          <div class="defter-baslik">Kelime Defteri</div>
+          <p id="defter-bilgi" class="defter-yer-tutucu">
+            2. adımda buraya 40 / 60 / 80 kelimelik sayfa sistemi ve ofset uçlu kalem-silgi katmanı gelecek.
+          </p>
+        </div>
+        <div class="defter-sayfa sag-sayfa">
+          <div class="defter-baslik">Sayfa 2</div>
+          <p class="defter-yer-tutucu">
+            Bilgisayarda iki sayfa yan yana görünür; telefonda tek sayfa olarak açılır.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: ODA KUR -->
+  <div id="modal-oda-kur" class="modal-arka" hidden>
+    <div class="modal-kutu" role="dialog" aria-modal="true" aria-labelledby="baslik-oda-kur">
+      <div class="modal-ust">
+        <h2 id="baslik-oda-kur">Oda Kur</h2>
+        <button class="btn-kapat" type="button" data-kapat aria-label="Kapat">×</button>
+      </div>
+
+      <form id="form-oda-kur" class="modal-form" novalidate>
+        <label class="alan">
+          <span>İsim / Lakap</span>
+          <input id="kur-isim" type="text" maxlength="14" placeholder="Örn: Selin" autocomplete="off" />
+        </label>
+
+        <div class="alan">
+          <span>Karakterini Seç</span>
+          <div id="kur-avatar-listesi" class="avatar-izgara"></div>
+        </div>
+
+        <div class="ayar-ikili">
+          <label class="alan">
+            <span>Kişi Sınırı</span>
+            <select id="kur-kisi-siniri">
+              <option value="4">4 Kişi</option>
+              <option value="6" selected>6 Kişi</option>
+              <option value="8">8 Kişi</option>
+            </select>
+          </label>
+
+          <label class="alan">
+            <span>Kelime Sayısı</span>
+            <select id="kur-kelime-sayisi">
+              <option value="40" selected>40 Kelime (2 sayfa)</option>
+              <option value="60">60 Kelime (3 sayfa)</option>
+              <option value="80">80 Kelime (4 sayfa)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="alan">
+          <span>Kelime Havuzu</span>
+          <select id="kur-havuz">
+            <option value="Türk Yemekleri" selected>Türk Yemekleri</option>
+            <option value="Kitaplar" disabled>Kitaplar (yakında)</option>
+            <option value="Nesneler" disabled>Nesneler (yakında)</option>
+            <option value="Karışık" disabled>Karışık (yakında)</option>
+          </select>
+        </label>
+
+        <p id="kur-hata" class="hata-mesaji" hidden></p>
+
+        <button class="btn btn-ana tam-genislik" type="submit">Odayı Oluştur</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ODAYA KATIL -->
+  <div id="modal-oda-katil" class="modal-arka" hidden>
+    <div class="modal-kutu" role="dialog" aria-modal="true" aria-labelledby="baslik-oda-katil">
+      <div class="modal-ust">
+        <h2 id="baslik-oda-katil">Odaya Katıl</h2>
+        <button class="btn-kapat" type="button" data-kapat aria-label="Kapat">×</button>
+      </div>
+
+      <form id="form-oda-katil" class="modal-form" novalidate>
+        <label class="alan">
+          <span>Oda Kodu (4 Hane)</span>
+          <input id="katil-kod" class="kod-giris" type="text" maxlength="4" placeholder="Örn: K7M2" autocomplete="off" />
+        </label>
+
+        <label class="alan">
+          <span>İsim / Lakap</span>
+          <input id="katil-isim" type="text" maxlength="14" placeholder="Örn: Mert" autocomplete="off" />
+        </label>
+
+        <div class="alan">
+          <span>Karakterini Seç</span>
+          <div id="katil-avatar-listesi" class="avatar-izgara"></div>
+        </div>
+
+        <p id="katil-hata" class="hata-mesaji" hidden></p>
+
+        <button class="btn btn-ana tam-genislik" type="submit">Odaya Katıl</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NASIL OYNANIR -->
+  <div id="modal-bilgi" class="modal-arka" hidden>
+    <div class="modal-kutu" role="dialog" aria-modal="true" aria-labelledby="baslik-bilgi">
+      <div class="modal-ust">
+        <h2 id="baslik-bilgi">Nasıl Oynanır?</h2>
+        <button class="btn-kapat" type="button" data-kapat aria-label="Kapat">×</button>
+      </div>
+      <ol class="bilgi-listesi">
+        <li>Bir kişi <strong>Oda Kur</strong> diyerek kişi sınırını, kelime havuzunu ve kelime sayısını belirler.</li>
+        <li>Diğerleri 4 haneli kodla (veya linkle) odaya girer, lakabını yazar ve karakterini seçer.</li>
+        <li>Oyun başlayınca herkes arkadaşlarının lakabının altında yazan kelimeyi görür; kendi kelimesi <strong>???</strong> olarak gizlenir.</li>
+        <li>Alttaki defterde seçilen tüm kelimeler yer alır. Sorular sorarak eleyip kendi kelimeni bulmaya çalış!</li>
+      </ol>
+      <button class="btn btn-ikincil tam-genislik" type="button" data-kapat>Anladım</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
