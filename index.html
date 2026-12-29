@@ -64,6 +64,7 @@
         </div>
 
         <button id="btn-defter-geri-al" class="btn-arac" type="button">Geri Al</button>
+        <button id="btn-turu-bitir" class="btn-arac btn-tur-bitir" type="button" hidden>Turu Bitir</button>
       </div>
 
       <div class="oyun-bilgi">
@@ -76,13 +77,24 @@
     <!-- ÜST ALAN: Oyuncular -->
     <div id="oyun-oyuncular" class="oyuncular-alani"></div>
 
-    <!-- ALT ALAN: Aksiyon Çubuğu + Masa ve Defter -->
+    <!-- ALT ALAN: Puan + Sıra + Aksiyon Çubuğu + Defter -->
     <div class="masa-alani">
       <div class="oyun-aksiyon-cubugu">
-        <span id="oyun-ben-ozet" class="oyun-ben-ozet">Puan: 0</span>
+        <div class="oyun-durum-grubu">
+          <span id="oyun-ben-ozet" class="oyun-ben-ozet">Puan: 0</span>
+          <div id="sira-gostergesi" class="sira-gostergesi" aria-live="polite">
+            <span id="sira-etiket" class="sira-etiket">Sıra bekleniyor</span>
+            <span id="sira-sayac" class="sira-sayac">-- sn</span>
+          </div>
+        </div>
+
         <div class="oyun-aksiyon-butonlar">
-          <button id="btn-turu-bitir" class="btn btn-kucuk" type="button" hidden>Turu Bitir</button>
+          <button id="btn-sirayi-atla" class="btn btn-atla" type="button" disabled>Sırayı Atla</button>
           <button id="btn-kelime-bil" class="btn btn-bil" type="button">Kelimeyi Bil</button>
+        </div>
+
+        <div class="sira-ilerleme-iz" aria-hidden="true">
+          <div id="sira-ilerleme-cubuk" class="sira-ilerleme-cubuk"></div>
         </div>
       </div>
 
@@ -191,17 +203,27 @@
           </label>
 
           <label class="alan">
-            <span>Kelime Havuzu</span>
-            <select id="kur-havuz">
-              <option value="Türk Yemekleri" selected>Türk Yemekleri</option>
-              <option value="Kitaplar">Kitaplar</option>
-              <option value="Nesneler">Nesneler</option>
-              <option value="Hayvanlar">Hayvanlar</option>
-              <option value="Meslekler">Meslekler</option>
-              <option value="Karışık">Karışık</option>
+            <span>Sıra Süresi</span>
+            <select id="kur-sira-suresi">
+              <option value="80">80 saniye</option>
+              <option value="120" selected>120 saniye</option>
+              <option value="200">200 saniye</option>
+              <option value="300">300 saniye</option>
             </select>
           </label>
         </div>
+
+        <label class="alan">
+          <span>Kelime Havuzu</span>
+          <select id="kur-havuz">
+            <option value="Türk Yemekleri" selected>Türk Yemekleri</option>
+            <option value="Kitaplar">Kitaplar</option>
+            <option value="Nesneler">Nesneler</option>
+            <option value="Hayvanlar">Hayvanlar</option>
+            <option value="Meslekler">Meslekler</option>
+            <option value="Karışık">Karışık</option>
+          </select>
+        </label>
 
         <p id="kur-hata" class="hata-mesaji" hidden></p>
 
@@ -250,7 +272,7 @@
       </div>
 
       <div id="tahmin-secim-alani" class="tahmin-secim-alani">
-        <div id="tahmin-hak-bilgi" class="tahmin-hak-bilgi">Tek tahmin hakkın var: yanlış bilirsen bu tur 0.5 puan alırsın.</div>
+        <div id="tahmin-hak-bilgi" class="tahmin-hak-bilgi">Yanlış bilirsen bu tur 0.5 puan alırsın.</div>
         <input id="tahmin-arama" class="tahmin-arama" type="search" placeholder="Listede kelime ara..." autocomplete="off" />
         <div id="tahmin-kelime-listesi" class="tahmin-kelime-listesi"></div>
         <p id="tahmin-hata" class="hata-mesaji" hidden></p>
@@ -273,10 +295,10 @@
         <button class="btn-kapat" type="button" data-kapat aria-label="Kapat">×</button>
       </div>
       <ol class="bilgi-listesi">
-        <li>Odayı kuran kişi kişi sınırını, kelime havuzunu, kelime sayısını ve <strong>tur sayısını</strong> belirler.</li>
+        <li>Odayı kuran kişi kişi sınırını, kelime havuzunu, kelime sayısını, <strong>tur sayısını</strong> ve <strong>sıra süresini</strong> belirler.</li>
         <li>Oyun başlayınca herkes arkadaşlarının kelimesini görür; kendi kelimesi <strong>???</strong> olarak gizlenir.</li>
-        <li>Defterde kalem ve silgiyle kelimeleri eleyip hazır olunca <strong>Kelimeyi Bil</strong> butonundan tek tahminini yap.</li>
-        <li>İlk bilen <strong>11 puan</strong>, sonraki bilenler sırasıyla <strong>9, 7, 5, 4, 3, 2, 1</strong> puan alır; yanlış bilen o tur <strong>0.5 puan</strong> alır. Tüm turlar bitince en yüksek toplam puana sahip oyuncu kazanır!</li>
+        <li>Sıra sana geldiğinde seçilen süre içinde sorunu sor; istersen <strong>Sırayı Atla</strong> ile hemen sonraki oyuncuya geç.</li>
+        <li>Hazır olunca <strong>Kelimeyi Bil</strong> butonundan tahminini yap. İlk bilen <strong>11 puan</strong>, sonraki bilenler sırasıyla <strong>9, 7, 5, 4, 3, 2, 1</strong>; yanlış bilen o tur <strong>0.5 puan</strong> alır.</li>
       </ol>
       <button class="btn btn-ikincil tam-genislik" type="button" data-kapat>Anladım</button>
     </div>

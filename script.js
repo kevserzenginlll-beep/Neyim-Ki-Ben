@@ -27,9 +27,11 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
-// Puan ayarları (istediğin gibi değiştirebilirsin)
+// Puan ayarları
 const SIRA_PUANLARI = [11, 9, 7, 5, 4, 3, 2, 1];
 const YANLIS_PUANI = 0.5;
+const VARSAYILAN_SIRA_SURESI = 120;
+const KRITIK_SURE_ESIGI = 15;
 
 // 8 yer tutucu karakter.
 const KARAKTERLER = [
@@ -47,6 +49,16 @@ const KELIME_SAYFA_BASI = 20;
 const MASAUSTU_MIN_GENISLIK = 860;
 const DOKUNMATIK_OFSET_X = -10;
 const DOKUNMATIK_OFSET_Y = -44;
+
+// Sunucu saat farkı (telefon ve bilgisayarda aynı saniye görünsün)
+let sunucuSaatFarki = 0;
+onValue(ref(db, ".info/serverTimeOffset"), (snap) => {
+  sunucuSaatFarki = Number(snap.val() || 0);
+});
+
+function sunucuSimdi() {
+  return Date.now() + sunucuSaatFarki;
+}
 
 function oyuncuIdAl() {
   let id = sessionStorage.getItem("ben_kimim_oyuncu_id");
@@ -68,6 +80,7 @@ const durum = {
   oyunId: "",
   mevcutTur: 0,
   toplamTur: 3,
+  siraSuresi: VARSAYILAN_SIRA_SURESI,
   kisiSiniri: 6,
   kelimeSayisi: 40,
   havuz: "Türk Yemekleri",
@@ -75,6 +88,13 @@ const durum = {
   kullanilanGizliKelimeler: [],
   turBilenler: { sayac: 0, kayitlar: {} },
   turGecmisi: {},
+  sira: {
+    oyuncuId: "",
+    turNo: 0,
+    siraNo: 0,
+    baslangicZamani: 0,
+    bitisZamani: 0,
+  },
   ben: null,
   oyuncular: [],
 };
@@ -96,6 +116,14 @@ let sonCizilenOyunId = null;
 let sonCiftSayfaDurumu = window.innerWidth >= MASAUSTU_MIN_GENISLIK;
 let turBitirmeZamanlayici = null;
 let turBitiriliyor = false;
+
+// Sıra zamanlayıcı kontrolü
+let siraSayacInterval = null;
+let siraGecisYapiliyor = false;
+let sonZamanAsimiSiraNo = -1;
+let sonZamanAsimiDenemeZamani = 0;
+let sonOtoGecisSiraNo = -1;
+let sonOtoGecisDenemeZamani = 0;
 
 // Tahmin & onay modalı durumu
 let seciliTahminKelime = "";
@@ -186,6 +214,16 @@ function kurucuMu() {
   return Boolean(durum.kurucuId && durum.kurucuId === benimId);
 }
 
+function siraBendeMi() {
+  return Boolean(durum.sira.oyuncuId && durum.sira.oyuncuId === benimId);
+}
+
+function aktifOyunculariGetir(oyuncular = durum.oyuncular, kayitlar = durum.turBilenler.kayitlar || {}) {
+  return oyuncular.filter(
+    (o) => !kayitlar[o.id] && o.turDurum !== "bildi" && o.turDurum !== "yanlis"
+  );
+}
+
 function ekranGoster(ekranId) {
   document.querySelectorAll(".ekran").forEach((el) => el.classList.remove("aktif"));
   document.getElementById(ekranId).classList.add("aktif");
@@ -247,6 +285,172 @@ function tumOyuncularBittiMi(oyuncular, kayitlar) {
   return oyuncular.every(
     (o) => Boolean(kayitlar[o.id]) || o.turDurum === "bildi" || o.turDurum === "yanlis"
   );
+}
+
+// ---------------- SIRA VE SAYAÇ YÖNETİMİ ----------------
+function siraSayacBaslat() {
+  if (siraSayacInterval) return;
+  siraSayacInterval = setInterval(siraSayacGuncelle, 250);
+}
+
+function siraSayacDurdur() {
+  if (siraSayacInterval) {
+    clearInterval(siraSayacInterval);
+    siraSayacInterval = null;
+  }
+}
+
+function sonrakiAktifOyuncuBul(mevcutOyuncuId, haricId = "") {
+  const kayitlar = durum.turBilenler.kayitlar || {};
+  const tumu = durum.oyuncular;
+  if (!tumu.length) return null;
+
+  const aktifMi = (o) =>
+    o.id !== haricId &&
+    !kayitlar[o.id] &&
+    o.turDurum !== "bildi" &&
+    o.turDurum !== "yanlis";
+
+  const suankiIndex = tumu.findIndex((o) => o.id === mevcutOyuncuId);
+  for (let adim = 1; adim <= tumu.length; adim++) {
+    const aday = tumu[(suankiIndex + adim + tumu.length) % tumu.length];
+    if (aktifMi(aday)) return aday;
+  }
+  return null;
+}
+
+async function siraBaslatKurucu() {
+  if (!kurucuMu() || !durum.odaKodu || durum.odaAsama !== "oyun") return;
+  const aktifler = aktifOyunculariGetir();
+  if (!aktifler.length) return;
+
+  const simdi = sunucuSimdi();
+  const sureMs = Math.max(10, Number(durum.siraSuresi || VARSAYILAN_SIRA_SURESI)) * 1000;
+  await set(ref(db, `odalar/${durum.odaKodu}/sira`), {
+    oyuncuId: aktifler[0].id,
+    turNo: durum.mevcutTur,
+    siraNo: 1,
+    baslangicZamani: simdi,
+    bitisZamani: simdi + sureMs,
+  });
+}
+
+async function sonrakiSirayaGec({
+  beklenenSiraNo = durum.sira.siraNo,
+  beklenenOyuncuId = durum.sira.oyuncuId,
+  zamanAsimiMi = false,
+  haricId = "",
+} = {}) {
+  if (!durum.odaKodu || durum.odaAsama !== "oyun" || siraGecisYapiliyor) return;
+
+  const hedef = sonrakiAktifOyuncuBul(beklenenOyuncuId, haricId);
+  if (!hedef) return;
+
+  siraGecisYapiliyor = true;
+  const atlaBtn = document.getElementById("btn-sirayi-atla");
+  if (atlaBtn) atlaBtn.disabled = true;
+
+  try {
+    const sureMs = Math.max(10, Number(durum.siraSuresi || VARSAYILAN_SIRA_SURESI)) * 1000;
+    const siraRef = ref(db, `odalar/${durum.odaKodu}/sira`);
+
+    await runTransaction(siraRef, (mevcut) => {
+      if (!mevcut || typeof mevcut !== "object") return;
+      if (Number(mevcut.turNo || 0) !== durum.mevcutTur) return;
+      if (Number(mevcut.siraNo || 0) !== Number(beklenenSiraNo || 0)) return;
+
+      const simdi = sunucuSimdi();
+      if (zamanAsimiMi && Number(mevcut.bitisZamani || 0) > simdi + 250) {
+        return;
+      }
+
+      return {
+        oyuncuId: hedef.id,
+        turNo: durum.mevcutTur,
+        siraNo: Number(mevcut.siraNo || 0) + 1,
+        baslangicZamani: simdi,
+        bitisZamani: simdi + sureMs,
+      };
+    });
+  } catch (err) {
+    console.error("Sıra geçiş hatası:", err);
+  } finally {
+    siraGecisYapiliyor = false;
+    siraSayacGuncelle();
+  }
+}
+
+function siraSayacGuncelle() {
+  if (durum.odaAsama !== "oyun") return;
+
+  const gosterge = document.getElementById("sira-gostergesi");
+  const etiket = document.getElementById("sira-etiket");
+  const sayac = document.getElementById("sira-sayac");
+  const cubuk = document.getElementById("sira-ilerleme-cubuk");
+  const atlaBtn = document.getElementById("btn-sirayi-atla");
+  if (!gosterge || !etiket || !sayac || !cubuk) return;
+
+  const aktifler = aktifOyunculariGetir();
+  const siraOyuncu = durum.oyuncular.find((o) => o.id === durum.sira.oyuncuId);
+
+  if (!aktifler.length || !siraOyuncu || !durum.sira.bitisZamani) {
+    gosterge.className = "sira-gostergesi";
+    etiket.textContent = aktifler.length ? "Sıra hazırlanıyor" : "Tur bitiyor...";
+    sayac.textContent = "-- sn";
+    cubuk.className = "sira-ilerleme-cubuk";
+    cubuk.style.width = "0%";
+    if (atlaBtn) atlaBtn.disabled = true;
+    return;
+  }
+
+  const simdi = sunucuSimdi();
+  const kalanMs = Math.max(0, Number(durum.sira.bitisZamani) - simdi);
+  const kalanSn = Math.ceil(kalanMs / 1000);
+  const toplamMs = Math.max(1000, Number(durum.siraSuresi || VARSAYILAN_SIRA_SURESI) * 1000);
+  const oran = Math.max(0, Math.min(100, (kalanMs / toplamMs) * 100));
+
+  const bende = siraOyuncu.id === benimId;
+  const kritik = kalanSn <= KRITIK_SURE_ESIGI;
+
+  gosterge.className = "sira-gostergesi";
+  if (bende) gosterge.classList.add("benim-siram");
+  if (kritik) gosterge.classList.add("az-kaldi");
+
+  etiket.textContent = bende ? "Sıra Sende" : `Sıra: ${siraOyuncu.ad}`;
+  sayac.textContent = `${kalanSn} sn`;
+
+  cubuk.className = "sira-ilerleme-cubuk";
+  if (bende) cubuk.classList.add("benim-siram");
+  if (kritik) cubuk.classList.add("az-kaldi");
+  cubuk.style.width = `${oran}%`;
+
+  // Üstteki aktif oyuncu kartındaki saniyeyi anlık güncelle
+  document.querySelectorAll(".oyuncu-kart.sirada").forEach((kart) => {
+    kart.classList.toggle("sirada-acil", kritik);
+  });
+  document.querySelectorAll("[data-sira-sayac]").forEach((rozet) => {
+    rozet.classList.toggle("acil", kritik);
+    rozet.textContent = `${bende ? "Sıra sende" : "Sıra"} · ${kalanSn} sn`;
+  });
+
+  if (atlaBtn) {
+    atlaBtn.disabled = siraGecisYapiliyor || aktifler.length <= 1 || !(bende || kurucuMu());
+  }
+
+  // Süre bittiyse aktif oyuncu veya kurucu sırayı devretsin (transaction tek geçiş garantiler)
+  if (kalanMs <= 0 && (bende || kurucuMu()) && !siraGecisYapiliyor) {
+    const ayniDeneme =
+      sonZamanAsimiSiraNo === durum.sira.siraNo && Date.now() - sonZamanAsimiDenemeZamani < 2000;
+    if (!ayniDeneme) {
+      sonZamanAsimiSiraNo = durum.sira.siraNo;
+      sonZamanAsimiDenemeZamani = Date.now();
+      sonrakiSirayaGec({
+        beklenenSiraNo: durum.sira.siraNo,
+        beklenenOyuncuId: durum.sira.oyuncuId,
+        zamanAsimiMi: true,
+      });
+    }
+  }
 }
 
 // ---------------- KARAKTER SEÇİCİ ----------------
@@ -607,6 +811,7 @@ async function cikisKancasiKur(kod) {
 }
 
 function dinleyiciyiDurdur() {
+  siraSayacDurdur();
   if (turBitirmeZamanlayici) {
     clearTimeout(turBitirmeZamanlayici);
     turBitirmeZamanlayici = null;
@@ -618,18 +823,23 @@ function dinleyiciyiDurdur() {
 }
 
 function odaDurumunuSifirla() {
+  siraSayacDurdur();
   durum.odaKodu = "";
   durum.kurucuId = "";
   durum.odaAsama = "lobi";
   durum.oyunId = "";
   durum.mevcutTur = 0;
+  durum.siraSuresi = VARSAYILAN_SIRA_SURESI;
   durum.oyuncular = [];
   durum.oyunKelimeleri = [];
   durum.kullanilanGizliKelimeler = [];
   durum.turBilenler = { sayac: 0, kayitlar: {} };
   durum.turGecmisi = {};
+  durum.sira = { oyuncuId: "", turNo: 0, siraNo: 0, baslangicZamani: 0, bitisZamani: 0 };
   durum.ben = null;
   sonCizilenOyunId = null;
+  sonZamanAsimiSiraNo = -1;
+  sonOtoGecisSiraNo = -1;
   seciliTahminKelime = "";
   defteriSifirla();
 }
@@ -659,6 +869,7 @@ function odaDinlemeyiBaslat(kod) {
       durum.oyunId = oda.oyunId || "";
       durum.mevcutTur = Number(oda.mevcutTur || 0);
       durum.toplamTur = Number(ayarlar.toplamTur || 3);
+      durum.siraSuresi = Number(ayarlar.siraSuresi || VARSAYILAN_SIRA_SURESI);
       durum.kisiSiniri = Number(ayarlar.kisiSiniri || 6);
       durum.kelimeSayisi = Number(ayarlar.kelimeSayisi || 40);
       durum.havuz = ayarlar.havuz || "Türk Yemekleri";
@@ -678,6 +889,14 @@ function odaDinlemeyiBaslat(kod) {
         kayitlar: oda.turBilenler?.kayitlar || {},
       };
       durum.turGecmisi = oda.turGecmisi || {};
+
+      durum.sira = {
+        oyuncuId: oda.sira?.oyuncuId || "",
+        turNo: Number(oda.sira?.turNo || 0),
+        siraNo: Number(oda.sira?.siraNo || 0),
+        baslangicZamani: Number(oda.sira?.baslangicZamani || 0),
+        bitisZamani: Number(oda.sira?.bitisZamani || 0),
+      };
 
       const hamOyuncular = oda.oyuncular ? Object.values(oda.oyuncular) : [];
       hamOyuncular.sort((a, b) => (a.katilmaZamani || 0) - (b.katilmaZamani || 0));
@@ -726,10 +945,13 @@ function odaDinlemeyiBaslat(kod) {
       if (durum.odaAsama === "oyun") {
         ekranGoster("ekran-oyun");
         oyunCiz();
+        siraSayacBaslat();
 
         const yeniElAnahtari = durum.oyunId || "eski";
         if (sonCizilenOyunId !== yeniElAnahtari) {
           sonCizilenOyunId = yeniElAnahtari;
+          sonZamanAsimiSiraNo = -1;
+          sonOtoGecisSiraNo = -1;
           seciliTahminKelime = "";
           modalKapat(document.getElementById("modal-tahmin"));
           defteriSifirla();
@@ -743,11 +965,41 @@ function odaDinlemeyiBaslat(kod) {
               turuBitir();
             }, 1400);
           }
-        } else if (turBitirmeZamanlayici) {
-          clearTimeout(turBitirmeZamanlayici);
-          turBitirmeZamanlayici = null;
+        } else {
+          if (turBitirmeZamanlayici) {
+            clearTimeout(turBitirmeZamanlayici);
+            turBitirmeZamanlayici = null;
+          }
+
+          // Kurucu: sıra kaydı yoksa veya sıradaki kişi çıktı/tahmin ettiyse otomatik ilerlet
+          if (kurucuMu()) {
+            const aktifler = aktifOyunculariGetir();
+            const siradakiAktifMi = aktifler.some((o) => o.id === durum.sira.oyuncuId);
+
+            if (!durum.sira.oyuncuId || durum.sira.turNo !== durum.mevcutTur) {
+              const ayniDeneme = sonOtoGecisSiraNo === 0 && Date.now() - sonOtoGecisDenemeZamani < 1500;
+              if (!ayniDeneme && aktifler.length) {
+                sonOtoGecisSiraNo = 0;
+                sonOtoGecisDenemeZamani = Date.now();
+                siraBaslatKurucu();
+              }
+            } else if (!siradakiAktifMi && aktifler.length) {
+              const ayniDeneme =
+                sonOtoGecisSiraNo === durum.sira.siraNo && Date.now() - sonOtoGecisDenemeZamani < 1500;
+              if (!ayniDeneme) {
+                sonOtoGecisSiraNo = durum.sira.siraNo;
+                sonOtoGecisDenemeZamani = Date.now();
+                sonrakiSirayaGec({
+                  beklenenSiraNo: durum.sira.siraNo,
+                  beklenenOyuncuId: durum.sira.oyuncuId,
+                  zamanAsimiMi: false,
+                });
+              }
+            }
+          }
         }
       } else if (durum.odaAsama === "tur_sonu") {
+        siraSayacDurdur();
         if (turBitirmeZamanlayici) {
           clearTimeout(turBitirmeZamanlayici);
           turBitirmeZamanlayici = null;
@@ -757,6 +1009,7 @@ function odaDinlemeyiBaslat(kod) {
         turSonuCiz();
         ekranGoster("ekran-tur-sonu");
       } else if (durum.odaAsama === "oyun_sonu") {
+        siraSayacDurdur();
         if (turBitirmeZamanlayici) {
           clearTimeout(turBitirmeZamanlayici);
           turBitirmeZamanlayici = null;
@@ -766,6 +1019,7 @@ function odaDinlemeyiBaslat(kod) {
         oyunSonuCiz();
         ekranGoster("ekran-oyun-sonu");
       } else {
+        siraSayacDurdur();
         if (turBitirmeZamanlayici) {
           clearTimeout(turBitirmeZamanlayici);
           turBitirmeZamanlayici = null;
@@ -791,9 +1045,11 @@ async function yeniTurBaslat(turNo, sifirdanMi) {
   const oda = snap.val();
   const oyuncular = oda.oyuncular ? Object.values(oda.oyuncular) : [];
   if (!oyuncular.length) return;
+  oyuncular.sort((a, b) => (a.katilmaZamani || 0) - (b.katilmaZamani || 0));
 
   const havuz = oda.ayarlar?.havuz || "Türk Yemekleri";
   const kelimeSayisi = Number(oda.ayarlar?.kelimeSayisi || 40);
+  const siraSuresi = Number(oda.ayarlar?.siraSuresi || VARSAYILAN_SIRA_SURESI);
   const oncekiKullanilanlar = sifirdanMi
     ? []
     : (Array.isArray(oda.kullanilanGizliKelimeler)
@@ -804,13 +1060,23 @@ async function yeniTurBaslat(turNo, sifirdanMi) {
   const tazeAdaylar = secilenKelimeler.filter((k) => !oncekiKullanilanlar.includes(k));
   const havuzSirasi = karistir(tazeAdaylar.length >= oyuncular.length ? tazeAdaylar : secilenKelimeler);
 
+  const ilkOyuncu = oyuncular[(turNo - 1) % oyuncular.length];
+  const simdi = sunucuSimdi();
   const yeniKullanilanlar = new Set(oncekiKullanilanlar);
+
   const guncelleme = {
     durum: "oyun",
     mevcutTur: turNo,
     oyunId: String(Date.now()),
     oyunKelimeleri: secilenKelimeler,
     turBilenler: { sayac: 0 },
+    sira: {
+      oyuncuId: ilkOyuncu.id,
+      turNo,
+      siraNo: 1,
+      baslangicZamani: simdi,
+      bitisZamani: simdi + siraSuresi * 1000,
+    },
   };
 
   if (sifirdanMi) {
@@ -861,6 +1127,7 @@ async function turuBitir() {
     await update(ref(db, `odalar/${durum.odaKodu}`), {
       [`turGecmisi/${turNo}`]: turKaydi,
       durum: sonrakiAsama,
+      sira: null,
     });
   } catch (err) {
     console.error("Tur bitirme hatası:", err);
@@ -902,7 +1169,7 @@ async function odadanCik() {
 function lobiCiz() {
   document.getElementById("lobi-oda-kodu").textContent = durum.odaKodu;
   document.getElementById("lobi-ayar-ozeti").textContent =
-    `${durum.havuz} · ${durum.kelimeSayisi} kelime · ${durum.toplamTur} tur · Maks ${durum.kisiSiniri} kişi`;
+    `${durum.havuz} · ${durum.kelimeSayisi} kelime · ${durum.toplamTur} tur · ${durum.siraSuresi} sn · Maks ${durum.kisiSiniri} kişi`;
 
   const listeBaslik = document.querySelector(".lobi-liste-baslik");
   if (listeBaslik) {
@@ -957,9 +1224,14 @@ function oyunCiz() {
   const kayitlar = durum.turBilenler?.kayitlar || {};
 
   durum.oyuncular.forEach((o) => {
+    const bilen = kayitlar[o.id];
+    const siradaMi =
+      !bilen && o.turDurum !== "yanlis" && durum.sira.oyuncuId && durum.sira.oyuncuId === o.id;
+
     const kart = document.createElement("div");
     kart.className = "oyuncu-kart";
     if (o.benMi) kart.classList.add("ben");
+    if (siradaMi) kart.classList.add("sirada");
 
     const avatarKutu = document.createElement("div");
     avatarKutu.className = "oyuncu-avatar-kutu";
@@ -969,7 +1241,6 @@ function oyunCiz() {
     lakapEl.className = "oyuncu-lakap";
     lakapEl.textContent = o.benMi ? `${o.ad} (Sen)` : o.ad;
 
-    const bilen = kayitlar[o.id];
     const kelimeEl = document.createElement("div");
     kelimeEl.className = "oyuncu-kelime";
     if (o.benMi) {
@@ -996,13 +1267,19 @@ function oyunCiz() {
       durumRozet.className = "oyuncu-durum-rozet elendi";
       durumRozet.textContent = `Yanlış · +${puanFormat(YANLIS_PUANI)}`;
       puanSatiri.appendChild(durumRozet);
+    } else if (siradaMi) {
+      const siraRozet = document.createElement("span");
+      siraRozet.className = "oyuncu-durum-rozet sira-aktif";
+      siraRozet.dataset.siraSayac = "1";
+      siraRozet.textContent = `${o.benMi ? "Sıra sende" : "Sıra"} · -- sn`;
+      puanSatiri.appendChild(siraRozet);
     }
 
     kart.append(avatarKutu, lakapEl, kelimeEl, puanSatiri);
     alan.appendChild(kart);
   });
 
-  // Aksiyon çubuğu (Puan, Kelimeyi Bil, Kurucu için Turu Bitir)
+  // Puan rozeti ("Tek tahmin" yazısı kaldırıldı)
   const benKayit = kayitlar[benimId];
   const benOyuncu = durum.oyuncular.find((o) => o.id === benimId);
   const toplamPuanim = oyuncuToplamPuan(benimId);
@@ -1012,7 +1289,7 @@ function oyunCiz() {
   const btnTuruBitir = document.getElementById("btn-turu-bitir");
 
   if (benKayit) {
-    ozetEl.textContent = `Puan: ${puanFormat(toplamPuanim)} · ${benKayit.sira}. bildin (+${puanFormat(benKayit.puan)}p)`;
+    ozetEl.textContent = `Puan: ${puanFormat(toplamPuanim)} · ${benKayit.sira}. (+${puanFormat(benKayit.puan)}p)`;
     btnBil.disabled = true;
     btnBil.textContent = "Bildin!";
   } else if (benOyuncu?.turDurum === "yanlis") {
@@ -1020,12 +1297,13 @@ function oyunCiz() {
     btnBil.disabled = true;
     btnBil.textContent = "Tahmin Yapıldı";
   } else {
-    ozetEl.textContent = `Puan: ${puanFormat(toplamPuanim)} · Tek tahmin`;
+    ozetEl.textContent = `Puan: ${puanFormat(toplamPuanim)}`;
     btnBil.disabled = false;
     btnBil.textContent = "Kelimeyi Bil";
   }
 
   btnTuruBitir.hidden = !kurucuMu();
+  siraSayacGuncelle();
 }
 
 function siralamaListesiOlustur(konteyner, puanliOyuncular, detayUretici) {
@@ -1201,7 +1479,7 @@ function oyunSonuCiz() {
 // ---------------- TAHMİN MODALI ----------------
 function tahminListesiniCiz() {
   document.getElementById("tahmin-hak-bilgi").textContent =
-    `Tek tahmin hakkın var: yanlış bilirsen bu tur ${puanFormat(YANLIS_PUANI)} puan alırsın.`;
+    `Yanlış bilirsen bu tur ${puanFormat(YANLIS_PUANI)} puan alırsın.`;
 
   const arama = document.getElementById("tahmin-arama").value.trim().toLocaleLowerCase("tr");
   const liste = document.getElementById("tahmin-kelime-listesi");
@@ -1346,6 +1624,19 @@ window.addEventListener("resize", () => {
   }, 120);
 });
 
+// Sırayı Atla Olayı
+document.getElementById("btn-sirayi-atla").addEventListener("click", () => {
+  if (durum.odaAsama !== "oyun" || !durum.sira.oyuncuId) return;
+  if (!(siraBendeMi() || kurucuMu())) return;
+  if (aktifOyunculariGetir().length <= 1) return;
+
+  sonrakiSirayaGec({
+    beklenenSiraNo: durum.sira.siraNo,
+    beklenenOyuncuId: durum.sira.oyuncuId,
+    zamanAsimiMi: false,
+  });
+});
+
 // Tahmin Olayları
 document.getElementById("btn-kelime-bil").addEventListener("click", tahminModaliniAc);
 document.getElementById("tahmin-arama").addEventListener("input", tahminListesiniCiz);
@@ -1362,6 +1653,8 @@ document.getElementById("btn-tahmin-gonder").addEventListener("click", async () 
   btn.disabled = true;
   const tahmin = seciliTahminKelime;
   const gercek = durum.ben.kelime;
+  const siraBendeydi = siraBendeMi();
+  const oAnkiSiraNo = durum.sira.siraNo;
 
   const baslikEl = document.getElementById("tahmin-sonuc-baslik");
   const detayEl = document.getElementById("tahmin-sonuc-detay");
@@ -1393,6 +1686,15 @@ document.getElementById("btn-tahmin-gonder").addEventListener("click", async () 
         turDurum: "bildi",
       });
 
+      if (siraBendeydi) {
+        sonrakiSirayaGec({
+          beklenenSiraNo: oAnkiSiraNo,
+          beklenenOyuncuId: benimId,
+          zamanAsimiMi: false,
+          haricId: benimId,
+        });
+      }
+
       document.getElementById("tahmin-secim-alani").hidden = true;
       document.getElementById("tahmin-sonuc-alani").hidden = false;
       baslikEl.style.color = "#1e5b3a";
@@ -1405,6 +1707,15 @@ document.getElementById("btn-tahmin-gonder").addEventListener("click", async () 
       await update(ref(db, `odalar/${durum.odaKodu}/oyuncular/${benimId}`), {
         turDurum: "yanlis",
       });
+
+      if (siraBendeydi) {
+        sonrakiSirayaGec({
+          beklenenSiraNo: oAnkiSiraNo,
+          beklenenOyuncuId: benimId,
+          zamanAsimiMi: false,
+          haricId: benimId,
+        });
+      }
 
       seciliTahminKelime = "";
       document.getElementById("tahmin-secim-alani").hidden = true;
@@ -1456,6 +1767,7 @@ document.getElementById("form-oda-kur").addEventListener("submit", async (e) => 
     const kisiSiniri = Number(document.getElementById("kur-kisi-siniri").value);
     const kelimeSayisi = Number(document.getElementById("kur-kelime-sayisi").value);
     const toplamTur = Number(document.getElementById("kur-tur-sayisi").value);
+    const siraSuresi = Number(document.getElementById("kur-sira-suresi").value);
     const havuz = document.getElementById("kur-havuz").value;
 
     const yeniOda = {
@@ -1467,6 +1779,7 @@ document.getElementById("form-oda-kur").addEventListener("submit", async (e) => 
         kisiSiniri,
         kelimeSayisi,
         toplamTur,
+        siraSuresi,
         havuz,
       },
       olusturmaZamani: Date.now(),
@@ -1647,6 +1960,7 @@ document.getElementById("btn-oyun-sonu-lobi").addEventListener("click", async ()
       turBilenler: null,
       turGecmisi: null,
       kullanilanGizliKelimeler: null,
+      sira: null,
     });
   } catch (err) {
     console.error("Lobiye dönüş hatası:", err);
@@ -1695,6 +2009,7 @@ document.getElementById("btn-cikis-onayla").addEventListener("click", async () =
         turBilenler: null,
         turGecmisi: null,
         kullanilanGizliKelimeler: null,
+        sira: null,
       });
     } catch (err) {
       console.error("Lobiye dönüş hatası:", err);

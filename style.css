@@ -1307,4 +1307,250 @@ body {
   .tahmin-kelime-listesi {
     grid-template-columns: 1fr 1fr;
   }
+}/* ========== SIRA SİSTEMİ, SAYAÇ, SIRAYI ATLA & ÜST TURU BİTİR ========== */
+#ekran-oyun .btn-tur-bitir {
+  margin-left: 0.2rem;
+  border-color: #d6a498;
+  background: #fff5f3;
+  color: #9f3320;
+  white-space: nowrap;
+}
+
+#ekran-oyun .btn-tur-bitir:hover {
+  background: #fbeae7;
+  border-color: #c84b31;
+}
+
+#ekran-oyun .oyun-aksiyon-cubugu {
+  position: relative;
+  z-index: 30;
+  overflow: hidden;
+  padding: 0.48rem 0.72rem 0.64rem;
+}
+
+.oyun-durum-grubu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+  min-width: 0;
+}
+
+#ekran-oyun .oyun-ben-ozet {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1f2937;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 0.24rem 0.62rem;
+  white-space: nowrap;
+}
+
+.sira-gostergesi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.24rem 0.64rem;
+  border-radius: 999px;
+  border: 1.5px solid #d1d5db;
+  background: #f8fafc;
+  color: #374151;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.sira-etiket {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sira-gostergesi.benim-siram {
+  background: #e6f4ec;
+  border-color: #2f6f4e;
+  color: #164b2f;
+}
+
+.sira-gostergesi.benim-siram .sira-etiket::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2f6f4e;
+  flex-shrink: 0;
+}
+
+.sira-sayac {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  padding-left: 0.42rem;
+  border-left: 1px solid rgba(55, 65, 81, 0.2);
+}
+
+.sira-gostergesi.benim-siram .sira-sayac {
+  border-left-color: rgba(22, 75, 47, 0.25);
+}
+
+.sira-gostergesi.az-kaldi {
+  background: #fbeae7;
+  border-color: #c84b31;
+  color: #9f3320;
+  animation: siraNabiz 1s ease-in-out infinite;
+}
+
+.sira-gostergesi.az-kaldi .sira-etiket::before {
+  background: #c84b31;
+}
+
+.sira-gostergesi.az-kaldi .sira-sayac {
+  border-left-color: rgba(159, 51, 32, 0.28);
+}
+
+@keyframes siraNabiz {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.sira-ilerleme-iz {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  background: #ebe7de;
+}
+
+.sira-ilerleme-cubuk {
+  height: 100%;
+  width: 100%;
+  background: #64748b;
+  transition: width 0.24s linear, background-color 0.2s ease;
+}
+
+.sira-ilerleme-cubuk.benim-siram {
+  background: #2f6f4e;
+}
+
+.sira-ilerleme-cubuk.az-kaldi {
+  background: #c84b31;
+}
+
+.btn-atla {
+  background: #ffffff;
+  color: #374151;
+  border: 1px solid #cbd5e1;
+  padding: 0.42rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 10px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-atla:hover:not(:disabled) {
+  background: #f3f4f6;
+  border-color: #94a3b8;
+}
+
+.btn-atla:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#ekran-oyun #btn-kelime-bil,
+#ekran-oyun #btn-sirayi-atla,
+#ekran-oyun #btn-turu-bitir {
+  position: relative;
+  z-index: 31;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#modal-tahmin {
+  z-index: 999;
+}
+
+#modal-cikis-onay {
+  z-index: 1000;
+}
+
+/* Üst oyuncu kartlarında aktif sıra vurgusu */
+.oyuncu-kart.sirada {
+  border-color: #2f6f4e;
+  box-shadow: 0 0 0 2px rgba(47, 111, 78, 0.2);
+}
+
+.oyuncu-kart.sirada.sirada-acil {
+  border-color: #c84b31;
+  box-shadow: 0 0 0 2px rgba(200, 75, 49, 0.22);
+}
+
+.oyuncu-durum-rozet.sira-aktif {
+  background: #e6f4ec;
+  color: #164b2f;
+  border: 1px solid #a7d7ba;
+  font-variant-numeric: tabular-nums;
+}
+
+.oyuncu-durum-rozet.sira-aktif.acil {
+  background: #fbeae7;
+  color: #9f3320;
+  border: 1px solid #edc3bc;
+}
+
+@media (max-width: 600px) {
+  #ekran-oyun .oyun-ust-cubuk .ust-arac-satiri {
+    gap: 0.22rem;
+  }
+
+  #ekran-oyun .oyun-ust-cubuk .btn-kucuk,
+  #ekran-oyun .oyun-ust-cubuk .btn-arac {
+    font-size: 0.7rem;
+    padding: 0.26rem 0.38rem;
+  }
+
+  #ekran-oyun .oyun-ust-cubuk .renk-grubu {
+    gap: 0.22rem;
+  }
+
+  #ekran-oyun .oyun-ust-cubuk .btn-renk {
+    width: 18px;
+    height: 18px;
+  }
+
+  #ekran-oyun .btn-tur-bitir {
+    margin-left: 0.1rem;
+  }
+
+  #ekran-oyun .oyun-aksiyon-cubugu {
+    padding: 0.42rem 0.55rem 0.58rem;
+    gap: 0.38rem;
+  }
+
+  #ekran-oyun .oyun-ben-ozet,
+  .sira-gostergesi {
+    font-size: 0.74rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .sira-etiket {
+    max-width: 112px;
+  }
+
+  .oyun-aksiyon-butonlar {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .btn-atla,
+  .btn-bil {
+    padding: 0.34rem 0.62rem;
+    font-size: 0.77rem;
+  }
 }
