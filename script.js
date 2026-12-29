@@ -1034,7 +1034,28 @@ document.getElementById("btn-oyunu-baslat").addEventListener("click", async () =
   }
 });
 
-document.getElementById("btn-lobiye-don").addEventListener("click", async () => {
+document.getElementById("btn-lobiye-don").addEventListener("click", () => {
+  if (!durum.odaKodu) return;
+
+  const baslik = document.getElementById("baslik-cikis-onay");
+  const metin = document.getElementById("cikis-onay-metin");
+  const onaylaBtn = document.getElementById("btn-cikis-onayla");
+
+  if (kurucuMu()) {
+    baslik.textContent = "Lobiye Dönülsün mü?";
+    metin.textContent = "Bu işlem tüm oyuncuları lobiye döndürür. Emin misin?";
+    onaylaBtn.textContent = "Lobiye Dön";
+  } else {
+    baslik.textContent = "Oyundan Çıkılsın mı?";
+    metin.textContent = "Odadan ayrılmak istediğine emin misin?";
+    onaylaBtn.textContent = "Çık";
+  }
+
+  modalAc("modal-cikis-onay");
+});
+
+document.getElementById("btn-cikis-onayla").addEventListener("click", async () => {
+  modalKapat(document.getElementById("modal-cikis-onay"));
   if (!durum.odaKodu) return;
 
   if (kurucuMu()) {

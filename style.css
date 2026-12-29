@@ -20,7 +20,8 @@
   padding: 0;
 }
 
-html, body {
+html,
+body {
   height: 100%;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
@@ -604,9 +605,11 @@ html, body {
   }
 
   .sag-sayfa {
-    display: none; /* Telefonda tek sayfa görünümü */
+    display: none;
+    /* Telefonda tek sayfa görünümü */
   }
 }
+
 /* ========== 2. ADIM: SAYFALI DEFTER & KALEM/SİLGİ ========== */
 .defter-arac-cubugu {
   display: flex;
@@ -714,12 +717,10 @@ html, body {
 .defter-cizim-alani {
   position: relative;
   border-radius: 8px;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 35px,
-    rgba(148, 163, 184, 0.22) 36px
-  );
+  background-image: repeating-linear-gradient(to bottom,
+      transparent 0px,
+      transparent 35px,
+      rgba(148, 163, 184, 0.22) 36px);
 }
 
 .defter-kelime-izgara {
@@ -825,5 +826,136 @@ html, body {
 
   .defter-sayfa {
     padding: 0.85rem 1rem 0.75rem;
+  }
+}
+
+/* ========== MOBİL DÜZEN & ÜST ARAÇ ÇUBUĞU DÜZELTMESİ ========== */
+#ekran-oyun .oyun-ust-cubuk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  height: auto;
+  min-height: 0;
+  padding: 0.45rem 0.65rem;
+}
+
+.ust-arac-satiri {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ust-arac-satiri>*,
+.ust-arac-satiri .renk-grubu {
+  flex-shrink: 0;
+}
+
+.ust-arac-satiri #btn-lobiye-don {
+  white-space: nowrap;
+}
+
+#ekran-oyun .oyun-bilgi {
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+#ekran-oyun .masa-alani {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 0.55rem 0.6rem 1rem;
+  overflow-y: auto;
+}
+
+#ekran-oyun .defter-kabugu {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.defter-sayfa-cubugu {
+  flex: 0 0 auto;
+  margin-top: 0.1rem;
+}
+
+.defter-sayfa-cubugu .btn {
+  white-space: nowrap;
+}
+
+.defter-alt-araclar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+/* Çıkış onay penceresi */
+.cikis-onay-metin {
+  margin: 0.35rem 0 1rem;
+  color: #4b5563;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.onay-butonlar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.btn-tehlike {
+  background: #c84b31;
+  color: #ffffff;
+  border: 1px solid #c84b31;
+}
+
+.btn-tehlike:hover {
+  background: #a93b24;
+  border-color: #a93b24;
+}
+
+@media (max-width: 600px) {
+  #ekran-oyun .oyun-ust-cubuk {
+    padding: 0.4rem 0.5rem;
+    gap: 0.3rem;
+  }
+
+  .ust-arac-satiri {
+    gap: 0.28rem;
+  }
+
+  #ekran-oyun .oyun-ust-cubuk .btn-kucuk,
+  #ekran-oyun .oyun-ust-cubuk .btn-arac {
+    font-size: 0.74rem;
+    padding: 0.28rem 0.46rem;
+  }
+
+  #ekran-oyun .oyun-ust-cubuk .renk-grubu {
+    gap: 0.28rem;
+  }
+
+  #ekran-oyun .oyun-ust-cubuk .btn-renk {
+    width: 20px;
+    height: 20px;
+  }
+
+  #ekran-oyun .oyun-bilgi {
+    width: 100%;
+    text-align: right;
+    font-size: 0.72rem;
+    opacity: 0.85;
   }
 }

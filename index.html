@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ben Kimim?</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
   <!-- 1) ANA EKRAN -->
@@ -52,7 +54,22 @@
   <!-- 3) OYUN EKRANI (Üstte Oyuncular, Altta Masa + Defter) -->
   <section id="ekran-oyun" class="ekran">
     <header class="oyun-ust-cubuk">
-      <button id="btn-lobiye-don" class="btn btn-kucuk" type="button">← Lobi</button>
+      <div class="ust-arac-satiri" role="toolbar" aria-label="Çıkış ve çizim araçları">
+        <button id="btn-lobiye-don" class="btn btn-kucuk" type="button">← Çık</button>
+        <button id="btn-arac-kalem" class="btn-arac aktif" type="button">Kalem</button>
+        <button id="btn-arac-silgi" class="btn-arac" type="button">Silgi</button>
+
+        <div class="arac-grup renk-grubu" aria-label="Kalem rengi">
+          <button class="btn-renk secili" type="button" data-renk="#1f2937" style="--renk:#1f2937"
+            aria-label="Siyah"></button>
+          <button class="btn-renk" type="button" data-renk="#c84b31" style="--renk:#c84b31"
+            aria-label="Kırmızı"></button>
+          <button class="btn-renk" type="button" data-renk="#2563eb" style="--renk:#2563eb" aria-label="Mavi"></button>
+        </div>
+
+        <button id="btn-defter-geri-al" class="btn-arac" type="button">Geri Al</button>
+      </div>
+
       <div class="oyun-bilgi">
         <span id="oyun-oda-etiket">Oda: ----</span>
         <span class="ayrac">•</span>
@@ -64,26 +81,8 @@
     <div id="oyun-oyuncular" class="oyuncular-alani"></div>
 
     <!-- ALT ALAN: Masa ve Defter Yeri -->
+    <!-- ALT ALAN: Masa ve Defter -->
     <div class="masa-alani">
-      <div class="defter-arac-cubugu" role="toolbar" aria-label="Defter araçları">
-        <div class="arac-grup">
-          <button id="btn-arac-kalem" class="btn-arac aktif" type="button">Kalem</button>
-          <button id="btn-arac-silgi" class="btn-arac" type="button">Silgi</button>
-        </div>
-
-        <div class="arac-grup renk-grubu" aria-label="Kalem rengi">
-          <button class="btn-renk secili" type="button" data-renk="#1f2937" style="--renk:#1f2937" aria-label="Siyah"></button>
-          <button class="btn-renk" type="button" data-renk="#c84b31" style="--renk:#c84b31" aria-label="Kırmızı"></button>
-          <button class="btn-renk" type="button" data-renk="#2563eb" style="--renk:#2563eb" aria-label="Mavi"></button>
-        </div>
-
-        <div class="arac-grup">
-          <button id="btn-ofset-toggle" class="btn-arac aktif" type="button" title="Telefonda parmağın ucu örtmemesi için çizgiyi biraz yukarıdan çizer">Ofset: Açık</button>
-          <button id="btn-defter-geri-al" class="btn-arac" type="button">Geri Al</button>
-          <button id="btn-defter-temizle" class="btn-arac" type="button">Temizle</button>
-        </div>
-      </div>
-
       <div id="defter-kabugu" class="defter-kabugu"></div>
 
       <div class="defter-sayfa-cubugu">
@@ -91,6 +90,21 @@
         <span id="defter-sayfa-gostergesi" class="sayfa-gostergesi">Sayfa 1 / 2</span>
         <button id="btn-sayfa-sonraki" class="btn btn-kucuk" type="button">Sonraki →</button>
       </div>
+
+      <div class="defter-alt-araclar">
+        <button id="btn-ofset-toggle" class="btn-arac aktif" type="button"
+          title="Telefonda parmağın ucu örtmemesi için çizgiyi biraz yukarıdan çizer">Ofset: Açık</button>
+        <button id="btn-defter-temizle" class="btn-arac" type="button">Temizle</button>
+      </div>
+    </div>
+
+    <div id="defter-kabugu" class="defter-kabugu"></div>
+
+    <div class="defter-sayfa-cubugu">
+      <button id="btn-sayfa-onceki" class="btn btn-kucuk" type="button">← Önceki</button>
+      <span id="defter-sayfa-gostergesi" class="sayfa-gostergesi">Sayfa 1 / 2</span>
+      <button id="btn-sayfa-sonraki" class="btn btn-kucuk" type="button">Sonraki →</button>
+    </div>
     </div>
   </section>
 
@@ -161,7 +175,8 @@
       <form id="form-oda-katil" class="modal-form" novalidate>
         <label class="alan">
           <span>Oda Kodu (4 Hane)</span>
-          <input id="katil-kod" class="kod-giris" type="text" maxlength="4" placeholder="Örn: K7M2" autocomplete="off" />
+          <input id="katil-kod" class="kod-giris" type="text" maxlength="4" placeholder="Örn: K7M2"
+            autocomplete="off" />
         </label>
 
         <label class="alan">
@@ -191,13 +206,31 @@
       <ol class="bilgi-listesi">
         <li>Bir kişi <strong>Oda Kur</strong> diyerek kişi sınırını, kelime havuzunu ve kelime sayısını belirler.</li>
         <li>Diğerleri 4 haneli kodla (veya linkle) odaya girer, lakabını yazar ve karakterini seçer.</li>
-        <li>Oyun başlayınca herkes arkadaşlarının lakabının altında yazan kelimeyi görür; kendi kelimesi <strong>???</strong> olarak gizlenir.</li>
+        <li>Oyun başlayınca herkes arkadaşlarının lakabının altında yazan kelimeyi görür; kendi kelimesi
+          <strong>???</strong> olarak gizlenir.</li>
         <li>Alttaki defterde seçilen tüm kelimeler yer alır. Sorular sorarak eleyip kendi kelimeni bulmaya çalış!</li>
       </ol>
       <button class="btn btn-ikincil tam-genislik" type="button" data-kapat>Anladım</button>
     </div>
   </div>
+  <!-- MODAL: ÇIKIŞ ONAYI -->
+  <div id="modal-cikis-onay" class="modal-arka" hidden>
+    <div class="modal-kutu" role="dialog" aria-modal="true" aria-labelledby="baslik-cikis-onay">
+      <div class="modal-ust">
+        <h2 id="baslik-cikis-onay">Oyundan Çıkılsın mı?</h2>
+        <button class="btn-kapat" type="button" data-kapat aria-label="Kapat">×</button>
+      </div>
+      <p id="cikis-onay-metin" class="cikis-onay-metin">
+        Odadan ayrılmak istediğine emin misin?
+      </p>
+      <div class="onay-butonlar">
+        <button class="btn btn-ikincil" type="button" data-kapat>Vazgeç</button>
+        <button id="btn-cikis-onayla" class="btn btn-tehlike" type="button">Çık</button>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="script.js"></script>
 </body>
+
 </html>
