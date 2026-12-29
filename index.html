@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ben Kimim?</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
 
   <!-- 1) ANA EKRAN -->
@@ -41,7 +39,7 @@
         <div id="lobi-ayar-ozeti" class="ayar-ozeti"></div>
       </header>
 
-      <div class="lobi-liste-baslik">Oyuncular (Önizleme)</div>
+      <div class="lobi-liste-baslik">Oyuncular</div>
       <div id="lobi-oyuncu-listesi" class="lobi-oyuncular"></div>
 
       <div class="lobi-alt-butonlar">
@@ -51,7 +49,7 @@
     </div>
   </section>
 
-  <!-- 3) OYUN EKRANI (Üstte Oyuncular, Altta Masa + Defter) -->
+  <!-- 3) OYUN EKRANI -->
   <section id="ekran-oyun" class="ekran">
     <header class="oyun-ust-cubuk">
       <div class="ust-arac-satiri" role="toolbar" aria-label="Çıkış ve çizim araçları">
@@ -60,10 +58,8 @@
         <button id="btn-arac-silgi" class="btn-arac" type="button">Silgi</button>
 
         <div class="arac-grup renk-grubu" aria-label="Kalem rengi">
-          <button class="btn-renk secili" type="button" data-renk="#1f2937" style="--renk:#1f2937"
-            aria-label="Siyah"></button>
-          <button class="btn-renk" type="button" data-renk="#c84b31" style="--renk:#c84b31"
-            aria-label="Kırmızı"></button>
+          <button class="btn-renk secili" type="button" data-renk="#1f2937" style="--renk:#1f2937" aria-label="Siyah"></button>
+          <button class="btn-renk" type="button" data-renk="#c84b31" style="--renk:#c84b31" aria-label="Kırmızı"></button>
           <button class="btn-renk" type="button" data-renk="#2563eb" style="--renk:#2563eb" aria-label="Mavi"></button>
         </div>
 
@@ -73,16 +69,23 @@
       <div class="oyun-bilgi">
         <span id="oyun-oda-etiket">Oda: ----</span>
         <span class="ayrac">•</span>
-        <span id="oyun-kelime-etiket">Türk Yemekleri · 40 kelime</span>
+        <span id="oyun-kelime-etiket">Tur 1/3 · Türk Yemekleri · 40</span>
       </div>
     </header>
 
     <!-- ÜST ALAN: Oyuncular -->
     <div id="oyun-oyuncular" class="oyuncular-alani"></div>
 
-    <!-- ALT ALAN: Masa ve Defter Yeri -->
-    <!-- ALT ALAN: Masa ve Defter -->
+    <!-- ALT ALAN: Aksiyon Çubuğu + Masa ve Defter -->
     <div class="masa-alani">
+      <div class="oyun-aksiyon-cubugu">
+        <span id="oyun-ben-ozet" class="oyun-ben-ozet">Puan: 0</span>
+        <div class="oyun-aksiyon-butonlar">
+          <button id="btn-turu-bitir" class="btn btn-kucuk" type="button" hidden>Turu Bitir</button>
+          <button id="btn-kelime-bil" class="btn btn-bil" type="button">Kelimeyi Bil</button>
+        </div>
+      </div>
+
       <div id="defter-kabugu" class="defter-kabugu"></div>
 
       <div class="defter-sayfa-cubugu">
@@ -92,19 +95,47 @@
       </div>
 
       <div class="defter-alt-araclar">
-        <button id="btn-ofset-toggle" class="btn-arac aktif" type="button"
-          title="Telefonda parmağın ucu örtmemesi için çizgiyi biraz yukarıdan çizer">Ofset: Açık</button>
+        <button id="btn-ofset-toggle" class="btn-arac aktif" type="button" title="Telefonda parmağın ucu örtmemesi için çizgiyi biraz yukarıdan çizer">Ofset: Açık</button>
         <button id="btn-defter-temizle" class="btn-arac" type="button">Temizle</button>
       </div>
     </div>
+  </section>
 
-    <div id="defter-kabugu" class="defter-kabugu"></div>
+  <!-- 4) TUR SONU EKRANI -->
+  <section id="ekran-tur-sonu" class="ekran">
+    <div class="sonuc-kart">
+      <div class="sonuc-ust">
+        <h2 id="tur-sonu-baslik">Tur 1 Bitti!</h2>
+        <p id="tur-sonu-alt" class="sonuc-alt">Bu turda herkesin kelimesi açıldı.</p>
+      </div>
 
-    <div class="defter-sayfa-cubugu">
-      <button id="btn-sayfa-onceki" class="btn btn-kucuk" type="button">← Önceki</button>
-      <span id="defter-sayfa-gostergesi" class="sayfa-gostergesi">Sayfa 1 / 2</span>
-      <button id="btn-sayfa-sonraki" class="btn btn-kucuk" type="button">Sonraki →</button>
+      <div class="sonuc-bolum-baslik">Bu Turun Sonuçları</div>
+      <div id="tur-sonu-ozet-listesi" class="sonuc-liste"></div>
+
+      <div class="sonuc-bolum-baslik">Genel Sıralama</div>
+      <div id="tur-sonu-siralama" class="siralama-liste"></div>
+
+      <div class="sonuc-alt-butonlar">
+        <button id="btn-sonraki-tur" class="btn btn-ana tam-genislik" type="button">Sonraki Tura Geç</button>
+      </div>
     </div>
+  </section>
+
+  <!-- 5) OYUN SONU EKRANI -->
+  <section id="ekran-oyun-sonu" class="ekran">
+    <div class="sonuc-kart">
+      <div class="sonuc-ust sampiyon-alani">
+        <span class="etiket">Oyun Bitti</span>
+        <h2 id="oyun-sonu-sampiyon">Birinci</h2>
+      </div>
+
+      <div class="sonuc-bolum-baslik">Final Sıralaması</div>
+      <div id="oyun-sonu-siralama" class="siralama-liste"></div>
+
+      <div class="lobi-alt-butonlar">
+        <button id="btn-oyun-sonu-cik" class="btn btn-ikincil" type="button">Ana Ekran</button>
+        <button id="btn-oyun-sonu-lobi" class="btn btn-ana" type="button">Yeni Oyun</button>
+      </div>
     </div>
   </section>
 
@@ -147,15 +178,30 @@
           </label>
         </div>
 
-        <label class="alan">
-          <span>Kelime Havuzu</span>
-          <select id="kur-havuz">
-            <option value="Türk Yemekleri" selected>Türk Yemekleri</option>
-            <option value="Kitaplar" disabled>Kitaplar (yakında)</option>
-            <option value="Nesneler" disabled>Nesneler (yakında)</option>
-            <option value="Karışık" disabled>Karışık (yakında)</option>
-          </select>
-        </label>
+        <div class="ayar-ikili">
+          <label class="alan">
+            <span>Tur Sayısı</span>
+            <select id="kur-tur-sayisi">
+              <option value="1">1 Tur</option>
+              <option value="2">2 Tur</option>
+              <option value="3" selected>3 Tur</option>
+              <option value="4">4 Tur</option>
+              <option value="5">5 Tur</option>
+            </select>
+          </label>
+
+          <label class="alan">
+            <span>Kelime Havuzu</span>
+            <select id="kur-havuz">
+              <option value="Türk Yemekleri" selected>Türk Yemekleri</option>
+              <option value="Kitaplar">Kitaplar</option>
+              <option value="Nesneler">Nesneler</option>
+              <option value="Hayvanlar">Hayvanlar</option>
+              <option value="Meslekler">Meslekler</option>
+              <option value="Karışık">Karışık</option>
+            </select>
+          </label>
+        </div>
 
         <p id="kur-hata" class="hata-mesaji" hidden></p>
 
@@ -175,8 +221,7 @@
       <form id="form-oda-katil" class="modal-form" novalidate>
         <label class="alan">
           <span>Oda Kodu (4 Hane)</span>
-          <input id="katil-kod" class="kod-giris" type="text" maxlength="4" placeholder="Örn: K7M2"
-            autocomplete="off" />
+          <input id="katil-kod" class="kod-giris" type="text" maxlength="4" placeholder="Örn: K7M2" autocomplete="off" />
         </label>
 
         <label class="alan">
@@ -196,6 +241,30 @@
     </div>
   </div>
 
+  <!-- MODAL: KELİMEYİ BİL -->
+  <div id="modal-tahmin" class="modal-arka" hidden>
+    <div class="modal-kutu modal-tahmin-kutu" role="dialog" aria-modal="true" aria-labelledby="baslik-tahmin">
+      <div class="modal-ust">
+        <h2 id="baslik-tahmin">Kelimeyi Bil</h2>
+        <button class="btn-kapat" type="button" data-kapat aria-label="Kapat">×</button>
+      </div>
+
+      <div id="tahmin-secim-alani" class="tahmin-secim-alani">
+        <div id="tahmin-hak-bilgi" class="tahmin-hak-bilgi">Tek tahmin hakkın var: yanlış bilirsen bu tur 0.5 puan alırsın.</div>
+        <input id="tahmin-arama" class="tahmin-arama" type="search" placeholder="Listede kelime ara..." autocomplete="off" />
+        <div id="tahmin-kelime-listesi" class="tahmin-kelime-listesi"></div>
+        <p id="tahmin-hata" class="hata-mesaji" hidden></p>
+        <button id="btn-tahmin-gonder" class="btn btn-bil tam-genislik" type="button" disabled>Kelime Seç</button>
+      </div>
+
+      <div id="tahmin-sonuc-alani" class="tahmin-sonuc-alani" hidden>
+        <h3 id="tahmin-sonuc-baslik">Doğru Bildin!</h3>
+        <p id="tahmin-sonuc-detay"></p>
+        <button id="btn-tahmin-sonuc-kapat" class="btn btn-ana tam-genislik" type="button">Harika</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: NASIL OYNANIR -->
   <div id="modal-bilgi" class="modal-arka" hidden>
     <div class="modal-kutu" role="dialog" aria-modal="true" aria-labelledby="baslik-bilgi">
@@ -204,16 +273,16 @@
         <button class="btn-kapat" type="button" data-kapat aria-label="Kapat">×</button>
       </div>
       <ol class="bilgi-listesi">
-        <li>Bir kişi <strong>Oda Kur</strong> diyerek kişi sınırını, kelime havuzunu ve kelime sayısını belirler.</li>
-        <li>Diğerleri 4 haneli kodla (veya linkle) odaya girer, lakabını yazar ve karakterini seçer.</li>
-        <li>Oyun başlayınca herkes arkadaşlarının lakabının altında yazan kelimeyi görür; kendi kelimesi
-          <strong>???</strong> olarak gizlenir.</li>
-        <li>Alttaki defterde seçilen tüm kelimeler yer alır. Sorular sorarak eleyip kendi kelimeni bulmaya çalış!</li>
+        <li>Odayı kuran kişi kişi sınırını, kelime havuzunu, kelime sayısını ve <strong>tur sayısını</strong> belirler.</li>
+        <li>Oyun başlayınca herkes arkadaşlarının kelimesini görür; kendi kelimesi <strong>???</strong> olarak gizlenir.</li>
+        <li>Defterde kalem ve silgiyle kelimeleri eleyip hazır olunca <strong>Kelimeyi Bil</strong> butonundan tek tahminini yap.</li>
+        <li>İlk bilen <strong>11 puan</strong>, sonraki bilenler sırasıyla <strong>9, 7, 5, 4, 3, 2, 1</strong> puan alır; yanlış bilen o tur <strong>0.5 puan</strong> alır. Tüm turlar bitince en yüksek toplam puana sahip oyuncu kazanır!</li>
       </ol>
       <button class="btn btn-ikincil tam-genislik" type="button" data-kapat>Anladım</button>
     </div>
   </div>
-  <!-- MODAL: ÇIKIŞ ONAYI -->
+
+  <!-- MODAL: ONAY PENCERESİ (Çıkış / Turu Bitir) -->
   <div id="modal-cikis-onay" class="modal-arka" hidden>
     <div class="modal-kutu" role="dialog" aria-modal="true" aria-labelledby="baslik-cikis-onay">
       <div class="modal-ust">
@@ -232,5 +301,4 @@
 
   <script type="module" src="script.js"></script>
 </body>
-
 </html>

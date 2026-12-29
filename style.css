@@ -958,4 +958,353 @@ body {
     font-size: 0.72rem;
     opacity: 0.85;
   }
+}/* ========== PUANLAMA, TAHMİN MODALI & TUR/OYUN SONU ========== */
+#ekran-oyun.aktif {
+  display: flex;
+  flex-direction: column;
+}
+
+#ekran-oyun .oyun-ust-cubuk,
+#ekran-oyun .oyuncular-alani {
+  flex: 0 0 auto;
+}
+
+#ekran-oyun .masa-alani {
+  flex: 1 1 auto;
+}
+
+.oyuncu-puan-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.22rem;
+}
+
+.oyuncu-puan-rozet {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #374151;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 0.08rem 0.45rem;
+}
+
+.oyuncu-durum-rozet {
+  font-size: 0.68rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.08rem 0.45rem;
+}
+
+.oyuncu-durum-rozet.bildi {
+  background: #e6f4ec;
+  color: #1e5b3a;
+  border: 1px solid #b7dec7;
+}
+
+.oyuncu-durum-rozet.elendi {
+  background: #fbeae7;
+  color: #9f3320;
+  border: 1px solid #edc3bc;
+}
+
+.oyun-aksiyon-cubugu {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.65rem;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.45rem 0.7rem;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #d7d3c8;
+  border-radius: 12px;
+}
+
+.oyun-ben-ozet {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.oyun-aksiyon-butonlar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-bil {
+  background: #2f6f4e;
+  color: #ffffff;
+  border: 1px solid #2f6f4e;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-bil:hover:not(:disabled) {
+  background: #25593e;
+  border-color: #25593e;
+}
+
+.btn-bil:disabled {
+  background: #d1d5db;
+  border-color: #d1d5db;
+  color: #4b5563;
+  cursor: not-allowed;
+}
+
+/* Tahmin Modalı */
+.modal-tahmin-kutu {
+  display: flex;
+  flex-direction: column;
+  max-height: 86dvh;
+}
+
+.tahmin-secim-alani {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 0;
+}
+
+.tahmin-hak-bilgi {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.tahmin-arama {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.tahmin-kelime-listesi {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  max-height: 44dvh;
+  overflow-y: auto;
+  padding: 0.25rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+.tahmin-kelime-btn {
+  text-align: left;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  word-break: break-word;
+}
+
+.tahmin-kelime-btn:hover:not(:disabled) {
+  border-color: #2f6f4e;
+  background: #f0f9f4;
+}
+
+.tahmin-kelime-btn.secili {
+  background: #2f6f4e;
+  border-color: #2f6f4e;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.tahmin-kelime-btn:disabled {
+  text-decoration: line-through;
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tahmin-sonuc-alani {
+  text-align: center;
+  padding: 0.75rem 0.25rem 0.25rem;
+}
+
+.tahmin-sonuc-alani h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.25rem;
+  color: #1e5b3a;
+}
+
+.tahmin-sonuc-alani p {
+  margin: 0 0 1rem;
+  color: #374151;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* Tur Sonu & Oyun Sonu Ekranları */
+#ekran-tur-sonu.aktif,
+#ekran-oyun-sonu.aktif {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.sonuc-kart {
+  width: 100%;
+  max-width: 560px;
+  background: #ffffff;
+  border: 1px solid #dbd6ca;
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-sizing: border-box;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.09);
+}
+
+.sonuc-ust {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.sonuc-ust h2 {
+  margin: 0.15rem 0 0.25rem;
+  font-size: 1.4rem;
+  color: #1f2937;
+}
+
+.sonuc-alt {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.sampiyon-alani h2 {
+  color: #1e5b3a;
+  font-size: 1.45rem;
+}
+
+.sonuc-bolum-baslik {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+  margin: 0.9rem 0 0.45rem;
+}
+
+.sonuc-liste,
+.siralama-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sonuc-satir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fafaf8;
+}
+
+.sonuc-satir.ben {
+  border-color: #1f2937;
+  background: #f3f4f6;
+}
+
+.sonuc-satir.birinci {
+  border-color: #b7dec7;
+  background: #eef8f2;
+}
+
+.sonuc-sol {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.sonuc-sira {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #4b5563;
+  min-width: 1.6rem;
+  text-align: center;
+}
+
+.sonuc-satir .oyuncu-avatar-kutu {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.sonuc-kimlik {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sonuc-ad {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1f2937;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sonuc-alt-bilgi {
+  font-size: 0.76rem;
+  color: #6b7280;
+}
+
+.sonuc-puan {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #1e5b3a;
+  white-space: nowrap;
+}
+
+.sonuc-puan.sifir {
+  color: #6b7280;
+}
+
+.sonuc-alt-butonlar {
+  margin-top: 1.1rem;
+}
+
+@media (max-width: 600px) {
+  .oyun-aksiyon-cubugu {
+    padding: 0.38rem 0.55rem;
+  }
+
+  .oyun-ben-ozet {
+    font-size: 0.76rem;
+  }
+
+  .btn-bil {
+    padding: 0.34rem 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .tahmin-kelime-listesi {
+    grid-template-columns: 1fr 1fr;
+  }
 }
