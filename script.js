@@ -28,21 +28,34 @@ const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
 // Puan ayarları
-const SIRA_PUANLARI = [11, 9, 7, 5, 4, 3, 2, 1];
+const SIRA_PUANLARI = [23.5, 21, 19, 17, 15, 13, 11, 9, 7, 6, 5, 4, 3, 2, 1];
 const YANLIS_PUANI = 0.5;
 const VARSAYILAN_SIRA_SURESI = 120;
 const KRITIK_SURE_ESIGI = 15;
+const KARAKTER_GORSEL_KULLAN = false;
 
 // 8 yer tutucu karakter.
 const KARAKTERLER = [
   { id: "karakter_1", etiket: "K1", renk: "#4A6FA5", dosya: "assets/avatars/karakter_1.webp" },
   { id: "karakter_2", etiket: "K2", renk: "#5D8A72", dosya: "assets/avatars/karakter_2.webp" },
-  { id: "karakter_3", etiket: "K3", renk: "#B06D53", dosya: "assets/avatars/karakter_3.webp" },
+  { id: "karakter_3", etiket: "K3", renk: "#B55E45", dosya: "assets/avatars/karakter_3.webp" },
   { id: "karakter_4", etiket: "K4", renk: "#7A6A9B", dosya: "assets/avatars/karakter_4.webp" },
-  { id: "karakter_5", etiket: "K5", renk: "#8E735B", dosya: "assets/avatars/karakter_5.webp" },
+  { id: "karakter_5", etiket: "K5", renk: "#7D5E46", dosya: "assets/avatars/karakter_5.webp" },
   { id: "karakter_6", etiket: "K6", renk: "#4F818E", dosya: "assets/avatars/karakter_6.webp" },
-  { id: "karakter_7", etiket: "K7", renk: "#9C5A6E", dosya: "assets/avatars/karakter_7.webp" },
+  { id: "karakter_7", etiket: "K7", renk: "#C26B8A", dosya: "assets/avatars/karakter_7.webp" },
   { id: "karakter_8", etiket: "K8", renk: "#64748B", dosya: "assets/avatars/karakter_8.webp" },
+  { id: "karakter_9", etiket: "K9", renk: "#C99036", dosya: "assets/avatars/karakter_9.webp" },
+  { id: "karakter_10", etiket: "K10", renk: "#3B7A4A", dosya: "assets/avatars/karakter_10.webp" },
+  { id: "karakter_11", etiket: "K11", renk: "#8C3B58", dosya: "assets/avatars/karakter_11.webp" },
+  { id: "karakter_12", etiket: "K12", renk: "#3E5591", dosya: "assets/avatars/karakter_12.webp" },
+  { id: "karakter_13", etiket: "K13", renk: "#7FA35B", dosya: "assets/avatars/karakter_13.webp" },
+  { id: "karakter_14", etiket: "K14", renk: "#B24438", dosya: "assets/avatars/karakter_14.webp" },
+  { id: "karakter_15", etiket: "K15", renk: "#388E87", dosya: "assets/avatars/karakter_15.webp" },
+  { id: "karakter_16", etiket: "K16", renk: "#8D5084", dosya: "assets/avatars/karakter_16.webp" },
+  { id: "karakter_17", etiket: "K17", renk: "#B5A442", dosya: "assets/avatars/karakter_17.webp" },
+  { id: "karakter_18", etiket: "K18", renk: "#D48A5A", dosya: "assets/avatars/karakter_18.webp" },
+  { id: "karakter_19", etiket: "K19", renk: "#4A90B8", dosya: "assets/avatars/karakter_19.webp" },
+  { id: "karakter_20", etiket: "K20", renk: "#4D382B", dosya: "assets/avatars/karakter_20.webp" },
 ];
 
 const KELIME_SAYFA_BASI = 20;
@@ -168,7 +181,7 @@ function turKelimeleriSec(havuzAdi, istenenSayi) {
   return karistir(sonuc);
 }
 
-function avatarIcerigiOlustur(karakter) {
+function avatarSiluetOlustur(karakter) {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("viewBox", "0 0 64 64");
@@ -190,6 +203,22 @@ function avatarIcerigiOlustur(karakter) {
 
   svg.append(arka, omuz, bas);
   return svg;
+}
+
+function avatarIcerigiOlustur(karakter) {
+  if (!KARAKTER_GORSEL_KULLAN || !karakter.dosya) {
+    return avatarSiluetOlustur(karakter);
+  }
+
+  const img = document.createElement("img");
+  img.src = karakter.dosya;
+  img.alt = karakter.etiket;
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.onerror = () => {
+    img.replaceWith(avatarSiluetOlustur(karakter));
+  };
+  return img;
 }
 
 function rastgeleOdaKodu() {
@@ -1218,8 +1247,9 @@ function oyunCiz() {
   const btnDon = document.getElementById("btn-lobiye-don");
   btnDon.textContent = kurucuMu() ? "← Lobi" : "← Çık";
 
-  const alan = document.getElementById("oyun-oyuncular");
+ const alan = document.getElementById("oyun-oyuncular");
   alan.innerHTML = "";
+  alan.classList.toggle("cok-oyuncu", durum.oyuncular.length >= 9);
 
   const kayitlar = durum.turBilenler?.kayitlar || {};
 
