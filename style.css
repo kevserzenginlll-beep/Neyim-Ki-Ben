@@ -3315,3 +3315,78 @@ h3,
     ),
     linear-gradient(150deg, #5c3e26, #3e2817);
 }
+/* ===== YENİ DEFTER TARZI: MAVİ DOKULU (ASSET DENEMESİ) ===== */
+
+/* Seçim kartındaki küçük önizleme */
+.tarz-onizleme-mavi_neseli {
+  background-color: #9ab3bc;
+  background-image:
+    linear-gradient(rgba(165, 196, 206, 0.25), rgba(105, 138, 150, 0.35)),
+    url("assets/defterler/dismavi.jpg");
+  background-size: auto, 90px;
+  background-repeat: repeat;
+}
+
+.tarz-onizleme-mavi_neseli .onizleme-detay {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 7px;
+  height: 12px;
+  background: url("assets/defterler/hareket.png") center bottom / contain no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.75;
+}
+
+/* Oyun ekranı: Mavi dokulu dış kapak */
+#defter-kabugu[data-defter-tarz="mavi_neseli"] {
+  border-radius: 16px;
+  padding: 12px;
+  background-color: #96b0b9;
+  background-image:
+    linear-gradient(rgba(170, 202, 212, 0.28), rgba(110, 146, 158, 0.38)),
+    url("assets/defterler/dismavi.jpg");
+  background-size: auto, 240px;
+  background-repeat: repeat;
+  box-shadow: 0 12px 28px rgba(34, 52, 60, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Akşam modunda kapak gözü yormasın */
+[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] {
+  background-color: #314148;
+  background-image:
+    linear-gradient(rgba(22, 30, 34, 0.62), rgba(16, 22, 26, 0.7)),
+    url("assets/defterler/dismavi.jpg");
+}
+
+/* Sayfaların alt kısmında 5'li karakter şeridi için yer aç */
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa:not(.bos-sayfa) {
+  position: relative;
+  padding-bottom: 62px;
+}
+
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa:not(.bos-sayfa)::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 6px;
+  height: 50px;
+  background: url("assets/defterler/hareket.png") center bottom / contain no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Not sayfasında biraz daha belirgin görünsün */
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa-not::after {
+  opacity: 0.82;
+}
+
+/* Akşam modunda karakter şeridi */
+[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa:not(.bos-sayfa)::after {
+  mix-blend-mode: normal;
+  opacity: 0.55;
+  filter: brightness(0.92);
+}

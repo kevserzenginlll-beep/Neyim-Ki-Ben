@@ -103,6 +103,11 @@ const DEFTER_TARZLARI = [
     ad: "Kıskaçlı Pano",
     ozet: "Ahşap tabla üzerinde pirinç kıskaçlı not panosu",
   },
+  {
+    id: "mavi_neseli",
+    ad: "Mavi Dokulu",
+    ozet: "Mavi dokulu kapak ve sayfa altında hareketli çizimler",
+  },
 ];
 
 const KELIME_SAYFA_BASI = 20;
@@ -819,6 +824,7 @@ function defterTarzArayuzunuHazirla() {
 
   const kayitliTarz = depoOku(DEPO_DEFTER_TARZ_KEY);
   defterTarzUygula(kayitliTarz || "spiral");
+
 }
 
 // ---------------- TAHMİN BUTONU (SADECE SIRADAKİ) ----------------
