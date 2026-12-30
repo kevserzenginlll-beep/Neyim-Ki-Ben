@@ -4810,4 +4810,34 @@ html:not([data-tema="aksam"]) .btn-not-temizle:active {
 html:not([data-tema="aksam"]) .btn-not-temizle:hover {
   background: #d7e5df !important;
   background-color: #d7e5df !important;
+}/* ===== SAYFAYI TEMİZLE BUTONU (ALT ÇUBUK) ===== */
+:root[data-tema="aksam"] #ekran-oyun .defter-alt-araclar .btn,
+:root[data-tema="aksam"] #ekran-oyun .defter-alt-araclar .btn-tehlike,
+:root[data-tema="aksam"] #ekran-oyun .defter-alt-araclar button {
+  background: #2c3631 !important;
+  color: #edf2ed !important;
+  border: 1.5px solid #52645a !important;
+  box-shadow: none !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .defter-alt-araclar .btn:hover,
+:root[data-tema="aksam"] #ekran-oyun .defter-alt-araclar .btn-tehlike:hover,
+:root[data-tema="aksam"] #ekran-oyun .defter-alt-araclar button:hover {
+  background: #36423c !important;
+  color: #ffffff !important;
+}
+
+html:not([data-tema="aksam"]) #ekran-oyun .defter-alt-araclar .btn,
+html:not([data-tema="aksam"]) #ekran-oyun .defter-alt-araclar .btn-tehlike,
+html:not([data-tema="aksam"]) #ekran-oyun .defter-alt-araclar button {
+  background: #e5eeea !important;
+  color: #263834 !important;
+  border: 1.5px solid #b4ccc0 !important;
+  box-shadow: none !important;
+}
+
+html:not([data-tema="aksam"]) #ekran-oyun .defter-alt-araclar .btn:hover,
+html:not([data-tema="aksam"]) #ekran-oyun .defter-alt-araclar .btn-tehlike:hover,
+html:not([data-tema="aksam"]) #ekran-oyun .defter-alt-araclar button:hover {
+  background: #d7e5df !important;
 }
