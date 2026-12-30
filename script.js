@@ -790,21 +790,6 @@ function defterTarzArayuzunuHazirla() {
 
     document.body.appendChild(modal);
   }
-
-  // Oyun ekranı üst çubuğuna kompakt "Tarz" butonu
-  const ustSatir = document.querySelector("#ekran-oyun .ust-arac-satiri");
-  if (ustSatir && !document.getElementById("btn-defter-tarz-oyun")) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "btn-defter-tarz-oyun";
-    btn.className = "btn-arac btn-defter-tarz-oyun";
-    btn.setAttribute("title", "Defter tarzını değiştir");
-    btn.innerHTML =
-      '<svg class="arac-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Defter</span>';
-    btn.addEventListener("click", defterTarzModalAc);
-    ustSatir.appendChild(btn);
-  }
-
   // Oda Kur ve Odaya Katıl formlarına kompakt "Defter Tarzını Değiştir" satırı
   ["form-oda-kur", "form-oda-katil"].forEach((formId) => {
     const form = document.getElementById(formId);
