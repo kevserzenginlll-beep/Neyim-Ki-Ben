@@ -109,9 +109,9 @@ const DEFTER_TARZLARI = [
     ozet: "Mavi dokulu kapak ve sayfa altında hareketli çizimler",
   },
   {
-    id: "yaprak_nilufer",
-    ad: "Yapraklı Nilüfer",
-    ozet: "Yaprak desenli kapak ve köşede nilüfer çizimi",
+    id: "yesil_nilufer",
+    ad: "Yeşil Nilüfer",
+    ozet: "Yeşil desenli kapak ve köşede nilüfer çizimi",
   },
 ];
 

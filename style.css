@@ -3495,18 +3495,18 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-s
 /* ===== YENİ DEFTER TARZI: YAPRAKLI NİLÜFER (GÜNDÜZ + GECE) ===== */
 
 /* Seçim kartındaki küçük önizleme */
-.tarz-onizleme-yaprak_nilufer {
+.tarz-onizleme-yesil_nilufer {
   background-color: #cbd4b9;
   background-image: url("assets/defterler/disyaprak.jpg");
   background-size: 110px;
   background-repeat: repeat;
 }
 
-.tarz-onizleme-yaprak_nilufer .onizleme-sayfa {
+.tarz-onizleme-yesil_nilufer .onizleme-sayfa {
   background: #f7f7f1;
 }
 
-.tarz-onizleme-yaprak_nilufer .onizleme-detay {
+.tarz-onizleme-yesil_nilufer .onizleme-detay {
   position: absolute;
   right: 4px;
   bottom: 4px;
@@ -3517,11 +3517,11 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-s
 }
 
 /* Dış kapak: gündüz (doğal açık yapraklı adaçayı yeşili) */
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] {
   border-radius: 16px;
   padding: 12px;
   background-color: #cbd4b9 !important;
-  background-image: url("assets/defterler/disyaprak.jpg") !important;
+  background-image: url("assets/defterler/disyesil.jpg") !important;
   background-size: 320px !important;
   background-repeat: repeat !important;
   background-blend-mode: normal !important;
@@ -3530,9 +3530,9 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-s
 }
 
 /* Dış kapak: gece (yaprak çizimleri korunan koyu yosun yeşili) */
-html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yaprak_nilufer"] {
+html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yesil_nilufer"] {
   background-color: #4f6751 !important;
-  background-image: url("assets/defterler/disyaprak.jpg") !important;
+  background-image: url("assets/defterler/disyesil.jpg") !important;
   background-size: 320px !important;
   background-repeat: repeat !important;
   background-blend-mode: multiply !important;
@@ -3541,75 +3541,75 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yaprak_nilufer"] {
 }
 
 /* Yaprak: gündüz ferah kırık beyaz */
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-sayfa {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-sayfa {
   background: #f7f7f1 !important;
   border-color: rgba(88, 102, 82, 0.22) !important;
   color: #30362d !important;
 }
 
 /* Yaprak: gece göz yormayan yumuşak taş-adaçayı */
-html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-sayfa {
+html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-sayfa {
   background: #c7cabf !important;
   border-color: rgba(46, 58, 46, 0.34) !important;
   color: #292f27 !important;
 }
 
 /* İç katmanları şeffaf yap (kahverengi arka plan görünmesin) */
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-baslik,
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-cizim-alani,
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-kelime-izgara {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-baslik,
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-cizim-alani,
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-kelime-izgara {
   background: transparent !important;
 }
 
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-baslik {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-baslik {
   border-bottom-color: rgba(88, 102, 82, 0.3) !important;
 }
 
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-kelime {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-kelime {
   background: transparent !important;
   border-color: rgba(82, 96, 78, 0.16) !important;
   color: #30362d !important;
 }
 
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-kelime:hover {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-kelime:hover {
   background: rgba(98, 122, 90, 0.09) !important;
 }
 
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-kelime.elendi {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-kelime.elendi {
   background: rgba(98, 122, 90, 0.05) !important;
 }
 
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-baslik,
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-kelime-metin,
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-kelime-no,
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-not-alani {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-baslik,
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-kelime-metin,
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-kelime-no,
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-not-alani {
   color: #30362d !important;
 }
 
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-kelime-no {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-kelime-no {
   color: #4f6b4b !important;
 }
 
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-kelime.elendi .defter-kelime-metin {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-kelime.elendi .defter-kelime-metin {
   color: rgba(48, 54, 45, 0.48) !important;
   text-decoration-color: rgba(154, 68, 60, 0.65);
 }
 
 /* Kare kutular: gündüz ve gece içi tamamen renksiz, dış hat koyu kahve */
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .kutu-cerceve,
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-kelime.elendi .kutu-cerceve,
-html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yaprak_nilufer"] .kutu-cerceve,
-html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-kelime.elendi .kutu-cerceve {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .kutu-cerceve,
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-kelime.elendi .kutu-cerceve,
+html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yesil_nilufer"] .kutu-cerceve,
+html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-kelime.elendi .kutu-cerceve {
   fill: transparent !important;
   stroke: #4b4337 !important;
 }
 
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .kutu-carpi {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .kutu-carpi {
   stroke: #a6423cc7 !important;
 }
 
 /* Not sayfası çizgileri & Temizle butonu */
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-not-alani {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-not-alani {
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0,
@@ -3619,23 +3619,23 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defte
   ) !important;
 }
 
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-not-alani::placeholder {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-not-alani::placeholder {
   color: rgba(48, 54, 45, 0.48) !important;
 }
 
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .btn-not-temizle {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .btn-not-temizle {
   color: #5d6e55 !important;
   border-color: rgba(93, 110, 85, 0.38) !important;
 }
 
 /* Nilüfer köşe süsü için altta boşluk */
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-sayfa:not(.bos-sayfa) {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-sayfa:not(.bos-sayfa) {
   position: relative;
   padding-bottom: 68px;
 }
 
 /* Mobil ve tek sayfa: sağ alt köşe (sol spiralden uzak) */
-#defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-sayfa:not(.bos-sayfa)::after {
+#defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-sayfa:not(.bos-sayfa)::after {
   content: "";
   position: absolute;
   right: 12px;
@@ -3651,7 +3651,7 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defte
 
 /* Masaüstü çift sayfa: orta spiralden uzak dış alt köşeler */
 @media (min-width: 860px) {
-  #defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-sayfa.sol-sayfa:not(.bos-sayfa)::after {
+  #defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-sayfa.sol-sayfa:not(.bos-sayfa)::after {
     left: 14px;
     right: auto;
     transform: scaleX(-1);
@@ -3659,11 +3659,11 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defte
 }
 
 @media (max-width: 600px) {
-  #defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-sayfa:not(.bos-sayfa) {
+  #defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-sayfa:not(.bos-sayfa) {
     padding-bottom: 58px;
   }
 
-  #defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-sayfa:not(.bos-sayfa)::after {
+  #defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-sayfa:not(.bos-sayfa)::after {
     width: 58px;
     height: 46px;
     right: 10px;
@@ -3672,7 +3672,7 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defte
 }
 
 /* Gece modunda nilüferin parlaklığını ve yeşil doygunluğunu yumuşat */
-html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-sayfa:not(.bos-sayfa)::after {
+html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-sayfa:not(.bos-sayfa)::after {
   filter: brightness(0.83) saturate(0.75);
   opacity: 0.86;
 }
