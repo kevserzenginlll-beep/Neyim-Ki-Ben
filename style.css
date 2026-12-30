@@ -3394,3 +3394,31 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] {
   opacity: 0.55;
   filter: brightness(0.92);
 }
+/* ===== MAVİ DOKULU DEFTER: AÇIK KAHVE YAPRAK ===== */
+
+/* Seçim kartındaki küçük sayfa önizlemesi */
+.tarz-onizleme-mavi_neseli .onizleme-sayfa {
+  background-color: #e6d0b3;
+}
+
+/* Oyun ekranındaki yapraklar (gündüz) */
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa {
+  background-color: #e6d0b3 !important;
+}
+
+/* Eğer akşam modunda da yaprağın açık kahve kalmasını istiyorsan */
+html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa {
+  background-color: #d8be9b !important;
+  color: #352316 !important;
+}
+
+html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-not-alani {
+  color: #352316 !important;
+}
+
+/* Açık kahve zeminde karakterlerin beyaz arka planı gizlensin */
+html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa:not(.bos-sayfa)::after {
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+  filter: none;
+}
