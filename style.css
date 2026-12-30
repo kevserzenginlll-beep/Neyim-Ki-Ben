@@ -2965,7 +2965,7 @@ h3,
       rgba(232, 210, 175, 0.16) 30px);
 }
 
-[data-tema="aksam"] .defter-not-alani::placeholder {
+[data-temizletema="aksam"] .defter-not-alani::placeholder {
   color: rgba(240, 228, 208, 0.42);
 }
 
@@ -4241,8 +4241,14 @@ html:not([data-tema="aksam"]) #ekran-oyun .btn-atla:hover:not(:disabled) {
 }
 
 :root[data-tema="aksam"] #ekran-oyun #defter-kabugu .btn-not-temizle {
-  color: #823c32 !important;
-  border-color: rgba(130, 60, 50, 0.36) !important;
+  background: #2c3631 !important;
+  color: #edf2ed !important;
+  border-color: #4e5e56 !important;
+  box-shadow: none !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .btn-not-temizle:hover {
+  background: #36423c !important;
 }
 
 :root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-imlec.kalem {
