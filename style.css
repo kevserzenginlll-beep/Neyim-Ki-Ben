@@ -3502,11 +3502,11 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-s
 }
 
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .kutu-cerceve {
-  stroke: rgba(47, 44, 40, 0.50) !important;
+  stroke: rgba(71, 66, 60, 0.276) !important;
 }
 
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .kutu-carpi {
-  stroke: #3c5d6b !important;
+  stroke: #ac3535a7 !important;
 }
 
 /* Not sayfası çizgileri */
