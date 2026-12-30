@@ -3394,31 +3394,150 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] {
   opacity: 0.55;
   filter: brightness(0.92);
 }
-/* ===== MAVİ DOKULU DEFTER: AÇIK KAHVE YAPRAK ===== */
+/* ===== MAVİ DOKULU DEFTER (MAT VE SAKİN VERSİYON) ===== */
 
-/* Seçim kartındaki küçük sayfa önizlemesi */
+/* Seçim kartındaki küçük önizleme */
+.tarz-onizleme-mavi_neseli {
+  background-color: #6f8d98;
+  background-image:
+    linear-gradient(rgba(104, 134, 146, 0.56), rgba(82, 110, 122, 0.64)),
+    url("assets/defterler/dismavi.jpg");
+  background-size: auto, 90px;
+  background-repeat: repeat;
+}
+
 .tarz-onizleme-mavi_neseli .onizleme-sayfa {
-  background-color: #e6d0b3;
+  background: #e3ddd3;
 }
 
-/* Oyun ekranındaki yapraklar (gündüz) */
-#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa {
-  background-color: #e6d0b3 !important;
-}
-
-/* Eğer akşam modunda da yaprağın açık kahve kalmasını istiyorsan */
-html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa {
-  background-color: #d8be9b !important;
-  color: #352316 !important;
-}
-
-html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-not-alani {
-  color: #352316 !important;
-}
-
-/* Açık kahve zeminde karakterlerin beyaz arka planı gizlensin */
-html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa:not(.bos-sayfa)::after {
+.tarz-onizleme-mavi_neseli .onizleme-detay {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 7px;
+  height: 12px;
+  background: url("assets/defterler/hareket.png") center bottom / contain no-repeat;
   mix-blend-mode: multiply;
   opacity: 0.72;
+}
+
+/* Dış kapak: gündüz (dokuyu yumuşatan mat mavi-gri perde) */
+#defter-kabugu[data-defter-tarz="mavi_neseli"] {
+  border-radius: 16px;
+  padding: 12px;
+  background-color: #6f8d98 !important;
+  background-image:
+    linear-gradient(rgba(106, 136, 148, 0.58), rgba(82, 110, 122, 0.66)),
+    url("assets/defterler/dismavi.jpg") !important;
+  background-size: auto, 260px !important;
+  background-repeat: repeat !important;
+  border-color: #5d7b87 !important;
+  box-shadow: 0 12px 26px rgba(28, 42, 48, 0.24), inset 0 1px 0 rgba(235, 244, 247, 0.32) !important;
+}
+
+/* Dış kapak: akşam (göz yormayan mat koyu petrol mavisi) */
+html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] {
+  background-color: #243b44 !important;
+  background-image:
+    linear-gradient(rgba(28, 52, 62, 0.72), rgba(20, 38, 46, 0.80)),
+    url("assets/defterler/dismavi.jpg") !important;
+  background-size: auto, 260px !important;
+  background-repeat: repeat !important;
+  border-color: #36525e !important;
+  box-shadow: 0 12px 28px rgba(8, 16, 20, 0.45), inset 0 1px 0 rgba(185, 212, 222, 0.16) !important;
+}
+
+/* Yapraklar: gradient ve eski kahveyi tamamen sıfırla */
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa {
+  background: #e3ddd3 !important;
+  border-color: rgba(74, 88, 94, 0.24) !important;
+  color: #2f2c28 !important;
+}
+
+html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa {
+  background: #c8c3ba !important;
+  border-color: rgba(34, 48, 54, 0.35) !important;
+  color: #262421 !important;
+}
+
+/* İçteki kahverengi kalan alanları şeffaf yap */
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-baslik,
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-cizim-alani,
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime-izgara {
+  background: transparent !important;
+}
+
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime {
+  background: transparent !important;
+  border-color: rgba(68, 76, 80, 0.16) !important;
+  color: #2f2c28 !important;
+}
+
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime:hover {
+  background: rgba(82, 110, 122, 0.10) !important;
+}
+
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime.elendi {
+  background: rgba(82, 110, 122, 0.06) !important;
+  color: rgba(47, 44, 40, 0.44) !important;
+}
+
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-baslik,
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime-metin,
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime-no,
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-not-alani {
+  color: #2f2c28 !important;
+}
+
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .kutu-cerceve {
+  stroke: rgba(47, 44, 40, 0.50) !important;
+}
+
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .kutu-carpi {
+  stroke: #3c5d6b !important;
+}
+
+/* Not sayfası çizgileri */
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-not-alani {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 29px,
+    rgba(68, 82, 88, 0.20) 29px,
+    rgba(68, 82, 88, 0.20) 30px
+  ) !important;
+}
+
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-not-alani::placeholder {
+  color: rgba(47, 44, 40, 0.48) !important;
+}
+
+/* Karakter şeridi */
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa:not(.bos-sayfa) {
+  position: relative;
+  padding-bottom: 62px;
+}
+
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa:not(.bos-sayfa)::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 6px;
+  height: 50px;
+  background: url("assets/defterler/hareket.png") center bottom / contain no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.62;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa-not::after {
+  opacity: 0.80;
+}
+
+html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa:not(.bos-sayfa)::after {
+  mix-blend-mode: multiply;
+  opacity: 0.68;
   filter: none;
 }
