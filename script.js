@@ -61,12 +61,57 @@ const KARAKTERLER = [
   { id: "karakter_20", etiket: "K20", renk: "#4D382B", dosya: "assets/avatars/karakter_20.webp" },
 ];
 
+// 10'lu mürekkep & pastel kalem paleti
+const KALEM_RENKLERI = [
+  { ad: "Mürekkep", deger: "#39281d" },
+  { ad: "Kiremit", deger: "#b54534" },
+  { ad: "Adaçayı", deger: "#3e6b4f" },
+  { ad: "Gece Mavisi", deger: "#2f5682" },
+  { ad: "Hardal", deger: "#b57e22" },
+  { ad: "Erik Moru", deger: "#6f4b82" },
+  { ad: "Gül Kurusu", deger: "#b85c75" },
+  { ad: "Turkuaz", deger: "#2b7c7e" },
+  { ad: "Balkabağı", deger: "#c9692d" },
+  { ad: "Arduvaz", deger: "#52606d" },
+];
+
+const KALEM_KALINLIKLARI = [
+  { ad: "İnce", deger: 1.8 },
+  { ad: "Orta", deger: 2.8 },
+  { ad: "Kalın", deger: 5.2 },
+];
+
+// 4 defter şekli / cilt tarzı
+const DEFTER_TARZLARI = [
+  {
+    id: "spiral",
+    ad: "Kraft Spiral",
+    ozet: "Sıcak kraft kapak ve köşe bantlı spiral defter",
+  },
+  {
+    id: "lastikli",
+    ad: "Lastikli Ajanda",
+    ozet: "Deri tonlu kapak, lastik bant ve kurdele ayraç",
+  },
+  {
+    id: "dikisli",
+    ad: "Dikişli Bez Günlük",
+    ozet: "Keten kenarlı ve ortası iplik dikişli günlük",
+  },
+  {
+    id: "pano",
+    ad: "Kıskaçlı Pano",
+    ozet: "Ahşap tabla üzerinde pirinç kıskaçlı not panosu",
+  },
+];
+
 const KELIME_SAYFA_BASI = 20;
 const MASAUSTU_MIN_GENISLIK = 860;
 const DEPO_OYUNCU_KEY = "ben_kimim_oyuncu_id";
 const DEPO_SON_ODA_KEY = "ben_kimim_son_oda";
 const DEPO_DEFTER_PREFIX = "ben_kimim_defter_";
 const DEPO_TEMA_KEY = "ben_kimim_tema";
+const DEPO_DEFTER_TARZ_KEY = "ben_kimim_defter_tarz";
 
 // Sunucu saat farkı (telefon ve bilgisayarda aynı saniye görünsün)
 let sunucuSaatFarki = 0;
@@ -158,13 +203,16 @@ const durum = {
   oyuncular: [],
 };
 
-// Defter & kalem-silgi durumu (varsayılan kapalı: rahat kaydırma & kutu işaretleme)
+// Defter & kalem-silgi durumu (varsayılan kapalı: rahat kaydırma, kutu işaretleme ve not yazma)
 const defterDurum = {
   arac: "kapali", // "kapali" | "kalem" | "silgi"
-  renk: "#39281d",
+  renk: KALEM_RENKLERI[0].deger,
+  kalinlik: KALEM_KALINLIKLARI[1].deger,
+  tarz: "spiral",
   sayfaIndex: 0,
   sayfaCizimleri: {},
   elenenKelimeler: {}, // { [kelimeGlobalIndex]: true }
+  notMetni: "",
   islemGecmisi: [], // { tur: "cizim", sayfaIndex } | { tur: "isaret", sayfaIndex, kelimeIndex, onceki }
 };
 
@@ -179,6 +227,7 @@ let yeniBilenBaslangic = {};
 let sonCiftSayfaDurumu = window.innerWidth >= MASAUSTU_MIN_GENISLIK;
 let turBitirmeZamanlayici = null;
 let turBitiriliyor = false;
+let notKayitZamanlayici = null;
 
 // Sıra zamanlayıcı kontrolü
 let siraSayacInterval = null;
@@ -199,6 +248,10 @@ function normAdYap(ad) {
 
 function karakterBul(id) {
   return KARAKTERLER.find((k) => k.id === id) || KARAKTERLER[0];
+}
+
+function defterTarzBul(id) {
+  return DEFTER_TARZLARI.find((t) => t.id === id) || DEFTER_TARZLARI[0];
 }
 
 function puanFormat(puan) {
@@ -366,7 +419,6 @@ function ekranGoster(ekranId) {
 }
 
 function temaIkonSvg(aksamMi) {
-  // Akşam modundayken gündüz (güneş), gündüz modundayken akşam (ay) simgesi göster
   if (aksamMi) {
     return '<svg class="arac-ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span>Gündüz</span>';
   }
@@ -385,6 +437,7 @@ function temaUygula(tema) {
     btn.setAttribute("title", aksamMi ? "Gündüz temasına geç" : "Akşam temasına geç");
   });
 
+  renkButonGuncelle();
   if (durum.odaAsama === "oyun") {
     tumCanvaslariBoyutlandir();
   }
@@ -422,6 +475,7 @@ function temaHazirla() {
 }
 
 function modalAc(modalId) {
+  renkPaletiKapat();
   document.getElementById(modalId).hidden = false;
 }
 
@@ -477,6 +531,309 @@ function tumOyuncularBittiMi(oyuncular, kayitlar) {
   return oyuncular.every(
     (o) => Boolean(kayitlar[o.id]) || o.turDurum === "bildi" || o.turDurum === "yanlis"
   );
+}
+
+// ---------------- AÇILIR 10'LU RENK PALETİ & KALINLIK ----------------
+function aktifKalemRengi(renk) {
+  const ham = renk || "#39281d";
+  const aksamMi = document.documentElement.dataset.tema === "aksam";
+  if (!aksamMi) return ham;
+
+  const k = ham.toLowerCase();
+  if (k === "#39281d" || k === "#2b1d13") return "#f0e4d0";
+  if (k === "#2f5682") return "#8fb8e6";
+  if (k === "#52606d") return "#bcc9d4";
+  if (k === "#6f4b82") return "#cba9df";
+  if (k === "#3e6b4f") return "#8ec9a3";
+  return ham;
+}
+
+function renkPaletiKapat() {
+  const popover = document.getElementById("renk-palet-popover");
+  const tetik = document.getElementById("btn-renk-ac");
+  if (popover) popover.hidden = true;
+  if (tetik) tetik.setAttribute("aria-expanded", "false");
+}
+
+function renkPaletiPopoverKonumla(tetikBtn, popover) {
+  const rect = tetikBtn.getBoundingClientRect();
+  const pGenislik = popover.offsetWidth || 244;
+  const pYukseklik = popover.offsetHeight || 168;
+  const pay = 10;
+
+  let sol = rect.left + rect.width / 2 - pGenislik / 2;
+  sol = Math.max(pay, Math.min(window.innerWidth - pGenislik - pay, sol));
+
+  let ust = rect.bottom + 8;
+  if (ust + pYukseklik > window.innerHeight - pay && rect.top - pYukseklik - 8 > pay) {
+    ust = rect.top - pYukseklik - 8;
+  }
+
+  popover.style.left = `${Math.round(sol)}px`;
+  popover.style.top = `${Math.round(ust)}px`;
+}
+
+function renkButonGuncelle() {
+  const daire = document.getElementById("btn-renk-ac-daire");
+  if (daire) {
+    daire.style.background = aktifKalemRengi(defterDurum.renk);
+  }
+  document.querySelectorAll(".palet-renk-btn").forEach((btn) => {
+    const renk = btn.dataset.renk;
+    const secili = renk.toLowerCase() === defterDurum.renk.toLowerCase();
+    btn.classList.toggle("secili", secili);
+    btn.setAttribute("aria-pressed", String(secili));
+    btn.style.setProperty("--swatch-renk", aktifKalemRengi(renk));
+  });
+  document.querySelectorAll(".palet-kalinlik-btn").forEach((btn) => {
+    const secili = Number(btn.dataset.kalinlik) === Number(defterDurum.kalinlik);
+    btn.classList.toggle("secili", secili);
+    btn.setAttribute("aria-pressed", String(secili));
+  });
+}
+
+function renkPaletiHazirla() {
+  if (document.getElementById("btn-renk-ac")) return;
+
+  const eskiButonlar = Array.from(document.querySelectorAll(".btn-renk"));
+  const referans = eskiButonlar[0] || document.getElementById("btn-arac-silgi");
+  if (!referans || !referans.parentElement) return;
+
+  const kapsayici = document.createElement("div");
+  kapsayici.className = "renk-palet-kapsayici";
+
+  const tetik = document.createElement("button");
+  tetik.type = "button";
+  tetik.id = "btn-renk-ac";
+  tetik.className = "btn-arac btn-renk-ac";
+  tetik.setAttribute("aria-haspopup", "true");
+  tetik.setAttribute("aria-expanded", "false");
+  tetik.setAttribute("title", "Kalem rengi ve kalınlığı");
+  tetik.innerHTML =
+    '<span id="btn-renk-ac-daire" class="btn-renk-ac-daire"></span><svg class="renk-ok-ikon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>';
+
+  const popover = document.createElement("div");
+  popover.id = "renk-palet-popover";
+  popover.className = "renk-palet-popover";
+  popover.hidden = true;
+
+  const baslik = document.createElement("div");
+  baslik.className = "palet-baslik";
+  baslik.textContent = "Kalem Rengi";
+
+  const renkIzgara = document.createElement("div");
+  renkIzgara.className = "palet-renk-izgara";
+
+  KALEM_RENKLERI.forEach((r) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "palet-renk-btn";
+    btn.dataset.renk = r.deger;
+    btn.setAttribute("title", r.ad);
+    btn.setAttribute("aria-label", r.ad);
+    btn.style.setProperty("--swatch-renk", r.deger);
+    btn.addEventListener("click", () => {
+      defterDurum.renk = r.deger;
+      defterDurum.arac = "kalem";
+      renkButonGuncelle();
+      aracDurumuGuncelle();
+      renkPaletiKapat();
+    });
+    renkIzgara.appendChild(btn);
+  });
+
+  const kalinlikBaslik = document.createElement("div");
+  kalinlikBaslik.className = "palet-baslik palet-baslik-alt";
+  kalinlikBaslik.textContent = "Uç Kalınlığı";
+
+  const kalinlikSatir = document.createElement("div");
+  kalinlikSatir.className = "palet-kalinlik-satir";
+
+  KALEM_KALINLIKLARI.forEach((k) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "palet-kalinlik-btn";
+    btn.dataset.kalinlik = String(k.deger);
+    btn.innerHTML = `<span class="kalinlik-nokta" style="width:${Math.round(k.deger * 2.2 + 2)}px;height:${Math.round(k.deger * 2.2 + 2)}px"></span><span>${k.ad}</span>`;
+    btn.addEventListener("click", () => {
+      defterDurum.kalinlik = k.deger;
+      if (defterDurum.arac !== "kalem") {
+        defterDurum.arac = "kalem";
+        aracDurumuGuncelle();
+      }
+      renkButonGuncelle();
+    });
+    kalinlikSatir.appendChild(btn);
+  });
+
+  popover.append(baslik, renkIzgara, kalinlikBaslik, kalinlikSatir);
+  kapsayici.appendChild(tetik);
+  document.body.appendChild(popover);
+
+  if (eskiButonlar.length > 0) {
+    referans.parentElement.insertBefore(kapsayici, referans);
+    eskiButonlar.forEach((b) => b.remove());
+  } else {
+    referans.parentElement.insertBefore(kapsayici, referans.nextSibling);
+  }
+
+  tetik.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const acilacak = popover.hidden;
+    if (acilacak) {
+      renkButonGuncelle();
+      popover.hidden = false;
+      tetik.setAttribute("aria-expanded", "true");
+      renkPaletiPopoverKonumla(tetik, popover);
+    } else {
+      renkPaletiKapat();
+    }
+  });
+
+  popover.addEventListener("click", (e) => {
+    e.stopPropagation();
+  });
+
+  document.addEventListener("click", () => {
+    if (!popover.hidden) renkPaletiKapat();
+  });
+
+  window.addEventListener("scroll", () => {
+    if (!popover.hidden) renkPaletiKapat();
+  }, { passive: true });
+
+  renkButonGuncelle();
+}
+
+// ---------------- DEFTER TARZINI DEĞİŞTİR (4 STİL) ----------------
+function defterTarzUygula(tarzId) {
+  const secilen = defterTarzBul(tarzId);
+  defterDurum.tarz = secilen.id;
+  depoYaz(DEPO_DEFTER_TARZ_KEY, secilen.id);
+
+  const kabuk = document.getElementById("defter-kabugu");
+  if (kabuk) {
+    kabuk.dataset.defterTarz = secilen.id;
+  }
+
+  document.querySelectorAll("[data-defter-tarz-ozet]").forEach((el) => {
+    el.textContent = secilen.ad;
+  });
+
+  document.querySelectorAll(".defter-tarz-kart").forEach((kart) => {
+    const aktif = kart.dataset.tarz === secilen.id;
+    kart.classList.toggle("secili", aktif);
+    kart.setAttribute("aria-pressed", String(aktif));
+  });
+
+  if (durum.odaAsama === "oyun") {
+    requestAnimationFrame(tumCanvaslariBoyutlandir);
+  }
+}
+
+function defterTarzModalAc() {
+  renkPaletiKapat();
+  defterTarzUygula(defterDurum.tarz);
+  modalAc("modal-defter-tarz");
+}
+
+function defterTarzArayuzunuHazirla() {
+  if (!document.getElementById("modal-defter-tarz")) {
+    const modal = document.createElement("div");
+    modal.id = "modal-defter-tarz";
+    modal.className = "modal-arka";
+    modal.hidden = true;
+
+    const kart = document.createElement("div");
+    kart.className = "modal-kart";
+
+    const ust = document.createElement("div");
+    ust.className = "modal-ust";
+    ust.innerHTML = '<h2>Defter Tarzını Değiştir</h2><button type="button" class="btn-kapat" aria-label="Kapat">×</button>';
+    ust.querySelector(".btn-kapat").addEventListener("click", () => modalKapat(modal));
+
+    const aciklama = document.createElement("p");
+    aciklama.className = "defter-tarz-aciklama";
+    aciklama.textContent = "Seçimin bu cihazda saklanır; tüm odalarda kendi defterinle oynarsın.";
+
+    const izgara = document.createElement("div");
+    izgara.className = "defter-tarz-izgara";
+
+    DEFTER_TARZLARI.forEach((tarz) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "defter-tarz-kart";
+      btn.dataset.tarz = tarz.id;
+      btn.innerHTML =
+        `<div class="tarz-onizleme tarz-onizleme-${tarz.id}" aria-hidden="true">` +
+        `<span class="onizleme-sayfa"></span><span class="onizleme-detay"></span>` +
+        `</div>` +
+        `<div class="tarz-bilgi"><strong>${tarz.ad}</strong><span>${tarz.ozet}</span></div>`;
+      btn.addEventListener("click", () => {
+        defterTarzUygula(tarz.id);
+      });
+      izgara.appendChild(btn);
+    });
+
+    const tamamBtn = document.createElement("button");
+    tamamBtn.type = "button";
+    tamamBtn.className = "btn btn-ana defter-tarz-tamam";
+    tamamBtn.textContent = "Tamam";
+    tamamBtn.addEventListener("click", () => modalKapat(modal));
+
+    kart.append(ust, aciklama, izgara, tamamBtn);
+    modal.appendChild(kart);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modalKapat(modal);
+    });
+
+    document.body.appendChild(modal);
+  }
+
+  // Oyun ekranı üst çubuğuna kompakt "Tarz" butonu
+  const ustSatir = document.querySelector("#ekran-oyun .ust-arac-satiri");
+  if (ustSatir && !document.getElementById("btn-defter-tarz-oyun")) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "btn-defter-tarz-oyun";
+    btn.className = "btn-arac btn-defter-tarz-oyun";
+    btn.setAttribute("title", "Defter tarzını değiştir");
+    btn.innerHTML =
+      '<svg class="arac-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Defter</span>';
+    btn.addEventListener("click", defterTarzModalAc);
+    ustSatir.appendChild(btn);
+  }
+
+  // Oda Kur ve Odaya Katıl formlarına kompakt "Defter Tarzını Değiştir" satırı
+  ["form-oda-kur", "form-oda-katil"].forEach((formId) => {
+    const form = document.getElementById(formId);
+    if (!form || form.querySelector(".defter-ayar-satiri")) return;
+
+    const satir = document.createElement("div");
+    satir.className = "defter-ayar-satiri";
+    satir.innerHTML =
+      '<div class="defter-ayar-metin">' +
+      '<strong>Defter Tarzı</strong>' +
+      '<span data-defter-tarz-ozet="1">Kraft Spiral</span>' +
+      '</div>' +
+      '<button type="button" class="btn-defter-ayar-ac">Değiştir</button>';
+    satir.querySelector(".btn-defter-ayar-ac").addEventListener("click", defterTarzModalAc);
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const hataEl = form.querySelector(".hata, .form-hata");
+    const hedef = hataEl || submitBtn;
+    if (hedef && hedef.parentElement === form) {
+      form.insertBefore(satir, hedef);
+    } else if (submitBtn && submitBtn.parentElement) {
+      submitBtn.parentElement.insertBefore(satir, submitBtn);
+    } else {
+      form.appendChild(satir);
+    }
+  });
+
+  const kayitliTarz = depoOku(DEPO_DEFTER_TARZ_KEY);
+  defterTarzUygula(kayitliTarz || "spiral");
 }
 
 // ---------------- TAHMİN BUTONU (SADECE SIRADAKİ) ----------------
@@ -654,7 +1011,6 @@ function siraSayacGuncelle() {
 
   tahminButonunuGuncelle();
 
-  // Sıra elden çıktıysa ve seçim ekranı hâlâ açıksa kapat (sonuç ekranı açıksa bırak)
   const tahminModal = document.getElementById("modal-tahmin");
   const secimAlani = document.getElementById("tahmin-secim-alani");
   if (!bende && tahminModal && !tahminModal.hidden && secimAlani && !secimAlani.hidden) {
@@ -708,13 +1064,26 @@ function karakterSeciciCiz(konteynerId, seciliAnahtar) {
   });
 }
 
-// ---------------- SAYFALI DEFTER, KUTUCUKLAR & KALEM/SİLGİ ----------------
+// ---------------- SAYFALI DEFTER, NOT SAYFASI & KALEM/SİLGİ ----------------
 function ciftSayfaMi() {
   return window.innerWidth >= MASAUSTU_MIN_GENISLIK;
 }
 
-function toplamSayfaSayisi() {
+function kelimeSayfaSayisi() {
   return Math.max(1, Math.ceil(durum.oyunKelimeleri.length / KELIME_SAYFA_BASI));
+}
+
+// Kelime sayfalarından sonra her zaman +1 klavyeyle yazılabilir Not Sayfası eklenir
+function toplamSayfaSayisi() {
+  return kelimeSayfaSayisi() + 1;
+}
+
+function notSayfasiMi(sayfaIndex) {
+  return sayfaIndex === kelimeSayfaSayisi();
+}
+
+function sayfaEtiketi(sayfaIndex) {
+  return notSayfasiMi(sayfaIndex) ? `${sayfaIndex + 1} (Not)` : String(sayfaIndex + 1);
 }
 
 function gorunenSayfaIndeksleri() {
@@ -743,6 +1112,7 @@ function defterYerelKaydet() {
       JSON.stringify({
         elenenKelimeler: defterDurum.elenenKelimeler,
         sayfaCizimleri: defterDurum.sayfaCizimleri,
+        notMetni: defterDurum.notMetni || "",
       })
     );
   } catch { }
@@ -758,6 +1128,7 @@ function defterYerelYukle(kod, oyunId) {
     if (veri && typeof veri === "object") {
       defterDurum.elenenKelimeler = veri.elenenKelimeler || {};
       defterDurum.sayfaCizimleri = veri.sayfaCizimleri || {};
+      defterDurum.notMetni = typeof veri.notMetni === "string" ? veri.notMetni : "";
     }
   } catch { }
 }
@@ -768,9 +1139,14 @@ function defterYerelTemizle(kod, oyunId) {
 }
 
 function defteriSifirla() {
+  if (notKayitZamanlayici) {
+    clearTimeout(notKayitZamanlayici);
+    notKayitZamanlayici = null;
+  }
   defterDurum.sayfaIndex = 0;
   defterDurum.sayfaCizimleri = {};
   defterDurum.elenenKelimeler = {};
+  defterDurum.notMetni = "";
   defterDurum.islemGecmisi = [];
   defterDurum.arac = "kapali";
   aracDurumuGuncelle();
@@ -801,15 +1177,6 @@ function kelimeIsaretToggle(kelimeIndex, sayfaIndex, hucreEl) {
   defterYerelKaydet();
 }
 
-function aktifKalemRengi(renk) {
-  const ham = renk || "#39281d";
-  const aksamMi = document.documentElement.dataset.tema === "aksam";
-  if (aksamMi && (ham.toLowerCase() === "#39281d" || ham.toLowerCase() === "#2b1d13")) {
-    return "#f0e4d0";
-  }
-  return ham;
-}
-
 function canvasCizimUygula(ctx, genislik, yukseklik, cizgiler) {
   ctx.clearRect(0, 0, genislik, yukseklik);
   if (!cizgiler || !cizgiler.length) return;
@@ -832,7 +1199,7 @@ function canvasCizimUygula(ctx, genislik, yukseklik, cizgiler) {
       const gosterRenk = aktifKalemRengi(cizgi.renk);
       ctx.strokeStyle = gosterRenk;
       ctx.fillStyle = gosterRenk;
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = Number(cizgi.kalinlik || 2.6);
     }
 
     if (noktalar.length === 1) {
@@ -909,14 +1276,23 @@ function imlecGuncelle(imlec, px, py) {
   imlec.className = `defter-imlec ${defterDurum.arac}`;
   imlec.style.left = `${px}px`;
   imlec.style.top = `${py}px`;
-  imlec.style.borderColor = defterDurum.arac === "kalem" ? aktifKalemRengi(defterDurum.renk) : "";
+  if (defterDurum.arac === "kalem") {
+    const cap = Math.max(8, Math.round(Number(defterDurum.kalinlik || 2.8) * 2.2));
+    imlec.style.width = `${cap}px`;
+    imlec.style.height = `${cap}px`;
+    imlec.style.borderColor = aktifKalemRengi(defterDurum.renk);
+  } else {
+    imlec.style.width = "";
+    imlec.style.height = "";
+    imlec.style.borderColor = "";
+  }
 }
 
 function silgiIleKutuSil(clientX, clientY, canvas, sayfaIndex) {
   const alan = canvas.parentElement;
   if (!alan) return;
 
-  const pay = 10; // Parmakla rahat tutturmak için kutu çevresinde küçük pay
+  const pay = 10;
   let degisti = false;
 
   alan.querySelectorAll(".defter-kelime.elendi").forEach((hucre) => {
@@ -970,6 +1346,7 @@ function canvasOlaylariBagla(canvas, imlec, sayfaIndex) {
     aktifCizgi = {
       mod: defterDurum.arac,
       renk: defterDurum.renk,
+      kalinlik: defterDurum.kalinlik,
       noktalar: [{ nx: nokta.nx, ny: nokta.ny }],
     };
     defterDurum.sayfaCizimleri[sayfaIndex].push(aktifCizgi);
@@ -1097,9 +1474,73 @@ function sayfaElemaniOlustur(sayfaIndex, tarafSinifi) {
   return sayfa;
 }
 
+function notSayfasiOlustur(sayfaIndex, tarafSinifi) {
+  const sayfa = document.createElement("div");
+  sayfa.className = `defter-sayfa defter-sayfa-not ${tarafSinifi}`;
+  sayfa.dataset.notSayfasi = "1";
+
+  const baslik = document.createElement("div");
+  baslik.className = "defter-baslik";
+
+  const baslikSol = document.createElement("span");
+  baslikSol.textContent = `Sayfa ${sayfaIndex + 1} · Notlar`;
+
+  const notTemizleBtn = document.createElement("button");
+  notTemizleBtn.type = "button";
+  notTemizleBtn.className = "btn-not-temizle";
+  notTemizleBtn.textContent = "Yazıyı sil";
+  notTemizleBtn.hidden = !(defterDurum.notMetni && defterDurum.notMetni.trim());
+
+  baslik.append(baslikSol, notTemizleBtn);
+
+  const cizimAlani = document.createElement("div");
+  cizimAlani.className = "defter-cizim-alani defter-not-kapsayici";
+
+  const textarea = document.createElement("textarea");
+  textarea.className = "defter-not-alani";
+  textarea.placeholder =
+    "İpuçlarını veya elemelerini klavyeden yaz... (Kalemi açıp üzerine çizim de yapabilirsin)";
+  textarea.value = defterDurum.notMetni || "";
+  textarea.setAttribute("aria-label", "Not sayfası metin alanı");
+  textarea.spellcheck = false;
+
+  textarea.addEventListener("input", () => {
+    defterDurum.notMetni = textarea.value;
+    notTemizleBtn.hidden = !textarea.value.trim();
+    clearTimeout(notKayitZamanlayici);
+    notKayitZamanlayici = setTimeout(() => {
+      defterYerelKaydet();
+    }, 180);
+  });
+
+  notTemizleBtn.addEventListener("click", () => {
+    defterDurum.notMetni = "";
+    textarea.value = "";
+    notTemizleBtn.hidden = true;
+    defterYerelKaydet();
+    if (defterDurum.arac === "kapali") textarea.focus();
+  });
+
+  const canvas = document.createElement("canvas");
+  canvas.className = "defter-canvas";
+  canvas.dataset.sayfa = String(sayfaIndex);
+
+  const imlec = document.createElement("div");
+  imlec.className = `defter-imlec ${defterDurum.arac === "silgi" ? "silgi" : "kalem"}`;
+  imlec.hidden = true;
+
+  canvasOlaylariBagla(canvas, imlec, sayfaIndex);
+
+  cizimAlani.append(textarea, canvas, imlec);
+  sayfa.append(baslik, cizimAlani);
+  return sayfa;
+}
+
 function defterCiz(yon = "") {
   const kabuk = document.getElementById("defter-kabugu");
   if (!kabuk) return;
+
+  kabuk.dataset.defterTarz = defterDurum.tarz || "spiral";
 
   const toplam = toplamSayfaSayisi();
   const cift = ciftSayfaMi();
@@ -1112,13 +1553,16 @@ function defterCiz(yon = "") {
     defterDurum.sayfaIndex = Math.floor(defterDurum.sayfaIndex / 2) * 2;
   }
 
+  const sayfaOlustur = (idx, taraf) =>
+    notSayfasiMi(idx) ? notSayfasiOlustur(idx, taraf) : sayfaElemaniOlustur(idx, taraf);
+
   kabuk.innerHTML = "";
   const gorunenler = gorunenSayfaIndeksleri();
 
   if (cift) {
-    kabuk.appendChild(sayfaElemaniOlustur(gorunenler[0], "sol-sayfa"));
+    kabuk.appendChild(sayfaOlustur(gorunenler[0], "sol-sayfa"));
     if (gorunenler.length > 1) {
-      kabuk.appendChild(sayfaElemaniOlustur(gorunenler[1], "sag-sayfa"));
+      kabuk.appendChild(sayfaOlustur(gorunenler[1], "sag-sayfa"));
     } else {
       const bos = document.createElement("div");
       bos.className = "defter-sayfa sag-sayfa bos-sayfa";
@@ -1126,7 +1570,7 @@ function defterCiz(yon = "") {
       kabuk.appendChild(bos);
     }
   } else {
-    kabuk.appendChild(sayfaElemaniOlustur(gorunenler[0], "sol-sayfa"));
+    kabuk.appendChild(sayfaOlustur(gorunenler[0], "sol-sayfa"));
   }
 
   if (yon === "ileri" || yon === "geri") {
@@ -1139,9 +1583,9 @@ function defterCiz(yon = "") {
   const btnSonraki = document.getElementById("btn-sayfa-sonraki");
 
   if (cift && gorunenler.length > 1) {
-    gosterge.textContent = `Sayfa ${gorunenler[0] + 1}–${gorunenler[1] + 1} / ${toplam}`;
+    gosterge.textContent = `Sayfa ${sayfaEtiketi(gorunenler[0])}–${sayfaEtiketi(gorunenler[1])} / ${toplam}`;
   } else {
-    gosterge.textContent = `Sayfa ${gorunenler[0] + 1} / ${toplam}`;
+    gosterge.textContent = `Sayfa ${sayfaEtiketi(gorunenler[0])} / ${toplam}`;
   }
 
   const adim = cift ? 2 : 1;
@@ -1225,6 +1669,9 @@ function defterGorunenleriTemizle() {
     const canvas = document.querySelector(`.defter-canvas[data-sayfa="${idx}"]`);
     if (canvas) canvasYenidenCiz(canvas, idx);
 
+    // Not sayfasındaki klavye yazısı korunur (kendi "Yazıyı sil" butonu var)
+    if (notSayfasiMi(idx)) return;
+
     const bas = idx * KELIME_SAYFA_BASI;
     for (let k = bas; k < bas + KELIME_SAYFA_BASI; k++) {
       delete defterDurum.elenenKelimeler[k];
@@ -1297,6 +1744,7 @@ function odaDurumunuSifirla() {
   sonZamanAsimiSiraNo = -1;
   sonOtoGecisSiraNo = -1;
   seciliTahminKelime = "";
+  renkPaletiKapat();
   defteriSifirla();
 }
 
@@ -1462,6 +1910,7 @@ function odaDinlemeyiBaslat(kod) {
         }
       } else if (durum.odaAsama === "tur_sonu") {
         siraSayacDurdur();
+        renkPaletiKapat();
         if (turBitirmeZamanlayici) {
           clearTimeout(turBitirmeZamanlayici);
           turBitirmeZamanlayici = null;
@@ -1472,6 +1921,7 @@ function odaDinlemeyiBaslat(kod) {
         ekranGoster("ekran-tur-sonu");
       } else if (durum.odaAsama === "oyun_sonu") {
         siraSayacDurdur();
+        renkPaletiKapat();
         if (turBitirmeZamanlayici) {
           clearTimeout(turBitirmeZamanlayici);
           turBitirmeZamanlayici = null;
@@ -1482,6 +1932,7 @@ function odaDinlemeyiBaslat(kod) {
         ekranGoster("ekran-oyun-sonu");
       } else {
         siraSayacDurdur();
+        renkPaletiKapat();
         if (turBitirmeZamanlayici) {
           clearTimeout(turBitirmeZamanlayici);
           turBitirmeZamanlayici = null;
@@ -1504,7 +1955,7 @@ async function otomatikOdaKontrol() {
 
   try {
     const snap = await get(ref(db, `odalar/${kayitliKod}`));
-    if (durum.odaKodu) return; // Kullanıcı bu sırada başka bir odaya girdiyse dokunma
+    if (durum.odaKodu) return;
     if (!snap.exists()) {
       sonOdaSil();
       return;
@@ -1656,7 +2107,6 @@ async function odadanCik() {
     if (kalanOyuncuSayisi === 0) {
       await remove(ref(db, `odalar/${kod}`));
     } else {
-      // Oyun esnasında çıkanın puanını, kelimesini ve sırasını yedekle
       if (asama !== "lobi" && benYedek) {
         await set(ref(db, `odalar/${kod}/ayrilanOyuncular/${benimId}`), {
           id: benimId,
@@ -2226,7 +2676,6 @@ function tahminModaliniAc() {
 karakterSeciciCiz("kur-avatar-listesi", "seciliAvatarKur");
 karakterSeciciCiz("katil-avatar-listesi", "seciliAvatarKatil");
 
-// Yanlışlıkla sekmeyi kapatma uyarısı
 window.addEventListener("beforeunload", (e) => {
   if (durum.odaAsama === "oyun" && durum.odaKodu && !odadanCikiyorum) {
     e.preventDefault();
@@ -2260,6 +2709,7 @@ document.querySelectorAll(".modal-arka").forEach((modal) => {
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
+    renkPaletiKapat();
     document.querySelectorAll(".modal-arka").forEach((m) => modalKapat(m));
   }
 });
@@ -2272,17 +2722,8 @@ document.getElementById("btn-arac-kalem").addEventListener("click", () => {
 
 document.getElementById("btn-arac-silgi").addEventListener("click", () => {
   defterDurum.arac = defterDurum.arac === "silgi" ? "kapali" : "silgi";
+  renkPaletiKapat();
   aracDurumuGuncelle();
-});
-
-document.querySelectorAll(".btn-renk").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    defterDurum.renk = btn.dataset.renk;
-    defterDurum.arac = "kalem";
-    document.querySelectorAll(".btn-renk").forEach((b) => b.classList.remove("secili"));
-    btn.classList.add("secili");
-    aracDurumuGuncelle();
-  });
 });
 
 document.getElementById("btn-defter-geri-al").addEventListener("click", defterGeriAl);
@@ -2309,6 +2750,7 @@ document.getElementById("btn-sayfa-sonraki").addEventListener("click", () => {
 
 let resizeZamanlayici = null;
 window.addEventListener("resize", () => {
+  renkPaletiKapat();
   if (durum.odaAsama !== "oyun") return;
   clearTimeout(resizeZamanlayici);
   resizeZamanlayici = setTimeout(() => {
@@ -2514,7 +2956,7 @@ document.getElementById("form-oda-kur").addEventListener("submit", async (e) => 
   }
 });
 
-// Odaya Katıl Formu (Oyun sırasında katılma + puan/kelime kurtarma)
+// Odaya Katıl Formu
 document.getElementById("form-oda-katil").addEventListener("submit", async (e) => {
   e.preventDefault();
   hataGoster("katil-hata", "");
@@ -2552,10 +2994,8 @@ document.getElementById("form-oda-katil").addEventListener("submit", async (e) =
     const oyuncuSayisi = Object.keys(mevcutOyuncular).length;
     const kisiSiniri = Number(oda.ayarlar?.kisiSiniri || 6);
 
-    // 1) Aynı cihaz/tarayıcı zaten odada kayıtlı mı?
     let hedefOyuncu = mevcutOyuncular[benimId] || null;
 
-    // 2) Değilse, bağlantı kopmuş (çevrimdışı) aynı isimli oyuncu var mı?
     if (!hedefOyuncu) {
       const isimEslesen = Object.values(mevcutOyuncular).find(
         (o) => normAdYap(o.ad) === normAd
@@ -2571,7 +3011,6 @@ document.getElementById("form-oda-katil").addEventListener("submit", async (e) =
       }
     }
 
-    // 3) Odadan açıkça ayrılmış eski bir oyuncu mu geri dönüyor?
     let ayrilanKayit = null;
     if (!hedefOyuncu) {
       ayrilanKayit =
@@ -2580,7 +3019,6 @@ document.getElementById("form-oda-katil").addEventListener("submit", async (e) =
         null;
     }
 
-    // 4) Yedek kayıtta yoksa bile önceki tur geçmişinde aynı isim varsa puanını kurtar
     let gecmisKayitId = "";
     let gecmisAvatar = "";
     if (!hedefOyuncu && !ayrilanKayit && oda.turGecmisi) {
@@ -2599,7 +3037,6 @@ document.getElementById("form-oda-katil").addEventListener("submit", async (e) =
       });
     }
 
-    // Yeni bir oyuncu giriyorsa kişi sınırını kontrol et
     if (!hedefOyuncu && oyuncuSayisi >= kisiSiniri) {
       hataGoster("katil-hata", "Bu oda dolu.");
       return;
@@ -2806,6 +3243,7 @@ document.getElementById("btn-cikis-onayla").addEventListener("click", async () =
   }
 });
 
+defterTarzArayuzunuHazirla();
+renkPaletiHazirla();
 temaHazirla();
-// Sayfa açıldığında açık kalmış oda varsa otomatik geri bağlan
 otomatikOdaKontrol();
