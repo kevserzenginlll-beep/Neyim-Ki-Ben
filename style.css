@@ -3675,80 +3675,299 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter
 html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter-sayfa:not(.bos-sayfa)::after {
   filter: brightness(0.83) saturate(0.75);
   opacity: 0.86;
-}/* ===== MASA BÜTÜNLÜĞÜ, KOMPAKT OYUNCU ŞERİDİ & 3D DEFTER ===== */
+}
+/* ===== YUVARLAK OYUNCU ROZETLERİ, MASA BÜTÜNLÜĞÜ & YENİ GECE MODU ===== */
 
-/* 1) Tek parça, göz yormayan mat masa zemini (ekran artık ikiye bölünmez) */
+/* 1) Tek parça masa zemini (ekran ikiye bölünmez) */
 #ekran-oyun {
-  --oyun-zemin-1: #dfd7c9;
-  --oyun-zemin-2: #cfc4b2;
-  --oyun-ust-bg: rgba(247, 242, 234, 0.72);
-  --oyun-cam-bg: rgba(250, 246, 238, 0.68);
-  --oyun-cam-kenar: rgba(94, 74, 56, 0.16);
-  --oyun-ayrac: rgba(94, 74, 56, 0.22);
+  --oyun-zemin-1: #e2dacd;
+  --oyun-zemin-2: #d0c6b5;
+  --oyun-ust-bg: rgba(248, 244, 236, 0.78);
+  --oyun-cam-bg: rgba(252, 249, 243, 0.78);
+  --oyun-cam-kenar: rgba(94, 74, 56, 0.14);
   background-color: var(--oyun-zemin-2) !important;
   background-image:
-    radial-gradient(ellipse at 50% 35%, rgba(255, 253, 248, 0.38), transparent 68%),
+    radial-gradient(ellipse at 50% 30%, rgba(255, 253, 248, 0.42), transparent 68%),
     linear-gradient(180deg, var(--oyun-zemin-1) 0%, var(--oyun-zemin-2) 100%) !important;
 }
 
-/* Gece modunda tek parça yumuşak masa */
-html[data-tema="aksam"] #ekran-oyun {
-  --oyun-zemin-1: #26211d;
-  --oyun-zemin-2: #1c1815;
-  --oyun-ust-bg: rgba(34, 29, 25, 0.78);
-  --oyun-cam-bg: rgba(42, 36, 31, 0.64);
-  --oyun-cam-kenar: rgba(235, 218, 194, 0.12);
-  --oyun-ayrac: rgba(235, 218, 194, 0.16);
-}
-
-/* Seçili deftere göre masa tonunu otomatik eşle (tam renk bütünlüğü) */
+/* Gündüz: seçili deftere göre masa tonu */
 #ekran-oyun:has(#defter-kabugu[data-defter-tarz="mavi_neseli"]) {
   --oyun-zemin-1: #d4dde1;
   --oyun-zemin-2: #becbd1;
-  --oyun-ust-bg: rgba(238, 243, 245, 0.76);
-  --oyun-cam-bg: rgba(244, 247, 249, 0.66);
-  --oyun-cam-kenar: rgba(68, 92, 102, 0.18);
-  --oyun-ayrac: rgba(68, 92, 102, 0.22);
-}
-
-html[data-tema="aksam"] #ekran-oyun:has(#defter-kabugu[data-defter-tarz="mavi_neseli"]) {
-  --oyun-zemin-1: #212c32;
-  --oyun-zemin-2: #161f24;
-  --oyun-ust-bg: rgba(26, 36, 41, 0.80);
-  --oyun-cam-bg: rgba(32, 44, 50, 0.68);
-  --oyun-cam-kenar: rgba(185, 212, 222, 0.14);
-  --oyun-ayrac: rgba(185, 212, 222, 0.16);
+  --oyun-ust-bg: rgba(238, 243, 245, 0.78);
+  --oyun-cam-bg: rgba(246, 249, 251, 0.78);
+  --oyun-cam-kenar: rgba(68, 92, 102, 0.16);
 }
 
 #ekran-oyun:has(#defter-kabugu[data-defter-tarz="yaprak_nilufer"]) {
   --oyun-zemin-1: #d9dfd3;
   --oyun-zemin-2: #c5cebe;
-  --oyun-ust-bg: rgba(242, 245, 238, 0.76);
-  --oyun-cam-bg: rgba(246, 248, 242, 0.68);
-  --oyun-cam-kenar: rgba(76, 94, 72, 0.18);
-  --oyun-ayrac: rgba(76, 94, 72, 0.22);
+  --oyun-ust-bg: rgba(242, 245, 238, 0.78);
+  --oyun-cam-bg: rgba(248, 250, 245, 0.78);
+  --oyun-cam-kenar: rgba(76, 94, 72, 0.16);
 }
 
+/* ---------- 2) YENİ GECE MODU: ALACAKARANLIK (LACİVERT & AY IŞIĞI) ---------- */
+:root[data-tema="aksam"] {
+  --bg-acik: #1d2434;
+  --bg-orta: #171d2b;
+  --bg-sicak: #20253a;
+  --kart: #252f44;
+  --kart-ikincil: #2e3952;
+  --yazi: #edf1f8;
+  --ikincil-yazi: #aeb9ce;
+  --kenar: #3b4761;
+  --kenar-koyu: #516180;
+
+  --ada: #5e9d8d;
+  --ada-koyu: #91cfc0;
+  --ada-acik: #203736;
+  --ada-kenar: #3e7068;
+
+  --kahve: #d7b476;
+  --kahve-koyu: #ecd09c;
+  --kahve-derin: #f8eed9;
+  --masa: #1c2434;
+  --masa-koyu: #141a26;
+
+  --kagit: #2a3346;
+  --kagit-satir: rgba(214, 224, 244, 0.12);
+  --marj-cizgi: rgba(232, 134, 138, 0.28);
+
+  --hata: #ec8b82;
+  --hata-bg: #40262b;
+  --hata-kenar: #7a424a;
+  --altin: #e2bd70;
+  --altin-acik: #3a3426;
+
+  --golge-kart: 0 7px 0 #101520, 0 20px 38px rgba(0, 0, 0, 0.48);
+}
+
+/* Ana ekran, lobi ve sonuç ekranları: hafif yıldızlı alacakaranlık */
+html[data-tema="aksam"] #ekran-ana,
+html[data-tema="aksam"] #ekran-lobi,
+html[data-tema="aksam"] #ekran-tur-sonu,
+html[data-tema="aksam"] #ekran-oyun-sonu {
+  background-color: #171d2b !important;
+  background-image:
+    radial-gradient(circle at 18% 14%, rgba(226, 189, 112, 0.11), transparent 40%),
+    radial-gradient(circle at 84% 82%, rgba(94, 157, 141, 0.12), transparent 42%),
+    radial-gradient(rgba(220, 232, 255, 0.11) 1.1px, transparent 1.1px),
+    linear-gradient(155deg, #212a3d 0%, #171d2b 58%, #1d2236 100%) !important;
+  background-size: auto, auto, 28px 28px, auto !important;
+}
+
+/* Oyun ekranı gece zemini: ay ışıklı yumuşak lacivert */
+html[data-tema="aksam"] #ekran-oyun {
+  --oyun-zemin-1: #242e43;
+  --oyun-zemin-2: #171e2d;
+  --oyun-ust-bg: rgba(29, 37, 54, 0.78);
+  --oyun-cam-bg: rgba(38, 48, 69, 0.72);
+  --oyun-cam-kenar: rgba(196, 212, 240, 0.15);
+  background-image:
+    radial-gradient(ellipse at 50% -6%, rgba(226, 189, 112, 0.11), transparent 52%),
+    radial-gradient(ellipse at 85% 92%, rgba(94, 157, 141, 0.10), transparent 50%),
+    linear-gradient(180deg, var(--oyun-zemin-1) 0%, var(--oyun-zemin-2) 100%) !important;
+}
+
+/* Gece: Mavi Dokulu defterle uyumlu derin okyanus-laciverti */
+html[data-tema="aksam"] #ekran-oyun:has(#defter-kabugu[data-defter-tarz="mavi_neseli"]) {
+  --oyun-zemin-1: #213042;
+  --oyun-zemin-2: #151f2c;
+  --oyun-ust-bg: rgba(25, 36, 50, 0.80);
+  --oyun-cam-bg: rgba(34, 49, 67, 0.72);
+  --oyun-cam-kenar: rgba(178, 212, 232, 0.16);
+}
+
+/* Gece: Yapraklı Nilüfer defterle uyumlu derin gece çam-petrolü */
 html[data-tema="aksam"] #ekran-oyun:has(#defter-kabugu[data-defter-tarz="yaprak_nilufer"]) {
-  --oyun-zemin-1: #222923;
-  --oyun-zemin-2: #171d18;
-  --oyun-ust-bg: rgba(28, 34, 29, 0.80);
-  --oyun-cam-bg: rgba(34, 42, 35, 0.68);
-  --oyun-cam-kenar: rgba(204, 220, 198, 0.14);
-  --oyun-ayrac: rgba(204, 220, 198, 0.16);
+  --oyun-zemin-1: #20312e;
+  --oyun-zemin-2: #14201f;
+  --oyun-ust-bg: rgba(24, 36, 34, 0.80);
+  --oyun-cam-bg: rgba(32, 48, 45, 0.72);
+  --oyun-cam-kenar: rgba(188, 222, 206, 0.16);
 }
 
-/* Eski yeşil noktalı duvarı ve kalın turuncu ahşabı kaldırıp şeffaf yap */
+/* Kahverengi kalan gece arayüz parçalarını lacivert temayla eşitle */
+html[data-tema="aksam"] .btn-tema-yuzen {
+  background: rgba(37, 47, 68, 0.92) !important;
+  border-color: var(--kenar-koyu) !important;
+  color: var(--kahve-derin) !important;
+  box-shadow: 0 3px 0 #101520, 0 8px 18px rgba(0, 0, 0, 0.36) !important;
+}
+
+html[data-tema="aksam"] .btn-ana,
+html[data-tema="aksam"] .btn-bil {
+  background: #467d71 !important;
+  border-color: #346057 !important;
+  color: #f6fbfa !important;
+  box-shadow: 0 3px 0 #264841 !important;
+}
+
+html[data-tema="aksam"] .btn-ana:hover:not(:disabled),
+html[data-tema="aksam"] .btn-bil:hover:not(:disabled) {
+  background: #529183 !important;
+}
+
+html[data-tema="aksam"] .btn-tehlike {
+  background: #a94952 !important;
+  border-color: #7d3239 !important;
+  box-shadow: 0 4px 0 #5b2328 !important;
+}
+
+html[data-tema="aksam"] #ekran-oyun .btn-arac.aktif {
+  background: #506285 !important;
+  border-color: #8ea5cf !important;
+  color: #f5f8fd !important;
+  box-shadow: 0 2px 0 #222d42 !important;
+}
+
+html[data-tema="aksam"] #ekran-oyun .btn-tur-bitir:hover {
+  background: #522d34 !important;
+}
+
+html[data-tema="aksam"] .sira-gostergesi {
+  background: rgba(46, 57, 82, 0.85) !important;
+  color: var(--ikincil-yazi) !important;
+}
+
+html[data-tema="aksam"] .sira-gostergesi.benim-siram {
+  background: var(--ada-acik) !important;
+  border-color: var(--ada) !important;
+  color: var(--ada-koyu) !important;
+}
+
+html[data-tema="aksam"] .sira-gostergesi.az-kaldi {
+  background: var(--hata-bg) !important;
+  border-color: var(--hata) !important;
+  color: var(--hata) !important;
+}
+
+html[data-tema="aksam"] .sira-ilerleme-iz {
+  background: #141a26 !important;
+}
+
+html[data-tema="aksam"] .oyuncu-puan-rozet {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(214, 224, 244, 0.14) !important;
+  color: var(--ikincil-yazi) !important;
+}
+
+html[data-tema="aksam"] .oyuncu-durum-rozet.sira-aktif {
+  background: #467d71 !important;
+  border-color: #77baa9 !important;
+  color: #f6fbfa !important;
+}
+
+html[data-tema="aksam"] .renk-palet-popover {
+  background: #232c40 !important;
+  border-color: rgba(196, 212, 240, 0.22) !important;
+  color: #edf1f8 !important;
+}
+
+html[data-tema="aksam"] .palet-renk-btn.secili {
+  border-color: #232c40 !important;
+  box-shadow: 0 0 0 2.5px #e2bd70 !important;
+}
+
+html[data-tema="aksam"] .palet-kalinlik-btn.secili {
+  background: #d7b476 !important;
+  border-color: #d7b476 !important;
+  color: #19202e !important;
+}
+
+html[data-tema="aksam"] .btn-defter-ayar-ac {
+  background: #2e3952 !important;
+  border-color: rgba(226, 189, 112, 0.36) !important;
+  color: #f5ecda !important;
+}
+
+html[data-tema="aksam"] .defter-tarz-kart {
+  background: rgba(220, 232, 255, 0.05) !important;
+  border-color: rgba(220, 232, 255, 0.14) !important;
+}
+
+html[data-tema="aksam"] .defter-tarz-kart.secili {
+  border-color: #e2bd70 !important;
+  box-shadow: 0 0 0 2px rgba(226, 189, 112, 0.22) !important;
+}
+
+html[data-tema="aksam"] .tahmin-kelime-listesi {
+  background: #1b2231 !important;
+}
+
+html[data-tema="aksam"] .tahmin-kelime-btn.secili {
+  background: #467d71 !important;
+  border-color: #77baa9 !important;
+}
+
+html[data-tema="aksam"] .modal-arka {
+  background: rgba(10, 14, 24, 0.68) !important;
+}
+
+html[data-tema="aksam"] .alan select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+}
+
+/* Standart defterlerin gece sayfası tonları (Mavi Dokulu ve Nilüfer korunur) */
+html[data-tema="aksam"] .kutu-cerceve {
+  fill: #21293a;
+  stroke: #8c9db8;
+}
+
+html[data-tema="aksam"] .defter-kelime.elendi .kutu-cerceve {
+  fill: #42272e;
+  stroke: #ec8b82;
+}
+
+html[data-tema="aksam"] .defter-kelime-no {
+  color: #82bfae;
+}
+
+html[data-tema="aksam"] .defter-kelime-metin {
+  color: #edf1f8;
+}
+
+html[data-tema="aksam"] .defter-kelime.elendi .defter-kelime-metin {
+  color: #8f9bb0;
+  text-decoration-color: rgba(236, 139, 130, 0.72);
+}
+
+html[data-tema="aksam"] .defter-not-alani {
+  color: #edf1f8;
+}
+
+html[data-tema="aksam"] .defter-not-alani::placeholder {
+  color: rgba(214, 224, 244, 0.4);
+}
+
+html[data-tema="aksam"] .btn-not-temizle {
+  color: #ec9d96;
+  border-color: rgba(236, 157, 150, 0.35);
+}
+
+html[data-tema="aksam"] .defter-imlec.kalem {
+  border-color: #edf1f8;
+  background: rgba(37, 47, 68, 0.65);
+}
+
+html[data-tema="aksam"] .defter-imlec.silgi {
+  border-color: #ecd09c;
+  background: rgba(37, 47, 68, 0.55);
+}
+
+/* ---------- 3) ALANLARI BÜTÜNLEŞTİR & ÇUBUKLARI HAFİFLET ---------- */
 #ekran-oyun .oyuncular-alani,
 html[data-tema="aksam"] #ekran-oyun .oyuncular-alani {
   background: transparent !important;
   background-image: none !important;
-  border-bottom: 1px dashed var(--oyun-ayrac) !important;
+  border-bottom: none !important;
   box-shadow: none !important;
-  padding: 9px 14px 10px !important;
-  gap: 8px !important;
+  padding: 12px 16px 6px !important;
+  gap: 10px !important;
   align-items: center !important;
-  max-height: 22dvh !important;
+  max-height: 24dvh !important;
 }
 
 #ekran-oyun .masa-alani,
@@ -3756,11 +3975,10 @@ html[data-tema="aksam"] #ekran-oyun .masa-alani {
   background: transparent !important;
   background-image: none !important;
   box-shadow: none !important;
-  padding: 0.7rem 0.9rem 1.4rem !important;
+  padding: 0.55rem 0.9rem 1.4rem !important;
   gap: 0.75rem !important;
 }
 
-/* 2) Üst araç çubuğu ve aksiyon şeridini hafiflet */
 #ekran-oyun .oyun-ust-cubuk,
 html[data-tema="aksam"] #ekran-oyun .oyun-ust-cubuk {
   background: var(--oyun-ust-bg) !important;
@@ -3771,69 +3989,93 @@ html[data-tema="aksam"] #ekran-oyun .oyun-ust-cubuk {
 #ekran-oyun .oyun-aksiyon-cubugu,
 html[data-tema="aksam"] #ekran-oyun .oyun-aksiyon-cubugu {
   background: var(--oyun-cam-bg) !important;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--oyun-cam-kenar) !important;
-  border-radius: 14px !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06) !important;
-  padding: 0.44rem 0.72rem 0.62rem !important;
+  border-radius: 22px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08) !important;
+  padding: 0.44rem 0.8rem 0.62rem !important;
 }
 
 html[data-tema="aksam"] #ekran-oyun .oyun-aksiyon-cubugu {
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28) !important;
 }
 
-/* 3) Oyuncu kartları: ince, ferah, yatay isimlik şeritleri */
+/* ---------- 4) YUVARLAK / HAP (CAPSULE) OYUNCU ROZETLERİ ---------- */
 #ekran-oyun .oyuncu-kart {
   display: grid !important;
-  grid-template-columns: 38px minmax(0, 1fr);
-  column-gap: 8px;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 9px;
   row-gap: 2px;
   align-items: center;
   justify-items: start;
   text-align: left !important;
   width: auto !important;
-  min-width: 158px;
-  max-width: 215px;
-  padding: 6px 10px 6px 7px !important;
-  border-radius: 14px !important;
+  min-width: 162px;
+  max-width: 224px;
+  padding: 6px 16px 6px 6px !important;
+  border-radius: 999px !important;
   background: var(--oyun-cam-bg) !important;
-  border: 1px solid var(--oyun-cam-kenar) !important;
-  box-shadow: 0 2px 8px rgba(24, 20, 16, 0.07) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid var(--oyun-cam-kenar) !important;
+  box-shadow: 0 3px 10px rgba(24, 20, 16, 0.07) !important;
 }
 
 html[data-tema="aksam"] #ekran-oyun .oyuncu-kart {
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26) !important;
 }
 
 #ekran-oyun .oyuncu-kart.ben {
   border-color: var(--kahve) !important;
-  border-width: 1.5px !important;
+}
+
+html[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben {
+  background: rgba(46, 56, 78, 0.84) !important;
+  border-color: #d7b476 !important;
 }
 
 #ekran-oyun .oyuncu-kart.sirada {
   border-color: var(--ada) !important;
-  border-width: 1.5px !important;
   transform: translateY(-2px);
-  box-shadow: 0 0 0 2px rgba(77, 115, 85, 0.18), 0 6px 14px rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 0 0 3px rgba(77, 115, 85, 0.20), 0 8px 18px rgba(0, 0, 0, 0.14) !important;
+}
+
+html[data-tema="aksam"] #ekran-oyun .oyuncu-kart.sirada {
+  background: rgba(31, 56, 54, 0.88) !important;
+  border-color: #79c2af !important;
+  box-shadow: 0 0 0 3px rgba(121, 194, 175, 0.22), 0 8px 20px rgba(0, 0, 0, 0.34) !important;
+}
+
+html[data-tema="aksam"] #ekran-oyun .oyuncu-kart.sirada.sirada-acil {
+  background: rgba(68, 36, 44, 0.90) !important;
+  border-color: #ec8b82 !important;
+  box-shadow: 0 0 0 3px rgba(236, 139, 130, 0.24), 0 8px 20px rgba(0, 0, 0, 0.34) !important;
+}
+
+/* Çevrimdışı göstergesi oval köşeye taşmasın */
+#ekran-oyun .oyuncu-kart.cevrimdisi::after {
+  top: 4px;
+  left: 4px;
+  right: auto;
 }
 
 #ekran-oyun .oyuncu-kart .oyuncu-avatar-kutu {
   grid-column: 1;
   grid-row: 1 / span 3;
   align-self: center;
-  width: 38px !important;
-  height: 38px !important;
-  border-width: 2px !important;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14) !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-width: 2.5px !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16) !important;
 }
 
 #ekran-oyun .oyuncu-kart .oyuncu-lakap {
   grid-column: 2;
   grid-row: 1;
   width: 100%;
-  font-size: 0.79rem !important;
-  line-height: 1.15;
+  font-size: 0.8rem !important;
+  line-height: 1.12;
 }
 
 #ekran-oyun .oyuncu-kart .oyuncu-kelime {
@@ -3841,11 +4083,22 @@ html[data-tema="aksam"] #ekran-oyun .oyuncu-kart {
   grid-row: 2;
   width: auto !important;
   max-width: 100%;
-  font-size: 0.73rem !important;
-  padding: 1px 7px !important;
-  border-radius: 6px !important;
+  font-size: 0.72rem !important;
+  padding: 1px 9px !important;
+  border-radius: 999px !important;
   transform: none !important;
   box-shadow: none !important;
+}
+
+html[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben .oyuncu-kelime {
+  background: #425372 !important;
+  border-color: rgba(236, 208, 156, 0.55) !important;
+  color: #f8eed9 !important;
+}
+
+html[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben.bildi .oyuncu-kelime {
+  background: #467d71 !important;
+  border-color: rgba(240, 250, 248, 0.55) !important;
 }
 
 #ekran-oyun .oyuncu-kart .oyuncu-puan-satiri {
@@ -3853,35 +4106,37 @@ html[data-tema="aksam"] #ekran-oyun .oyuncu-kart {
   grid-row: 3;
   justify-content: flex-start !important;
   margin-top: 1px !important;
-  gap: 0.22rem;
+  gap: 0.24rem;
 }
 
 #ekran-oyun .oyuncu-kart .oyuncu-puan-rozet,
 #ekran-oyun .oyuncu-kart .oyuncu-durum-rozet {
   font-size: 0.63rem !important;
-  padding: 0.05rem 0.4rem !important;
+  padding: 0.05rem 0.44rem !important;
 }
 
-/* 9–15 kişilik kalabalık odalar için daha sıkı şerit */
+/* 9–15 kişi kompakt yuvarlak kapsül */
 #ekran-oyun .oyuncular-alani.cok-oyuncu .oyuncu-kart {
-  min-width: 138px;
-  grid-template-columns: 30px minmax(0, 1fr);
-  padding: 5px 8px 5px 6px !important;
+  min-width: 142px;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 7px;
+  padding: 4px 13px 4px 4px !important;
 }
 
 #ekran-oyun .oyuncular-alani.cok-oyuncu .oyuncu-avatar-kutu {
-  width: 30px !important;
-  height: 30px !important;
+  width: 36px !important;
+  height: 36px !important;
 }
 
-/* Telefonda 2 sütunlu kompakt isimlikler (herkesin kelimesi tek bakışta görünür) */
+/* Mobil: 2 sütunlu yuvarlak haplar */
 @media (max-width: 768px) {
-  #ekran-oyun .oyuncular-alani {
+  #ekran-oyun .oyuncular-alani,
+  #ekran-oyun .oyuncular-alani.cok-oyuncu {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 6px !important;
-    padding: 8px 9px !important;
-    max-height: 24dvh !important;
+    gap: 7px !important;
+    padding: 9px 10px 6px !important;
+    max-height: 25dvh !important;
   }
 
   #ekran-oyun .oyuncu-kart,
@@ -3889,16 +4144,16 @@ html[data-tema="aksam"] #ekran-oyun .oyuncu-kart {
     width: 100% !important;
     min-width: 0 !important;
     max-width: none !important;
-    grid-template-columns: 32px minmax(0, 1fr) !important;
-    column-gap: 6px;
-    padding: 5px 7px 5px 5px !important;
-    border-radius: 12px !important;
+    grid-template-columns: 36px minmax(0, 1fr) !important;
+    column-gap: 7px;
+    padding: 4px 11px 4px 4px !important;
+    border-radius: 999px !important;
   }
 
   #ekran-oyun .oyuncu-kart .oyuncu-avatar-kutu,
   #ekran-oyun .oyuncular-alani.cok-oyuncu .oyuncu-kart .oyuncu-avatar-kutu {
-    width: 32px !important;
-    height: 32px !important;
+    width: 36px !important;
+    height: 36px !important;
   }
 
   #ekran-oyun .oyuncu-kart .oyuncu-lakap {
@@ -3906,12 +4161,12 @@ html[data-tema="aksam"] #ekran-oyun .oyuncu-kart {
   }
 
   #ekran-oyun .oyuncu-kart .oyuncu-kelime {
-    font-size: 0.69rem !important;
-    padding: 1px 5px !important;
+    font-size: 0.68rem !important;
+    padding: 1px 7px !important;
   }
 }
 
-/* 4) Deftere gerçek 3D derinlik: kapak kalınlığı + yumuşak masa gölgesi */
+/* ---------- 5) DEFTERE 3D KALINLIK & CİLT GÖLGESİ ---------- */
 #ekran-oyun #defter-kabugu {
   border-radius: 16px !important;
   box-shadow:
@@ -3923,13 +4178,12 @@ html[data-tema="aksam"] #ekran-oyun .oyuncu-kart {
 
 html[data-tema="aksam"] #ekran-oyun #defter-kabugu {
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 1px 0 rgba(214, 228, 255, 0.14) inset,
     0 -3px 0 rgba(0, 0, 0, 0.35) inset,
-    0 12px 22px rgba(0, 0, 0, 0.38),
-    0 30px 54px rgba(0, 0, 0, 0.44) !important;
+    0 14px 26px rgba(0, 0, 0, 0.40),
+    0 32px 58px rgba(0, 0, 0, 0.48) !important;
 }
 
-/* Üst üste yığılmış kâğıt kalınlığı & orta cilt gölgesi */
 #ekran-oyun .defter-sayfa {
   --sayfa-kat-1: #ede7da;
   --sayfa-kat-2: #c9bca7;
@@ -3947,14 +4201,13 @@ html[data-tema="aksam"] #ekran-oyun #defter-kabugu {
 }
 
 html[data-tema="aksam"] #ekran-oyun .defter-sayfa {
-  --sayfa-kat-1: #2f271f;
-  --sayfa-kat-2: #1c1611;
-  --sayfa-kat-3: #272019;
-  --sayfa-kat-4: #130f0b;
-  --cilt-golge: rgba(0, 0, 0, 0.45);
+  --sayfa-kat-1: #232b3b;
+  --sayfa-kat-2: #141925;
+  --sayfa-kat-3: #1d2433;
+  --sayfa-kat-4: #0e121b;
+  --cilt-golge: rgba(0, 0, 0, 0.46);
 }
 
-/* Mavi Dokulu yaprak kenar tonları */
 #ekran-oyun #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa {
   --sayfa-kat-1: #eae7df;
   --sayfa-kat-2: #c9c4ba;
@@ -3971,7 +4224,6 @@ html[data-tema="aksam"] #ekran-oyun #defter-kabugu[data-defter-tarz="mavi_neseli
   --cilt-golge: rgba(16, 26, 32, 0.36);
 }
 
-/* Yapraklı Nilüfer yaprak kenar tonları */
 #ekran-oyun #defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-sayfa {
   --sayfa-kat-1: #ecece3;
   --sayfa-kat-2: #cdd0c2;
@@ -3988,7 +4240,6 @@ html[data-tema="aksam"] #ekran-oyun #defter-kabugu[data-defter-tarz="yaprak_nilu
   --cilt-golge: rgba(20, 28, 19, 0.34);
 }
 
-/* Masaüstü çift sayfa: yaprakların cilde doğru kıvrılan gerçekçi gölgesi */
 @media (min-width: 860px) {
   #ekran-oyun .defter-sayfa.sol-sayfa {
     border-radius: 9px 4px 4px 9px !important;
@@ -4015,7 +4266,7 @@ html[data-tema="aksam"] #ekran-oyun #defter-kabugu[data-defter-tarz="yaprak_nilu
   }
 }
 
-/* Mavi Dokulu ve Yapraklı Nilüfer için spiral halka renklerini kapakla eşleştir */
+/* Spiral halka tonlarını Mavi/Yeşil defterle eşleştir */
 #ekran-oyun #defter-kabugu[data-defter-tarz="mavi_neseli"]::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='32' viewBox='0 0 26 32'%3E%3Ccircle cx='19' cy='16' r='3.6' fill='%232e3f47'/%3E%3Crect x='0' y='13.2' width='20' height='5.6' rx='2.8' fill='%2399aab3' stroke='%2333464f' stroke-width='1'/%3E%3Crect x='2' y='14.4' width='15' height='1.4' rx='0.7' fill='%23eef4f7' opacity='0.85'/%3E%3C/svg%3E");
 }
@@ -4034,7 +4285,7 @@ html[data-tema="aksam"] #ekran-oyun #defter-kabugu[data-defter-tarz="yaprak_nilu
   }
 }
 
-/* Gece modunda alt sayfa göstergesi de zeminle uyum sağlasın */
+/* Alt sayfa göstergesi zeminle bütünleşsin */
 #ekran-oyun .sayfa-gostergesi {
   background: var(--oyun-cam-bg) !important;
   border-color: var(--oyun-cam-kenar) !important;
