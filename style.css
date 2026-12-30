@@ -3520,7 +3520,7 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-s
 #defter-kabugu[data-defter-tarz="yaprak_nilufer"] {
   border-radius: 16px;
   padding: 12px;
-  background-color: #cbd4b91b !important;
+  background-color: #cbd4b9 !important;
   background-image: url("assets/defterler/disyaprak.jpg") !important;
   background-size: 320px !important;
   background-repeat: repeat !important;
