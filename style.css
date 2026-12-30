@@ -4628,4 +4628,235 @@ html:not([data-tema="aksam"]) #ekran-oyun .sayfa-gostergesi {
   background: var(--oyun-cam-bg) !important;
   border-color: var(--oyun-cam-kenar) !important;
   border-style: solid !important;
+}/* ===== KELİMEYİ TAHMİN ET MODALI & AKSİYON ÇUBUĞU RENK BÜTÜNLÜĞÜ ===== */
+
+/* --- GÜNDÜZ: Kırık beyaz & yumuşak adaçayı yeşili --- */
+html:not([data-tema="aksam"]) .modal-arka {
+  background: rgba(34, 48, 43, 0.38);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+html:not([data-tema="aksam"]) .modal-kutu,
+html:not([data-tema="aksam"]) .modal-tahmin-kutu {
+  background: #f6f9f7;
+  border: 1.5px solid #bfd1c9;
+  border-radius: 22px;
+  color: #263834;
+  box-shadow:
+    0 6px 0 rgba(122, 150, 138, 0.30),
+    0 22px 46px rgba(24, 40, 34, 0.20);
+}
+
+html:not([data-tema="aksam"]) .modal-kutu h2,
+html:not([data-tema="aksam"]) .modal-kutu h3,
+html:not([data-tema="aksam"]) .modal-tahmin-kutu h2,
+html:not([data-tema="aksam"]) .modal-tahmin-kutu h3 {
+  color: #243c32;
+}
+
+html:not([data-tema="aksam"]) .modal-kutu p,
+html:not([data-tema="aksam"]) .modal-tahmin-kutu p {
+  color: #4b635c;
+}
+
+html:not([data-tema="aksam"]) .modal-kutu .btn-kapat,
+html:not([data-tema="aksam"]) .modal-tahmin-kutu .btn-kapat {
+  background: #e8f0ec;
+  border: 1.5px solid #c0d2ca;
+  color: #2d463c;
+  box-shadow: none;
+}
+
+html:not([data-tema="aksam"]) .modal-kutu .btn-kapat:hover,
+html:not([data-tema="aksam"]) .modal-tahmin-kutu .btn-kapat:hover {
+  background: #dce8e2;
+  border-color: #96b4a6;
+}
+
+/* Hak bilgisi, seçim ve sonuç alanları */
+html:not([data-tema="aksam"]) .tahmin-secim-alani {
+  background: transparent;
+  color: #263834;
+}
+
+html:not([data-tema="aksam"]) .tahmin-hak-bilgi {
+  background: #e5f0ea;
+  border: 1px solid #b4ccc0;
+  color: #2a4f40;
+  border-radius: 999px;
+}
+
+html:not([data-tema="aksam"]) .tahmin-sonuc-alani {
+  background: #eaf3ee;
+  border: 1px solid #bfd2c9;
+  color: #263834;
+  border-radius: 14px;
+}
+
+/* Arama kutusu */
+html:not([data-tema="aksam"]) .tahmin-arama,
+html:not([data-tema="aksam"]) .modal-tahmin-kutu input[type="text"],
+html:not([data-tema="aksam"]) .modal-tahmin-kutu input[type="search"] {
+  background: #fcfefd;
+  border: 1.5px solid #b9cdc4;
+  color: #263834;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+html:not([data-tema="aksam"]) .tahmin-arama::placeholder,
+html:not([data-tema="aksam"]) .modal-tahmin-kutu input::placeholder {
+  color: #6d857d;
+}
+
+html:not([data-tema="aksam"]) .tahmin-arama:focus,
+html:not([data-tema="aksam"]) .modal-tahmin-kutu input:focus {
+  outline: none;
+  border-color: #5b8f7a;
+  box-shadow: 0 0 0 3px rgba(91, 143, 122, 0.20);
+}
+
+/* Kelime listesi ve seçilebilir kelime butonları */
+html:not([data-tema="aksam"]) .tahmin-kelime-listesi {
+  background: #e6efea;
+  border: 1.5px solid #c3d4cc;
+  border-radius: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #9fbab0 #e6efea;
+}
+
+html:not([data-tema="aksam"]) .tahmin-kelime-listesi::-webkit-scrollbar {
+  width: 8px;
+}
+
+html:not([data-tema="aksam"]) .tahmin-kelime-listesi::-webkit-scrollbar-track {
+  background: #e6efea;
+  border-radius: 999px;
+}
+
+html:not([data-tema="aksam"]) .tahmin-kelime-listesi::-webkit-scrollbar-thumb {
+  background: #a3bdb2;
+  border-radius: 999px;
+  border: 2px solid #e6efea;
+}
+
+html:not([data-tema="aksam"]) .tahmin-kelime-btn {
+  background: #fafcfa;
+  border: 1.5px solid #c6d5ce;
+  color: #263834;
+  box-shadow: none;
+}
+
+html:not([data-tema="aksam"]) .tahmin-kelime-btn:hover:not(.secili) {
+  background: #ebf4ef;
+  border-color: #8eb5a2;
+  color: #1f372e;
+}
+
+html:not([data-tema="aksam"]) .tahmin-kelime-btn.secili {
+  background: #4c7a68;
+  border-color: #365c4d;
+  color: #f6fbf8;
+  box-shadow: 0 2px 6px rgba(54, 92, 77, 0.22);
+}
+
+/* Tahmin gönder ve vazgeç butonları */
+html:not([data-tema="aksam"]) .btn-tahmin-gonder:not(:disabled),
+html:not([data-tema="aksam"]) #btn-tahmin-gonder:not(:disabled),
+html:not([data-tema="aksam"]) .modal-tahmin-kutu .btn-ana:not(:disabled) {
+  background: #c1dfc2;
+  border-color: #8eb891;
+  color: #234128;
+  box-shadow: 0 3px 0 #8eb891, 0 6px 14px rgba(72, 108, 76, 0.14);
+}
+
+html:not([data-tema="aksam"]) .btn-tahmin-gonder:hover:not(:disabled),
+html:not([data-tema="aksam"]) #btn-tahmin-gonder:hover:not(:disabled),
+html:not([data-tema="aksam"]) .modal-tahmin-kutu .btn-ana:hover:not(:disabled) {
+  background: #b1d5b3;
+}
+
+html:not([data-tema="aksam"]) .btn-tahmin-gonder:disabled,
+html:not([data-tema="aksam"]) #btn-tahmin-gonder:disabled,
+html:not([data-tema="aksam"]) .modal-tahmin-kutu .btn-ana:disabled {
+  background: #dce6e1;
+  border-color: #bfcec7;
+  color: #71867f;
+  box-shadow: none;
+}
+
+html:not([data-tema="aksam"]) .modal-kutu .btn-ikincil,
+html:not([data-tema="aksam"]) .modal-tahmin-kutu .btn-ikincil {
+  background: #edf3f0;
+  border: 1.5px solid #bccfc6;
+  color: #324b42;
+  box-shadow: none;
+}
+
+html:not([data-tema="aksam"]) .modal-kutu .btn-ikincil:hover,
+html:not([data-tema="aksam"]) .modal-tahmin-kutu .btn-ikincil:hover {
+  background: #e1ebe6;
+  border-color: #93b0a3;
+}
+
+/* Oyun içi alt tahmin çubuğunda kalan kahve tonlarını da eşitle */
+html:not([data-tema="aksam"]) #ekran-oyun .oyun-ben-ozet {
+  background: #eef4f0;
+  border: 1px solid #bfd1c9;
+  color: #2b453a;
+}
+
+html:not([data-tema="aksam"]) #ekran-oyun .btn-atla {
+  background: #eef4f0;
+  border: 1.5px solid #aec4ba;
+  color: #334c42;
+  box-shadow: 0 2px 0 rgba(126, 156, 144, 0.35);
+}
+
+html:not([data-tema="aksam"]) #ekran-oyun .btn-atla:hover:not(:disabled) {
+  background: #e1ebe5;
+  border-color: #8aa89a;
+}
+
+/* --- AKŞAM: Mevcut modal parçalarını aynı hizaya çek --- */
+:root[data-tema="aksam"] .modal-kutu,
+:root[data-tema="aksam"] .modal-tahmin-kutu {
+  background: #e8d8c7 !important;
+  border-color: #c5ae9a !important;
+  color: #432e23 !important;
+}
+
+:root[data-tema="aksam"] .tahmin-hak-bilgi {
+  background: rgba(239, 208, 132, 0.28) !important;
+  border: 1px solid rgba(200, 162, 82, 0.45) !important;
+  color: #4f3719 !important;
+  border-radius: 999px;
+}
+
+:root[data-tema="aksam"] .tahmin-sonuc-alani {
+  background: #f2e6d9 !important;
+  border: 1px solid #c5ae9a !important;
+  color: #432e23 !important;
+  border-radius: 14px;
+}
+
+:root[data-tema="aksam"] .tahmin-arama:focus {
+  outline: none;
+  border-color: #c8a252 !important;
+  box-shadow: 0 0 0 3px rgba(239, 208, 132, 0.26) !important;
+}
+
+:root[data-tema="aksam"] .tahmin-kelime-listesi {
+  border: 1px solid #c1a894 !important;
+  scrollbar-width: thin;
+  scrollbar-color: #b79c86 #dbc8b6;
+}
+
+:root[data-tema="aksam"] .btn-tahmin-gonder:not(:disabled),
+:root[data-tema="aksam"] #btn-tahmin-gonder:not(:disabled) {
+  background: #e3a27a !important;
+  border-color: #bf7f58 !important;
+  color: #362116 !important;
+  box-shadow: 0 3px 0 #9f6746 !important;
 }
