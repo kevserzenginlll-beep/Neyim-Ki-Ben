@@ -108,6 +108,11 @@ const DEFTER_TARZLARI = [
     ad: "Mavi Dokulu",
     ozet: "Mavi dokulu kapak ve sayfa altında hareketli çizimler",
   },
+  {
+    id: "yaprak_nilufer",
+    ad: "Yapraklı Nilüfer",
+    ozet: "Yaprak desenli kapak ve köşede nilüfer çizimi",
+  },
 ];
 
 const KELIME_SAYFA_BASI = 20;
