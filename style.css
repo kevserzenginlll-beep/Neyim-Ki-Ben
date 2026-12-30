@@ -3676,31 +3676,24 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter
   filter: brightness(0.83) saturate(0.75);
   opacity: 0.86;
 }
-/* ===== YUVARLAK OYUNCU ROZETLERİ, KIRIK BEYAZ-YEŞİL MAVİ TEMA & PASTEL AKŞAM ===== */
+/* ===== TÜM DEFTERLER: GÜNDÜZ KIRIK BEYAZ-YEŞİL, ORTAK GECE KÂĞIDI & YUVARLAK ROZETLER ===== */
 
 /* 1) Tek parça masa zemini (ekran ikiye bölünmez) */
 #ekran-oyun {
-  --oyun-zemin-1: #e4ddd1;
-  --oyun-zemin-2: #d3c9b9;
-  --oyun-ust-bg: rgba(249, 246, 240, 0.80);
-  --oyun-cam-bg: rgba(252, 250, 245, 0.80);
-  --oyun-cam-kenar: rgba(94, 78, 62, 0.14);
-  background-color: var(--oyun-zemin-2) !important;
-  background-image:
-    radial-gradient(ellipse at 18% 12%, rgba(196, 224, 198, 0.30), transparent 52%),
-    radial-gradient(ellipse at 52% 34%, rgba(255, 253, 248, 0.42), transparent 66%),
-    linear-gradient(180deg, var(--oyun-zemin-1) 0%, var(--oyun-zemin-2) 100%) !important;
-}
-
-/* Gündüz: Mavi Dokulu -> mavi masa + kırık beyaz & yumuşak yeşil üst alan */
-html:not([data-tema="aksam"]) #ekran-oyun:has(#defter-kabugu[data-defter-tarz="mavi_neseli"]) {
-  --oyun-zemin-1: #d4dde1;
-  --oyun-zemin-2: #becbd1;
+  --oyun-zemin-1: #dde3db;
+  --oyun-zemin-2: #cbd4c8;
   --oyun-ust-bg: rgba(242, 246, 244, 0.84);
   --oyun-cam-bg: rgba(246, 249, 247, 0.84);
   --oyun-cam-kenar: rgba(76, 108, 96, 0.16);
+  background-color: var(--oyun-zemin-2) !important;
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(202, 226, 204, 0.28), transparent 52%),
+    radial-gradient(ellipse at 52% 34%, rgba(252, 254, 251, 0.42), transparent 66%),
+    linear-gradient(180deg, var(--oyun-zemin-1) 0%, var(--oyun-zemin-2) 100%) !important;
+}
 
-  /* Kahverengi değişkenleri kırık beyaz & yumuşak adaçayı yeşiline çevir */
+/* Gündüz: TÜM defterlerde üst alan kırık beyaz & yumuşak adaçayı yeşili */
+html:not([data-tema="aksam"]) #ekran-oyun {
   --kart: #f5f8f6;
   --kart-ikincil: #e5eeea;
   --kagit: #f8faf8;
@@ -3719,46 +3712,70 @@ html:not([data-tema="aksam"]) #ekran-oyun:has(#defter-kabugu[data-defter-tarz="m
   --ada-kenar: #96bda8;
 }
 
-/* Sabit (değişkensiz) krem/kahve parçaları da kırık beyaz-yeşile uydur */
-html:not([data-tema="aksam"]) #ekran-oyun:has(#defter-kabugu[data-defter-tarz="mavi_neseli"]) .oyuncu-puan-rozet {
+/* Klasik 4 defterin kendi iç krem kâğıt ve yazı tonlarını koru */
+html:not([data-tema="aksam"]) #ekran-oyun #defter-kabugu:not([data-defter-tarz="mavi_neseli"]):not([data-defter-tarz="yaprak_nilufer"]) {
+  --kagit: #fffdf6;
+  --yazi: #39281d;
+  --ikincil-yazi: #6c5543;
+  --kenar: #d5c6b3;
+  --kenar-koyu: #baa58d;
+  --kahve: #74543e;
+  --kahve-koyu: #543b2a;
+  --kahve-derin: #422e20;
+}
+
+/* Gündüz: seçili deftere göre masa tonu */
+html:not([data-tema="aksam"]) #ekran-oyun:has(#defter-kabugu[data-defter-tarz="mavi_neseli"]) {
+  --oyun-zemin-1: #d4dde1;
+  --oyun-zemin-2: #becbd1;
+}
+
+html:not([data-tema="aksam"]) #ekran-oyun:has(#defter-kabugu[data-defter-tarz="yaprak_nilufer"]) {
+  --oyun-zemin-1: #d9dfd3;
+  --oyun-zemin-2: #c5cebe;
+}
+
+/* Gündüz: sabit renkli tüm üst alan parçalarını kırık beyaz & yeşile uydur */
+html:not([data-tema="aksam"]) #ekran-oyun .oyuncu-puan-rozet {
   background: #e5eeea;
   border-color: #c6d5d0;
   color: #3f5b53;
 }
 
-html:not([data-tema="aksam"]) #ekran-oyun:has(#defter-kabugu[data-defter-tarz="mavi_neseli"]) .sira-gostergesi {
+html:not([data-tema="aksam"]) #ekran-oyun .sira-gostergesi {
   background: #e8f0ec;
   border-color: #abc1b9;
   color: #3d574f;
 }
 
-html:not([data-tema="aksam"]) #ekran-oyun:has(#defter-kabugu[data-defter-tarz="mavi_neseli"]) .sira-ilerleme-iz {
-  background: #d2dee1;
+html:not([data-tema="aksam"]) #ekran-oyun .sira-ilerleme-iz {
+  background: #d2ded7;
 }
 
-html:not([data-tema="aksam"]) #ekran-oyun:has(#defter-kabugu[data-defter-tarz="mavi_neseli"]) .oyuncu-kart.ben .oyuncu-kelime {
-  background: #4f7b6a;
-  border-color: rgba(242, 248, 245, 0.72);
+html:not([data-tema="aksam"]) #ekran-oyun .sira-ilerleme-cubuk {
+  background: #77a68f;
+}
+
+/* "???" kendi kelime etiketi: gündüz tüm defterlerde yumuşak yeşil & kırık beyaz */
+html:not([data-tema="aksam"]) #ekran-oyun .oyuncu-kart.ben .oyuncu-kelime {
+  background: #558572;
+  border-color: rgba(242, 248, 245, 0.78);
   color: #f6fbf8;
 }
 
-html:not([data-tema="aksam"]) #ekran-oyun:has(#defter-kabugu[data-defter-tarz="mavi_neseli"]) .btn-arac.aktif {
+html:not([data-tema="aksam"]) #ekran-oyun .oyuncu-kart.ben.bildi .oyuncu-kelime {
+  background: #679c84;
+  border-color: rgba(242, 248, 245, 0.78);
+  color: #f6fbf8;
+}
+
+html:not([data-tema="aksam"]) #ekran-oyun .btn-arac.aktif {
   background: #558572;
   border-color: #3b6354;
   color: #f6faf8;
   box-shadow: 0 2px 0 #2d4c40;
 }
 
-/* Gündüz: Yapraklı Nilüfer masa tonu */
-html:not([data-tema="aksam"]) #ekran-oyun:has(#defter-kabugu[data-defter-tarz="yaprak_nilufer"]) {
-  --oyun-zemin-1: #d9dfd3;
-  --oyun-zemin-2: #c5cebe;
-  --oyun-ust-bg: rgba(242, 245, 238, 0.82);
-  --oyun-cam-bg: rgba(248, 250, 245, 0.82);
-  --oyun-cam-kenar: rgba(76, 94, 72, 0.16);
-}
-
-/* Gündüz: göz yormayan, az miktarda açık pastel yeşil dokunuşlar */
 html:not([data-tema="aksam"]) .btn-ana:not(:disabled),
 html:not([data-tema="aksam"]) .btn-bil:not(:disabled) {
   background: #c1dfc2;
@@ -3772,7 +3789,7 @@ html:not([data-tema="aksam"]) .btn-bil:hover:not(:disabled) {
   background: #b1d5b3;
 }
 
-html:not([data-tema="aksam"]) #ekran-oyun .oyuncu-kart.sirada {
+html:not([data-tema="aksam"]) #ekran-oyun .oyuncu-kart.sirada:not(.sirada-acil) {
   background: #eef6ed !important;
   border-color: #8bb98f !important;
   box-shadow: 0 0 0 3px rgba(145, 194, 149, 0.28), 0 8px 18px rgba(48, 68, 50, 0.12) !important;
@@ -3801,7 +3818,7 @@ html:not([data-tema="aksam"]) .oyuncu-durum-rozet.bildi {
   color: #2b5031;
 }
 
-/* ---------- 2) YENİ AKŞAM PALETİ: AÇIK SÜTLÜ LATTE & PASTEL GÜN BATIMI ---------- */
+/* ---------- 2) AKŞAM PALETİ: AÇIK SÜTLÜ LATTE & PASTEL GÜN BATIMI ---------- */
 :root[data-tema="aksam"] {
   --bg-acik: #cbb2a1;
   --bg-orta: #b99e8e;
@@ -3813,7 +3830,6 @@ html:not([data-tema="aksam"]) .oyuncu-durum-rozet.bildi {
   --kenar: #cfb8a7;
   --kenar-koyu: #b59986;
 
-  /* Vurgular: pastel kayısı-turuncu, tereyağı sarısı, gül-mercan kırmızısı */
   --ada: #ebb288;
   --ada-koyu: #7b482e;
   --ada-acik: #fae2cf;
@@ -3825,9 +3841,9 @@ html:not([data-tema="aksam"]) .oyuncu-durum-rozet.bildi {
   --masa: #be9f8d;
   --masa-koyu: #aa8e7e;
 
-  --kagit: #f4ebe2;
-  --kagit-satir: rgba(164, 118, 92, 0.22);
-  --marj-cizgi: rgba(214, 116, 108, 0.30);
+  --kagit: #d4c6b4;
+  --kagit-satir: rgba(92, 64, 46, 0.24);
+  --marj-cizgi: rgba(176, 86, 76, 0.30);
 
   --hata: #b4534a;
   --hata-bg: #f8ddd8;
@@ -3838,11 +3854,11 @@ html:not([data-tema="aksam"]) .oyuncu-durum-rozet.bildi {
   --golge-kart: 0 7px 0 #9f8371, 0 18px 34px rgba(74, 48, 34, 0.16);
 }
 
-/* Ana ekran, lobi ve sonuç ekranları: yumuşak latte & pastel gün batımı bulutları */
-html[data-tema="aksam"] #ekran-ana,
-html[data-tema="aksam"] #ekran-lobi,
-html[data-tema="aksam"] #ekran-tur-sonu,
-html[data-tema="aksam"] #ekran-oyun-sonu {
+/* Ana ekran, lobi ve sonuç ekranları */
+:root[data-tema="aksam"] #ekran-ana,
+:root[data-tema="aksam"] #ekran-lobi,
+:root[data-tema="aksam"] #ekran-tur-sonu,
+:root[data-tema="aksam"] #ekran-oyun-sonu {
   background-color: #bfa595 !important;
   background-image:
     radial-gradient(circle at 14% 14%, rgba(246, 223, 160, 0.42), transparent 46%),
@@ -3853,9 +3869,8 @@ html[data-tema="aksam"] #ekran-oyun-sonu {
   background-size: auto, auto, auto, 24px 24px, auto !important;
 }
 
-/* Üst dekoratif bant (washi tape): pastel tereyağı sarısı & şeftali */
-html[data-tema="aksam"] .ana-kart::before,
-html[data-tema="aksam"] .lobi-kart::before {
+:root[data-tema="aksam"] .ana-kart::before,
+:root[data-tema="aksam"] .lobi-kart::before {
   background: repeating-linear-gradient(
     -45deg,
     rgba(246, 223, 160, 0.88) 0 8px,
@@ -3864,10 +3879,10 @@ html[data-tema="aksam"] .lobi-kart::before {
   border-color: rgba(164, 118, 92, 0.24) !important;
 }
 
-/* Oyun ekranı akşam zemini: açık sütlü latte & pastel gün batımı ışığı */
-html[data-tema="aksam"] #ekran-oyun,
-html[data-tema="aksam"] #ekran-oyun:has(#defter-kabugu[data-defter-tarz="mavi_neseli"]),
-html[data-tema="aksam"] #ekran-oyun:has(#defter-kabugu[data-defter-tarz="yaprak_nilufer"]) {
+/* Oyun ekranı akşam zemini */
+:root[data-tema="aksam"] #ekran-oyun,
+:root[data-tema="aksam"] #ekran-oyun:has(#defter-kabugu[data-defter-tarz="mavi_neseli"]),
+:root[data-tema="aksam"] #ekran-oyun:has(#defter-kabugu[data-defter-tarz="yaprak_nilufer"]) {
   --oyun-zemin-1: #cab2a1;
   --oyun-zemin-2: #b4998a;
   --oyun-ust-bg: rgba(239, 225, 213, 0.86);
@@ -3881,206 +3896,205 @@ html[data-tema="aksam"] #ekran-oyun:has(#defter-kabugu[data-defter-tarz="yaprak_
     linear-gradient(180deg, var(--oyun-zemin-1) 0%, var(--oyun-zemin-2) 100%) !important;
 }
 
-/* Pastel akşam butonları (yumuşak sıcak kahve yazıyla net okunur) */
-html[data-tema="aksam"] .btn-tema-yuzen {
+/* Pastel akşam butonları ve rozetleri */
+:root[data-tema="aksam"] .btn-tema-yuzen {
   background: rgba(242, 229, 217, 0.94) !important;
   border-color: #c2a794 !important;
   color: #543b2f !important;
   box-shadow: 0 3px 0 #a98e7c, 0 8px 18px rgba(74, 48, 34, 0.16) !important;
 }
 
-html[data-tema="aksam"] .btn-ana:not(:disabled),
-html[data-tema="aksam"] .btn-bil:not(:disabled) {
+:root[data-tema="aksam"] .btn-ana:not(:disabled),
+:root[data-tema="aksam"] .btn-bil:not(:disabled) {
   background: #f2be98 !important;
   border-color: #d69d75 !important;
   color: #4a2e20 !important;
   box-shadow: 0 3px 0 #c98f68 !important;
 }
 
-html[data-tema="aksam"] .btn-ana:hover:not(:disabled),
-html[data-tema="aksam"] .btn-bil:hover:not(:disabled) {
+:root[data-tema="aksam"] .btn-ana:hover:not(:disabled),
+:root[data-tema="aksam"] .btn-bil:hover:not(:disabled) {
   background: #f6cba9 !important;
 }
 
-html[data-tema="aksam"] .btn-ana:disabled,
-html[data-tema="aksam"] .btn-bil:disabled {
+:root[data-tema="aksam"] .btn-ana:disabled,
+:root[data-tema="aksam"] .btn-bil:disabled {
   background: #d9c9bc !important;
   border-color: #c2afa0 !important;
   color: #877164 !important;
   box-shadow: none !important;
 }
 
-html[data-tema="aksam"] .btn-tehlike {
+:root[data-tema="aksam"] .btn-tehlike {
   background: #efa9a2 !important;
   border-color: #d2877f !important;
   color: #4e2623 !important;
   box-shadow: 0 4px 0 #c27870 !important;
 }
 
-html[data-tema="aksam"] .btn-tehlike:hover:not(:disabled) {
+:root[data-tema="aksam"] .btn-tehlike:hover:not(:disabled) {
   background: #f3b8b2 !important;
 }
 
-html[data-tema="aksam"] #ekran-oyun .btn-arac.aktif {
+:root[data-tema="aksam"] #ekran-oyun .btn-arac.aktif {
   background: #f6dfa0 !important;
   border-color: #d6b66d !important;
   color: #4a3519 !important;
   box-shadow: 0 2px 0 #c6a65d !important;
 }
 
-html[data-tema="aksam"] #ekran-oyun .btn-tur-bitir {
+:root[data-tema="aksam"] #ekran-oyun .btn-tur-bitir {
   background: #f9ded9 !important;
   border-color: #e2aba3 !important;
   color: #9f463e !important;
 }
 
-html[data-tema="aksam"] #ekran-oyun .btn-tur-bitir:hover {
+:root[data-tema="aksam"] #ekran-oyun .btn-tur-bitir:hover {
   background: #f6ccc5 !important;
   border-color: #d4887e !important;
 }
 
-html[data-tema="aksam"] .sira-gostergesi {
+:root[data-tema="aksam"] .sira-gostergesi {
   background: rgba(235, 219, 206, 0.90) !important;
   border-color: #c7ae9b !important;
   color: #5f4437 !important;
 }
 
-html[data-tema="aksam"] .sira-gostergesi.benim-siram {
+:root[data-tema="aksam"] .sira-gostergesi.benim-siram {
   background: #faecc2 !important;
   border-color: #dec072 !important;
   color: #523b18 !important;
 }
 
-html[data-tema="aksam"] .sira-gostergesi.benim-siram .sira-etiket::before,
-html[data-tema="aksam"] .sira-ilerleme-cubuk.benim-siram {
+:root[data-tema="aksam"] .sira-gostergesi.benim-siram .sira-etiket::before,
+:root[data-tema="aksam"] .sira-ilerleme-cubuk.benim-siram {
   background: #deb95e !important;
 }
 
-html[data-tema="aksam"] .sira-gostergesi.az-kaldi {
+:root[data-tema="aksam"] .sira-gostergesi.az-kaldi {
   background: #f8d5cf !important;
   border-color: #dc8e85 !important;
   color: #5c2823 !important;
 }
 
-html[data-tema="aksam"] .sira-ilerleme-cubuk {
+:root[data-tema="aksam"] .sira-ilerleme-cubuk {
   background: #e9a97c;
 }
 
-html[data-tema="aksam"] .sira-ilerleme-cubuk.az-kaldi {
+:root[data-tema="aksam"] .sira-ilerleme-cubuk.az-kaldi {
   background: #de8a80 !important;
 }
 
-html[data-tema="aksam"] .sira-ilerleme-iz {
+:root[data-tema="aksam"] .sira-ilerleme-iz {
   background: #dfd0c3 !important;
 }
 
-html[data-tema="aksam"] .oyuncu-puan-rozet {
+:root[data-tema="aksam"] .oyuncu-puan-rozet {
   background: rgba(182, 146, 124, 0.22) !important;
   border-color: rgba(154, 118, 96, 0.26) !important;
   color: #5d4337 !important;
 }
 
-html[data-tema="aksam"] .oyuncu-durum-rozet.sira-aktif {
+:root[data-tema="aksam"] .oyuncu-durum-rozet.sira-aktif {
   background: #f6dfa0 !important;
   border-color: #d6b66d !important;
   color: #4a3519 !important;
 }
 
-html[data-tema="aksam"] .oyuncu-durum-rozet.sira-aktif.acil {
+:root[data-tema="aksam"] .oyuncu-durum-rozet.sira-aktif.acil {
   background: #efa9a2 !important;
   border-color: #d2877f !important;
   color: #4e2623 !important;
 }
 
-html[data-tema="aksam"] .renk-palet-popover {
+:root[data-tema="aksam"] .renk-palet-popover {
   background: #efe2d6 !important;
   border-color: rgba(148, 110, 88, 0.28) !important;
   color: #4a342a !important;
 }
 
-html[data-tema="aksam"] .palet-renk-btn.secili {
+:root[data-tema="aksam"] .palet-renk-btn.secili {
   border-color: #efe2d6 !important;
   box-shadow: 0 0 0 2.5px #c5845e !important;
 }
 
-html[data-tema="aksam"] .palet-kalinlik-btn {
+:root[data-tema="aksam"] .palet-kalinlik-btn {
   background: rgba(255, 250, 244, 0.62) !important;
   border-color: rgba(148, 110, 88, 0.24) !important;
 }
 
-html[data-tema="aksam"] .palet-kalinlik-btn.secili {
+:root[data-tema="aksam"] .palet-kalinlik-btn.secili {
   background: #f2be98 !important;
   border-color: #d69d75 !important;
   color: #4a2e20 !important;
 }
 
-html[data-tema="aksam"] .btn-defter-ayar-ac {
+:root[data-tema="aksam"] .btn-defter-ayar-ac {
   background: #f7ece1 !important;
   border-color: rgba(182, 134, 98, 0.42) !important;
   color: #593d30 !important;
 }
 
-html[data-tema="aksam"] .defter-tarz-kart {
+:root[data-tema="aksam"] .defter-tarz-kart {
   background: rgba(255, 249, 242, 0.56) !important;
   border-color: rgba(148, 110, 88, 0.22) !important;
 }
 
-html[data-tema="aksam"] .defter-tarz-kart.secili {
+:root[data-tema="aksam"] .defter-tarz-kart.secili {
   border-color: #d99b72 !important;
   box-shadow: 0 0 0 2px rgba(217, 155, 114, 0.30) !important;
 }
 
-html[data-tema="aksam"] .tahmin-kelime-listesi {
+:root[data-tema="aksam"] .tahmin-kelime-listesi {
   background: #e6d6c8 !important;
 }
 
-html[data-tema="aksam"] .tahmin-kelime-btn.secili {
+:root[data-tema="aksam"] .tahmin-kelime-btn.secili {
   background: #f2be98 !important;
   border-color: #cf936c !important;
   color: #4a2e20 !important;
 }
 
-html[data-tema="aksam"] .modal-arka {
+:root[data-tema="aksam"] .modal-arka {
   background: rgba(74, 52, 42, 0.38) !important;
 }
 
-html[data-tema="aksam"] .alan select {
+:root[data-tema="aksam"] .alan select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237c5c4c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
 }
 
-/* Akşam podyumu: pastel tereyağı sarısı / sıcak fildişi / kayısı */
-html[data-tema="aksam"] .podyum-sutun.birinci .podyum-blok {
+:root[data-tema="aksam"] .podyum-sutun.birinci .podyum-blok {
   color: #4a3519 !important;
   border-color: #d9bc70 !important;
   background: linear-gradient(180deg, #fae7b2 0%, #e7c97e 100%) !important;
 }
 
-html[data-tema="aksam"] .podyum-sutun.ikinci .podyum-blok {
+:root[data-tema="aksam"] .podyum-sutun.ikinci .podyum-blok {
   color: #47362e !important;
   border-color: #ccb7a7 !important;
   background: linear-gradient(180deg, #f2e8de 0%, #dac7b8 100%) !important;
 }
 
-html[data-tema="aksam"] .podyum-sutun.ucuncu .podyum-blok {
+:root[data-tema="aksam"] .podyum-sutun.ucuncu .podyum-blok {
   color: #4b2d20 !important;
   border-color: #d7a07d !important;
   background: linear-gradient(180deg, #f5caa6 0%, #e2a882 100%) !important;
 }
 
 /* Standart 4 defter kapağı pastel sütlü kahve tonlarında */
-html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="spiral"] {
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu[data-defter-tarz="spiral"] {
   background: linear-gradient(145deg, #c9a78c, #b49076);
 }
 
-html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="lastikli"] {
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu[data-defter-tarz="lastikli"] {
   background: linear-gradient(150deg, #ad8278, #946960);
 }
 
-html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="dikisli"] {
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu[data-defter-tarz="dikisli"] {
   background: linear-gradient(150deg, #b8a391, #a28d7b);
 }
 
-html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="pano"] {
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu[data-defter-tarz="pano"] {
   background:
     repeating-linear-gradient(90deg,
       rgba(255, 244, 230, 0.08) 0 18px,
@@ -4088,64 +4102,104 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="pano"] {
     linear-gradient(150deg, #c59b78, #ac815f);
 }
 
-/* Standart defterlerin akşam sayfası (Mavi Dokulu ve Nilüfer korunur) */
-html[data-tema="aksam"] .defter-sayfa {
-  border-color: rgba(154, 118, 96, 0.28);
+/* ---------- 3) TÜM DEFTERLERDE ORTAK GECE YAPRAĞI & KOYU KAHVE YAZILAR ---------- */
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-sayfa {
+  background: #d4c6b4 !important;
+  border-color: rgba(84, 60, 44, 0.30) !important;
+  color: #3b281c !important;
+  --sayfa-kat-1: #c5b6a3;
+  --sayfa-kat-2: #9f8d79;
+  --sayfa-kat-3: #b6a592;
+  --sayfa-kat-4: #877562;
+  --cilt-golge: rgba(54, 36, 24, 0.28);
 }
 
-html[data-tema="aksam"] .kutu-cerceve {
-  fill: transparent;
-  stroke: #6c5042;
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-sayfa.bos-sayfa {
+  color: #6b5241 !important;
 }
 
-html[data-tema="aksam"] .kutu-carpi {
-  stroke: #c97268;
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-baslik,
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-cizim-alani,
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-kelime-izgara {
+  background: transparent !important;
 }
 
-html[data-tema="aksam"] .defter-kelime.elendi .kutu-cerceve {
-  fill: rgba(239, 169, 162, 0.30);
-  stroke: #c97268;
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-baslik {
+  color: #463022 !important;
+  border-bottom-color: rgba(75, 53, 40, 0.30) !important;
 }
 
-html[data-tema="aksam"] .defter-kelime-no {
-  color: #b8764b;
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-kelime {
+  background: transparent !important;
+  border-color: rgba(84, 60, 44, 0.20) !important;
+  color: #3b281c !important;
 }
 
-html[data-tema="aksam"] .defter-kelime-metin {
-  color: #4a342a;
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-kelime:hover {
+  background: rgba(84, 60, 44, 0.08) !important;
 }
 
-html[data-tema="aksam"] .defter-kelime.elendi .defter-kelime-metin {
-  color: #8d7163;
-  text-decoration-color: rgba(201, 114, 104, 0.72);
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-kelime.elendi {
+  background: rgba(84, 60, 44, 0.05) !important;
 }
 
-html[data-tema="aksam"] .defter-not-alani {
-  color: #4a342a;
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-kelime-metin,
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-not-alani {
+  color: #3b281c !important;
 }
 
-html[data-tema="aksam"] .defter-not-alani::placeholder {
-  color: rgba(98, 70, 56, 0.48);
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-kelime-no {
+  color: #6b4c35 !important;
 }
 
-html[data-tema="aksam"] .btn-not-temizle {
-  color: #a64f46;
-  border-color: rgba(166, 79, 70, 0.35);
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-kelime.elendi .defter-kelime-metin {
+  color: rgba(59, 40, 28, 0.48) !important;
+  opacity: 1 !important;
+  text-decoration-color: rgba(168, 66, 56, 0.72) !important;
 }
 
-html[data-tema="aksam"] .defter-imlec.kalem {
-  border-color: #5c4033;
-  background: rgba(245, 232, 218, 0.70);
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .kutu-cerceve,
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-kelime.elendi .kutu-cerceve {
+  fill: transparent !important;
+  stroke: #4b3528 !important;
 }
 
-html[data-tema="aksam"] .defter-imlec.silgi {
-  border-color: #b37552;
-  background: rgba(245, 232, 218, 0.60);
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .kutu-carpi {
+  stroke: #a84238 !important;
 }
 
-/* ---------- 3) ALANLARI BÜTÜNLEŞTİR & ÇUBUKLARI HAFİFLET ---------- */
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu:not([data-defter-tarz="mavi_neseli"]):not([data-defter-tarz="yaprak_nilufer"]) .defter-not-alani {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 29px,
+    rgba(92, 64, 46, 0.24) 29px,
+    rgba(92, 64, 46, 0.26) 30px
+  ) !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-not-alani::placeholder {
+  color: rgba(59, 40, 28, 0.48) !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .btn-not-temizle {
+  color: #823c32 !important;
+  border-color: rgba(130, 60, 50, 0.38) !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-imlec.kalem {
+  border-color: #3b281c !important;
+  background: rgba(212, 198, 180, 0.65) !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-imlec.silgi {
+  border-color: #6b4c35 !important;
+  background: rgba(212, 198, 180, 0.55) !important;
+}
+
+/* ---------- 4) ALANLARI BÜTÜNLEŞTİR & ÇUBUKLARI HAFİFLET ---------- */
 #ekran-oyun .oyuncular-alani,
-html[data-tema="aksam"] #ekran-oyun .oyuncular-alani {
+:root[data-tema="aksam"] #ekran-oyun .oyuncular-alani {
   background: transparent !important;
   background-image: none !important;
   border-bottom: none !important;
@@ -4157,7 +4211,7 @@ html[data-tema="aksam"] #ekran-oyun .oyuncular-alani {
 }
 
 #ekran-oyun .masa-alani,
-html[data-tema="aksam"] #ekran-oyun .masa-alani {
+:root[data-tema="aksam"] #ekran-oyun .masa-alani {
   background: transparent !important;
   background-image: none !important;
   box-shadow: none !important;
@@ -4166,14 +4220,14 @@ html[data-tema="aksam"] #ekran-oyun .masa-alani {
 }
 
 #ekran-oyun .oyun-ust-cubuk,
-html[data-tema="aksam"] #ekran-oyun .oyun-ust-cubuk {
+:root[data-tema="aksam"] #ekran-oyun .oyun-ust-cubuk {
   background: var(--oyun-ust-bg) !important;
   border-bottom: 1px solid var(--oyun-cam-kenar) !important;
   box-shadow: none !important;
 }
 
 #ekran-oyun .oyun-aksiyon-cubugu,
-html[data-tema="aksam"] #ekran-oyun .oyun-aksiyon-cubugu {
+:root[data-tema="aksam"] #ekran-oyun .oyun-aksiyon-cubugu {
   background: var(--oyun-cam-bg) !important;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -4183,11 +4237,11 @@ html[data-tema="aksam"] #ekran-oyun .oyun-aksiyon-cubugu {
   padding: 0.44rem 0.8rem 0.62rem !important;
 }
 
-html[data-tema="aksam"] #ekran-oyun .oyun-aksiyon-cubugu {
+:root[data-tema="aksam"] #ekran-oyun .oyun-aksiyon-cubugu {
   box-shadow: 0 8px 20px rgba(74, 48, 34, 0.14) !important;
 }
 
-/* ---------- 4) YUVARLAK / HAP (CAPSULE) OYUNCU ROZETLERİ ---------- */
+/* ---------- 5) YUVARLAK / HAP (CAPSULE) OYUNCU ROZETLERİ ---------- */
 #ekran-oyun .oyuncu-kart {
   display: grid !important;
   grid-template-columns: 44px minmax(0, 1fr);
@@ -4208,7 +4262,7 @@ html[data-tema="aksam"] #ekran-oyun .oyun-aksiyon-cubugu {
   box-shadow: 0 3px 10px rgba(24, 20, 16, 0.07) !important;
 }
 
-html[data-tema="aksam"] #ekran-oyun .oyuncu-kart {
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart {
   box-shadow: 0 4px 12px rgba(74, 48, 34, 0.12) !important;
 }
 
@@ -4216,18 +4270,18 @@ html[data-tema="aksam"] #ekran-oyun .oyuncu-kart {
   border-color: var(--kahve) !important;
 }
 
-html[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben {
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben {
   background: rgba(248, 237, 226, 0.94) !important;
   border-color: #df9e72 !important;
 }
 
-html[data-tema="aksam"] #ekran-oyun .oyuncu-kart.sirada {
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart.sirada {
   background: #fbf0d1 !important;
   border-color: #dec072 !important;
   box-shadow: 0 0 0 3px rgba(246, 223, 160, 0.45), 0 8px 18px rgba(74, 48, 34, 0.16) !important;
 }
 
-html[data-tema="aksam"] #ekran-oyun .oyuncu-kart.sirada.sirada-acil {
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart.sirada.sirada-acil {
   background: #f9ddd8 !important;
   border-color: #e2978f !important;
   box-shadow: 0 0 0 3px rgba(239, 169, 162, 0.42), 0 8px 18px rgba(74, 48, 34, 0.16) !important;
@@ -4269,13 +4323,13 @@ html[data-tema="aksam"] #ekran-oyun .oyuncu-kart.sirada.sirada-acil {
   box-shadow: none !important;
 }
 
-html[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben .oyuncu-kelime {
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben .oyuncu-kelime {
   background: #f6dfa0 !important;
   border-color: rgba(182, 142, 62, 0.40) !important;
   color: #4a3519 !important;
 }
 
-html[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben.bildi .oyuncu-kelime {
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben.bildi .oyuncu-kelime {
   background: #f2be98 !important;
   border-color: rgba(178, 114, 72, 0.42) !important;
   color: #4a2e20 !important;
@@ -4346,7 +4400,7 @@ html[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben.bildi .oyuncu-kelime {
   }
 }
 
-/* ---------- 5) DEFTERE 3D KALINLIK & CİLT GÖLGESİ ---------- */
+/* ---------- 6) DEFTERE 3D KALINLIK & CİLT GÖLGESİ ---------- */
 #ekran-oyun #defter-kabugu {
   border-radius: 16px !important;
   box-shadow:
@@ -4356,7 +4410,7 @@ html[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben.bildi .oyuncu-kelime {
     0 26px 46px rgba(24, 22, 20, 0.20) !important;
 }
 
-html[data-tema="aksam"] #ekran-oyun #defter-kabugu {
+:root[data-tema="aksam"] #ekran-oyun #defter-kabugu {
   box-shadow:
     0 2px 0 rgba(255, 248, 238, 0.30) inset,
     0 -3px 0 rgba(94, 62, 46, 0.20) inset,
@@ -4380,15 +4434,7 @@ html[data-tema="aksam"] #ekran-oyun #defter-kabugu {
     8px 9px 18px rgba(20, 18, 16, 0.16);
 }
 
-html[data-tema="aksam"] #ekran-oyun .defter-sayfa {
-  --sayfa-kat-1: #e7d8ca;
-  --sayfa-kat-2: #c8b19f;
-  --sayfa-kat-3: #dccab9;
-  --sayfa-kat-4: #b29783;
-  --cilt-golge: rgba(84, 56, 40, 0.22);
-}
-
-#ekran-oyun #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa {
+html:not([data-tema="aksam"]) #ekran-oyun #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa {
   --sayfa-kat-1: #eae7df;
   --sayfa-kat-2: #c9c4ba;
   --sayfa-kat-3: #e0ddd5;
@@ -4396,28 +4442,12 @@ html[data-tema="aksam"] #ekran-oyun .defter-sayfa {
   --cilt-golge: rgba(28, 38, 44, 0.26);
 }
 
-html[data-tema="aksam"] #ekran-oyun #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa {
-  --sayfa-kat-1: #b6b1a7;
-  --sayfa-kat-2: #8a847b;
-  --sayfa-kat-3: #a49f96;
-  --sayfa-kat-4: #6c675f;
-  --cilt-golge: rgba(42, 32, 26, 0.26);
-}
-
-#ekran-oyun #defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-sayfa {
+html:not([data-tema="aksam"]) #ekran-oyun #defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-sayfa {
   --sayfa-kat-1: #ecece3;
   --sayfa-kat-2: #cdd0c2;
   --sayfa-kat-3: #e2e3d9;
   --sayfa-kat-4: #b6baaa;
   --cilt-golge: rgba(34, 44, 30, 0.24);
-}
-
-html[data-tema="aksam"] #ekran-oyun #defter-kabugu[data-defter-tarz="yaprak_nilufer"] .defter-sayfa {
-  --sayfa-kat-1: #b4b9ac;
-  --sayfa-kat-2: #888d80;
-  --sayfa-kat-3: #a2a79a;
-  --sayfa-kat-4: #6c7165;
-  --cilt-golge: rgba(38, 34, 26, 0.24);
 }
 
 @media (min-width: 860px) {
