@@ -173,6 +173,9 @@ let baglantiDinleyiciKapat = null;
 let odadanCikiyorum = false;
 let yenidenEkleniyor = false;
 let sonCizilenOyunId = null;
+sonBilenOyunId = null;
+oncekiBilenSet = new Set();
+yeniBilenBaslangic = {};
 let sonBilenOyunId = null;
 let oncekiBilenSet = new Set();
 let yeniBilenBaslangic = {};
@@ -1094,7 +1097,7 @@ function sayfaElemaniOlustur(sayfaIndex, tarafSinifi) {
   return sayfa;
 }
 
-function defterCiz() {
+function defterCiz(yon = "") {
   const kabuk = document.getElementById("defter-kabugu");
   if (!kabuk) return;
 
@@ -1125,7 +1128,10 @@ function defterCiz() {
   } else {
     kabuk.appendChild(sayfaElemaniOlustur(gorunenler[0], "sol-sayfa"));
   }
-
+  if (yon === "ileri" || yon === "geri") {
+    const sinif = yon === "ileri" ? "sayfa-gecis-ileri" : "sayfa-gecis-geri";
+    kabuk.querySelectorAll(".defter-sayfa").forEach((s) => s.classList.add(sinif));
+  }
   const gosterge = document.getElementById("defter-sayfa-gostergesi");
   const btnOnceki = document.getElementById("btn-sayfa-onceki");
   const btnSonraki = document.getElementById("btn-sayfa-sonraki");
@@ -1729,6 +1735,21 @@ function oyunCiz() {
   alan.classList.toggle("cok-oyuncu", durum.oyuncular.length >= 9);
 
   const kayitlar = durum.turBilenler?.kayitlar || {};
+  const aktifOyunAnahtari = durum.oyunId || "eski";
+  const simdi = Date.now();
+
+  if (sonBilenOyunId !== aktifOyunAnahtari) {
+    sonBilenOyunId = aktifOyunAnahtari;
+    oncekiBilenSet = new Set(Object.keys(kayitlar));
+    yeniBilenBaslangic = {};
+  } else {
+    Object.keys(kayitlar).forEach((id) => {
+      if (!oncekiBilenSet.has(id)) {
+        oncekiBilenSet.add(id);
+        yeniBilenBaslangic[id] = simdi;
+      }
+    });
+  }
 
   durum.oyuncular.forEach((o) => {
     const bilen = kayitlar[o.id];
@@ -1739,7 +1760,14 @@ function oyunCiz() {
     kart.className = "oyuncu-kart";
     if (o.benMi) kart.classList.add("ben");
     if (siradaMi) kart.classList.add("sirada");
+    if (bilen) kart.classList.add("bildi");
     if (!o.cevrimici) kart.classList.add("cevrimdisi");
+
+    const baslangic = yeniBilenBaslangic[o.id];
+    if (bilen && baslangic && simdi - baslangic < 1900) {
+      kart.classList.add("yeni-bildi");
+      kart.style.setProperty("--bildi-gecikme", `-${simdi - baslangic}ms`);
+    }
 
     const avatarKutu = document.createElement("div");
     avatarKutu.className = "oyuncu-avatar-kutu";
@@ -1829,7 +1857,8 @@ function siralamaListesiOlustur(konteyner, puanliOyuncular, detayUretici) {
 
     const sira = document.createElement("span");
     sira.className = "sonuc-sira";
-    sira.textContent = `${aktifSira}.`;
+    const gosterilecekSira = o.gercekSira || aktifSira;
+    sira.textContent = `${gosterilecekSira}.`;
 
     const avatarKutu = document.createElement("div");
     avatarKutu.className = "oyuncu-avatar-kutu";
@@ -1934,6 +1963,117 @@ function turSonuCiz() {
   }
 }
 
+function oyunSonuPodyumCiz(siralama) {
+  const listeEl = document.getElementById("oyun-sonu-siralama");
+  if (!listeEl) return { kalanlar: siralama };
+
+  let podyumEl = document.getElementById("oyun-sonu-podyum");
+  if (!podyumEl) {
+    podyumEl = document.createElement("div");
+    podyumEl.id = "oyun-sonu-podyum";
+    podyumEl.className = "podyum-alani";
+    listeEl.parentElement.insertBefore(podyumEl, listeEl);
+  }
+
+  const enYuksek = siralama.length ? siralama[0].toplamPuan : 0;
+  if (!siralama.length || enYuksek === 0) {
+    podyumEl.hidden = true;
+    podyumEl.innerHTML = "";
+    listeEl.hidden = false;
+    return { kalanlar: siralama };
+  }
+
+  let oncekiPuan = null;
+  let aktifSira = 0;
+  const sirali = siralama.map((o, idx) => {
+    if (o.toplamPuan !== oncekiPuan) {
+      aktifSira = idx + 1;
+      oncekiPuan = o.toplamPuan;
+    }
+    return { ...o, gercekSira: aktifSira };
+  });
+
+  const ilkUc = sirali.slice(0, 3);
+  const kalanlar = sirali.slice(3);
+
+  let gorselSira = [];
+  if (ilkUc.length === 1) {
+    gorselSira = [{ veri: ilkUc[0], basamak: "birinci" }];
+  } else if (ilkUc.length === 2) {
+    gorselSira = [
+      { veri: ilkUc[1], basamak: "ikinci" },
+      { veri: ilkUc[0], basamak: "birinci" },
+    ];
+  } else {
+    gorselSira = [
+      { veri: ilkUc[1], basamak: "ikinci" },
+      { veri: ilkUc[0], basamak: "birinci" },
+      { veri: ilkUc[2], basamak: "ucuncu" },
+    ];
+  }
+
+  podyumEl.innerHTML = "";
+  podyumEl.hidden = false;
+
+  gorselSira.forEach(({ veri, basamak }) => {
+    const turParcalar = [];
+    for (let t = 1; t <= durum.toplamTur; t++) {
+      const p = durum.turGecmisi?.[t]?.[veri.id]?.puan ?? 0;
+      turParcalar.push(`T${t}: ${puanFormat(p)}`);
+    }
+    const turOzeti = turParcalar.join(" · ");
+
+    const sutun = document.createElement("div");
+    sutun.className = `podyum-sutun ${basamak}${veri.id === benimId ? " ben" : ""}`;
+    sutun.title = turOzeti;
+
+    const ust = document.createElement("div");
+    ust.className = "podyum-oyuncu";
+
+    if (veri.gercekSira === 1) {
+      const tac = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      tac.setAttribute("viewBox", "0 0 24 24");
+      tac.setAttribute("class", "podyum-tac");
+      tac.setAttribute("aria-hidden", "true");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M3 18L4.5 7l4.5 4 3-6 3 6 4.5-4L21 18H3z");
+      tac.appendChild(path);
+      ust.appendChild(tac);
+    }
+
+    const avatarKutu = document.createElement("div");
+    avatarKutu.className = "oyuncu-avatar-kutu";
+    avatarKutu.appendChild(avatarIcerigiOlustur(karakterBul(veri.avatar)));
+
+    const ad = document.createElement("div");
+    ad.className = "podyum-ad";
+    ad.textContent = veri.id === benimId ? `${veri.ad} (Sen)` : veri.ad;
+
+    const puan = document.createElement("div");
+    puan.className = "podyum-puan";
+    puan.textContent = `${puanFormat(veri.toplamPuan)}p`;
+
+    ust.append(avatarKutu, ad, puan);
+
+    if (kalanlar.length === 0 || durum.toplamTur <= 4) {
+      const turEl = document.createElement("div");
+      turEl.className = "podyum-tur";
+      turEl.textContent = turOzeti;
+      ust.appendChild(turEl);
+    }
+
+    const blok = document.createElement("div");
+    blok.className = "podyum-blok";
+    blok.textContent = `${veri.gercekSira}.`;
+
+    sutun.append(ust, blok);
+    podyumEl.appendChild(sutun);
+  });
+
+  listeEl.hidden = kalanlar.length === 0;
+  return { kalanlar };
+}
+
 function oyunSonuCiz() {
   const siralama = durum.oyuncular
     .map((o) => ({ ...o, toplamPuan: oyuncuToplamPuan(o.id) }))
@@ -1953,9 +2093,10 @@ function oyunSonuCiz() {
     }
   }
 
+  const { kalanlar } = oyunSonuPodyumCiz(siralama);
   siralamaListesiOlustur(
     document.getElementById("oyun-sonu-siralama"),
-    siralama,
+    kalanlar,
     (o) => {
       const parcalar = [];
       for (let t = 1; t <= durum.toplamTur; t++) {
@@ -1974,6 +2115,28 @@ function oyunSonuCiz() {
     btnLobi.disabled = true;
     btnLobi.textContent = "Kurucu bekleniyor...";
   }
+}
+siralamaListesiOlustur(
+  document.getElementById("oyun-sonu-siralama"),
+  siralama,
+  (o) => {
+    const parcalar = [];
+    for (let t = 1; t <= durum.toplamTur; t++) {
+      const p = durum.turGecmisi?.[t]?.[o.id]?.puan ?? 0;
+      parcalar.push(`T${t}: ${puanFormat(p)}`);
+    }
+    return parcalar.join(" · ");
+  }
+);
+
+const btnLobi = document.getElementById("btn-oyun-sonu-lobi");
+if (kurucuMu()) {
+  btnLobi.disabled = false;
+  btnLobi.textContent = "Yeni Oyun (Lobi)";
+} else {
+  btnLobi.disabled = true;
+  btnLobi.textContent = "Kurucu bekleniyor...";
+}
 }
 
 // ---------------- TAHMİN MODALI ----------------
@@ -2018,7 +2181,46 @@ function tahminListesiniCiz() {
     gonderBtn.textContent = `"${seciliTahminKelime}" Tahmin Et`;
   }
 }
+function tahminSonucEfektiGoster(dogruMu) {
+  const sonucAlani = document.getElementById("tahmin-sonuc-alani");
+  if (!sonucAlani) return;
 
+  sonucAlani.classList.remove("sonuc-dogru", "sonuc-yanlis");
+  sonucAlani.classList.add(dogruMu ? "sonuc-dogru" : "sonuc-yanlis");
+  sonucAlani.querySelectorAll(".tahmin-damga-sarici, .konfeti-katmani").forEach((el) => el.remove());
+
+  const damgaSarici = document.createElement("div");
+  damgaSarici.className = "tahmin-damga-sarici";
+  const damga = document.createElement("span");
+  damga.className = `tahmin-damga ${dogruMu ? "dogru" : "yanlis"}`;
+  damga.textContent = dogruMu ? "DOĞRU!" : "ISKA!";
+  damgaSarici.appendChild(damga);
+  sonucAlani.prepend(damgaSarici);
+
+  if (dogruMu) {
+    const katman = document.createElement("div");
+    katman.className = "konfeti-katmani";
+    const renkler = ["#4d7355", "#c59c52", "#d9845b", "#8cb894", "#efe2c6", "#b55e45"];
+    for (let i = 0; i < 24; i++) {
+      const parca = document.createElement("span");
+      parca.className = `konfeti-parca${i % 4 === 0 ? " yildiz" : ""}`;
+      const aci = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35;
+      const mesafe = 70 + Math.random() * 110;
+      const dx = Math.round(Math.cos(aci) * mesafe);
+      const dy = Math.round(Math.sin(aci) * mesafe - 28);
+      const don = Math.round((Math.random() - 0.5) * 520);
+      parca.style.setProperty("--dx", `${dx}px`);
+      parca.style.setProperty("--dy", `${dy}px`);
+      parca.style.setProperty("--don", `${don}deg`);
+      parca.style.setProperty("--sure", `${0.9 + Math.random() * 0.55}s`);
+      parca.style.setProperty("--gecikme", `${(Math.random() * 0.14).toFixed(2)}s`);
+      parca.style.background = renkler[i % renkler.length];
+      katman.appendChild(parca);
+    }
+    sonucAlani.appendChild(katman);
+    setTimeout(() => katman.remove(), 1800);
+  }
+}
 function tahminModaliniAc() {
   if (!durum.ben || durum.odaAsama !== "oyun") return;
   if (!siraBendeMi()) return;
@@ -2103,15 +2305,21 @@ document.getElementById("btn-defter-temizle").addEventListener("click", defterGo
 
 document.getElementById("btn-sayfa-onceki").addEventListener("click", () => {
   const adim = ciftSayfaMi() ? 2 : 1;
-  defterDurum.sayfaIndex = Math.max(0, defterDurum.sayfaIndex - adim);
-  defterCiz();
+  const yeni = Math.max(0, defterDurum.sayfaIndex - adim);
+  if (yeni !== defterDurum.sayfaIndex) {
+    defterDurum.sayfaIndex = yeni;
+    defterCiz("geri");
+  }
 });
 
 document.getElementById("btn-sayfa-sonraki").addEventListener("click", () => {
   const adim = ciftSayfaMi() ? 2 : 1;
   const maxIndex = Math.max(0, toplamSayfaSayisi() - 1);
-  defterDurum.sayfaIndex = Math.min(maxIndex, defterDurum.sayfaIndex + adim);
-  defterCiz();
+  const yeni = Math.min(maxIndex, defterDurum.sayfaIndex + adim);
+  if (yeni !== defterDurum.sayfaIndex) {
+    defterDurum.sayfaIndex = yeni;
+    defterCiz("ileri");
+  }
 });
 
 let resizeZamanlayici = null;
@@ -2202,7 +2410,13 @@ document.getElementById("btn-tahmin-gonder").addEventListener("click", async () 
 
       document.getElementById("tahmin-secim-alani").hidden = true;
       document.getElementById("tahmin-sonuc-alani").hidden = false;
-      baslikEl.style.color = "#3a5941";
+      baslikEl.style.color = "";
+      baslikEl.textContent = "Doğru Bildin!";
+      detayEl.textContent = benimKayit
+        ? `Kelimen "${gercek}". Bu turda ${benimKayit.sira}. bildin ve +${puanFormat(benimKayit.puan)} puan kazandın!`
+        : `Kelimen "${gercek}"!`;
+      kapatBtn.textContent = "Harika";
+      tahminSonucEfektiGoster(true);
       baslikEl.textContent = "Doğru Bildin!";
       detayEl.textContent = benimKayit
         ? `Kelimen "${gercek}". Bu turda ${benimKayit.sira}. bildin ve +${puanFormat(benimKayit.puan)} puan kazandın!`
@@ -2223,7 +2437,12 @@ document.getElementById("btn-tahmin-gonder").addEventListener("click", async () 
       seciliTahminKelime = "";
       document.getElementById("tahmin-secim-alani").hidden = true;
       document.getElementById("tahmin-sonuc-alani").hidden = false;
-      baslikEl.style.color = "#aa4030";
+      baslikEl.style.color = "";
+      baslikEl.textContent = "Yanlış Tahmin";
+      detayEl.textContent =
+        `"${tahmin}" değildi. Bu tur +${puanFormat(YANLIS_PUANI)} puan aldın; gerçek kelimen tur bitince açılacak!`;
+      kapatBtn.textContent = "Tamam";
+      tahminSonucEfektiGoster(false);
       baslikEl.textContent = "Yanlış Tahmin";
       detayEl.textContent =
         `"${tahmin}" değildi. Bu tur +${puanFormat(YANLIS_PUANI)} puan aldın; gerçek kelimen tur bitince açılacak!`;
@@ -2610,6 +2829,6 @@ document.getElementById("btn-cikis-onayla").addEventListener("click", async () =
     odadanCik();
   }
 });
-
+temaHazirla();
 // Sayfa açıldığında açık kalmış oda varsa otomatik geri bağlan
 otomatikOdaKontrol();
