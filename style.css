@@ -3676,9 +3676,9 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter
   filter: brightness(0.83) saturate(0.75);
   opacity: 0.86;
 }
-/* ===== TÜM DEFTERLER: GÜNDÜZ KIRIK BEYAZ-YEŞİL, ORTAK GECE KÂĞIDI & YUVARLAK ROZETLER ===== */
+/* ===== TÜM DEFTERLER: GÜNDÜZ KIRIK BEYAZ-YEŞİL, KAKAO-BAL AKŞAM & YUVARLAK ROZETLER ===== */
 
-/* 1) Tek parça masa zemini (ekran ikiye bölünmez) */
+/* 1) Gündüz: tek parça masa zemini (ekran ikiye bölünmez) */
 #ekran-oyun {
   --oyun-zemin-1: #dde3db;
   --oyun-zemin-2: #cbd4c8;
@@ -3692,7 +3692,7 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="yesil_nilufer"] .defter
     linear-gradient(180deg, var(--oyun-zemin-1) 0%, var(--oyun-zemin-2) 100%) !important;
 }
 
-/* Gündüz: TÜM defterlerde üst alan kırık beyaz & yumuşak adaçayı yeşili */
+/* Gündüz: tüm defterlerde üst alan kırık beyaz & yumuşak adaçayı yeşili */
 html:not([data-tema="aksam"]) #ekran-oyun {
   --kart: #f5f8f6;
   --kart-ikincil: #e5eeea;
@@ -3735,7 +3735,6 @@ html:not([data-tema="aksam"]) #ekran-oyun:has(#defter-kabugu[data-defter-tarz="y
   --oyun-zemin-2: #c5cebe;
 }
 
-/* Gündüz: sabit renkli tüm üst alan parçalarını kırık beyaz & yeşile uydur */
 html:not([data-tema="aksam"]) #ekran-oyun .oyuncu-puan-rozet {
   background: #e5eeea;
   border-color: #c6d5d0;
@@ -3756,7 +3755,6 @@ html:not([data-tema="aksam"]) #ekran-oyun .sira-ilerleme-cubuk {
   background: #77a68f;
 }
 
-/* "???" kendi kelime etiketi: gündüz tüm defterlerde yumuşak yeşil & kırık beyaz */
 html:not([data-tema="aksam"]) #ekran-oyun .oyuncu-kart.ben .oyuncu-kelime {
   background: #558572;
   border-color: rgba(242, 248, 245, 0.78);
@@ -3818,221 +3816,313 @@ html:not([data-tema="aksam"]) .oyuncu-durum-rozet.bildi {
   color: #2b5031;
 }
 
-/* ---------- 2) AKŞAM PALETİ: AÇIK SÜTLÜ LATTE & PASTEL GÜN BATIMI ---------- */
+/* ---------- 2) AKŞAM PALETİ: SICAK KAKAO & BAL SARISI (60-30-10 DAĞILIM) ---------- */
 :root[data-tema="aksam"] {
-  --bg-acik: #cbb2a1;
-  --bg-orta: #b99e8e;
-  --bg-sicak: #c8ab98;
-  --kart: #efe2d6;
-  --kart-ikincil: #e5d4c5;
-  --yazi: #4a342a;
-  --ikincil-yazi: #745649;
-  --kenar: #cfb8a7;
-  --kenar-koyu: #b59986;
+  --bg-acik: #685346;
+  --bg-orta: #554338;
+  --bg-sicak: #634d40;
 
-  --ada: #ebb288;
-  --ada-koyu: #7b482e;
-  --ada-acik: #fae2cf;
-  --ada-kenar: #e2b18c;
+  /* Ana ekran, lobi, sonuç & modal kartları (sıcak bisküvi) */
+  --kart: #e8d8c7;
+  --kart-ikincil: #dbC7b4;
+  --yazi: #432e23;
+  --ikincil-yazi: #6e5041;
+  --kenar: #c5ae9a;
+  --kenar-koyu: #a98e79;
 
-  --kahve: #a96f52;
-  --kahve-koyu: #6c4634;
-  --kahve-derin: #4a2f23;
-  --masa: #be9f8d;
-  --masa-koyu: #aa8e7e;
+  /* Pastel vurgular: bal sarısı (aktiflik), şeftali-turuncu (eylem), mercan (uyarı) */
+  --bal: #efd084;
+  --bal-koyu: #c8a252;
+  --seftali: #e3a27a;
+  --seftali-koyu: #bf7f58;
+  --mercan: #e99a90;
+
+  --ada: #e3a27a;
+  --ada-koyu: #5c341f;
+  --ada-acik: #f7dfc9;
+  --ada-kenar: #d79e79;
+
+  --kahve: #9d6a4d;
+  --kahve-koyu: #644130;
+  --kahve-derin: #42291e;
+  --masa: #5e4a3e;
+  --masa-koyu: #4b3a30;
 
   --kagit: #d4c6b4;
   --kagit-satir: rgba(92, 64, 46, 0.24);
   --marj-cizgi: rgba(176, 86, 76, 0.30);
 
-  --hata: #b4534a;
-  --hata-bg: #f8ddd8;
-  --hata-kenar: #e2aba3;
+  --hata: #a8483e;
+  --hata-bg: #f6d5ce;
+  --hata-kenar: #d99b91;
   --altin: #dfc073;
-  --altin-acik: #fbf0cf;
+  --altin-acik: #f7e9c1;
 
-  --golge-kart: 0 7px 0 #9f8371, 0 18px 34px rgba(74, 48, 34, 0.16);
+  --golge-kart: 0 7px 0 #3f3027, 0 20px 38px rgba(28, 18, 12, 0.34);
 }
 
-/* Ana ekran, lobi ve sonuç ekranları */
+/* Ana ekran, lobi ve sonuç ekranları: bir tık koyu kakao & tek yumuşak bal ışıması */
 :root[data-tema="aksam"] #ekran-ana,
 :root[data-tema="aksam"] #ekran-lobi,
 :root[data-tema="aksam"] #ekran-tur-sonu,
 :root[data-tema="aksam"] #ekran-oyun-sonu {
-  background-color: #bfa595 !important;
+  background-color: #554338 !important;
   background-image:
-    radial-gradient(circle at 14% 14%, rgba(246, 223, 160, 0.42), transparent 46%),
-    radial-gradient(circle at 86% 80%, rgba(242, 188, 148, 0.38), transparent 46%),
-    radial-gradient(circle at 80% 16%, rgba(238, 168, 160, 0.30), transparent 38%),
-    radial-gradient(rgba(255, 246, 232, 0.22) 1.25px, transparent 1.25px),
-    linear-gradient(155deg, #ceb6a5 0%, #ba9e8e 56%, #c6a796 100%) !important;
-  background-size: auto, auto, auto, 24px 24px, auto !important;
+    radial-gradient(circle at 18% 12%, rgba(239, 208, 132, 0.16), transparent 46%),
+    radial-gradient(circle at 86% 86%, rgba(218, 146, 114, 0.14), transparent 48%),
+    radial-gradient(rgba(246, 226, 194, 0.10) 1.2px, transparent 1.2px),
+    linear-gradient(155deg, #6c5649 0%, #554338 58%, #614a3d 100%) !important;
+  background-size: auto, auto, 26px 26px, auto !important;
 }
 
 :root[data-tema="aksam"] .ana-kart::before,
 :root[data-tema="aksam"] .lobi-kart::before {
   background: repeating-linear-gradient(
     -45deg,
-    rgba(246, 223, 160, 0.88) 0 8px,
-    rgba(242, 190, 152, 0.86) 8px 16px
+    rgba(239, 208, 132, 0.88) 0 8px,
+    rgba(227, 162, 122, 0.82) 8px 16px
   ) !important;
-  border-color: rgba(164, 118, 92, 0.24) !important;
+  border-color: rgba(138, 98, 70, 0.28) !important;
 }
 
-/* Oyun ekranı akşam zemini */
+/* Oyun ekranı masası: sakin koyuca sıcak kakao & yumuşak tepe ışıması */
 :root[data-tema="aksam"] #ekran-oyun,
 :root[data-tema="aksam"] #ekran-oyun:has(#defter-kabugu[data-defter-tarz="mavi_neseli"]),
 :root[data-tema="aksam"] #ekran-oyun:has(#defter-kabugu[data-defter-tarz="yaprak_nilufer"]) {
-  --oyun-zemin-1: #cab2a1;
-  --oyun-zemin-2: #b4998a;
-  --oyun-ust-bg: rgba(239, 225, 213, 0.86);
-  --oyun-cam-bg: rgba(243, 231, 221, 0.84);
-  --oyun-cam-kenar: rgba(126, 92, 72, 0.16);
+  --oyun-zemin-1: #6d574a;
+  --oyun-zemin-2: #524036;
+  --oyun-ust-bg: rgba(70, 54, 44, 0.88);
+  --oyun-cam-bg: rgba(78, 61, 50, 0.80);
+  --oyun-cam-kenar: rgba(244, 222, 190, 0.18);
   background-color: var(--oyun-zemin-2) !important;
   background-image:
-    radial-gradient(ellipse at 50% -4%, rgba(246, 223, 160, 0.34), transparent 54%),
-    radial-gradient(ellipse at 86% 90%, rgba(238, 168, 160, 0.26), transparent 48%),
-    radial-gradient(ellipse at 14% 84%, rgba(242, 190, 152, 0.26), transparent 46%),
+    radial-gradient(ellipse at 50% -6%, rgba(239, 208, 132, 0.15), transparent 52%),
+    radial-gradient(ellipse at 86% 92%, rgba(218, 146, 114, 0.10), transparent 46%),
     linear-gradient(180deg, var(--oyun-zemin-1) 0%, var(--oyun-zemin-2) 100%) !important;
 }
 
-/* Pastel akşam butonları ve rozetleri */
-:root[data-tema="aksam"] .btn-tema-yuzen {
-  background: rgba(242, 229, 217, 0.94) !important;
-  border-color: #c2a794 !important;
-  color: #543b2f !important;
-  box-shadow: 0 3px 0 #a98e7c, 0 8px 18px rgba(74, 48, 34, 0.16) !important;
+/* Kart / Modal içi ikincil butonlar & inputlar temiz krem kalsın */
+:root[data-tema="aksam"] .btn-ikincil,
+:root[data-tema="aksam"] .btn-kucuk,
+:root[data-tema="aksam"] .btn-ikon,
+:root[data-tema="aksam"] .btn-kapat,
+:root[data-tema="aksam"] .alan input,
+:root[data-tema="aksam"] .alan select,
+:root[data-tema="aksam"] .tahmin-arama,
+:root[data-tema="aksam"] .tahmin-kelime-btn:not(.secili) {
+  background-color: #f2e6d9 !important;
+  border-color: #bca38e !important;
+  color: #432e23 !important;
 }
 
+:root[data-tema="aksam"] .btn-tema-yuzen {
+  background: rgba(70, 54, 44, 0.90) !important;
+  border-color: rgba(239, 208, 132, 0.34) !important;
+  color: #f6e9d5 !important;
+  box-shadow: 0 3px 0 #382a22, 0 8px 18px rgba(24, 16, 10, 0.28) !important;
+}
+
+:root[data-tema="aksam"] .btn-tema-yuzen:hover {
+  background: rgba(88, 68, 55, 0.94) !important;
+}
+
+/* Ana eylem butonları: yumuşak şeftali-turuncu */
 :root[data-tema="aksam"] .btn-ana:not(:disabled),
 :root[data-tema="aksam"] .btn-bil:not(:disabled) {
-  background: #f2be98 !important;
-  border-color: #d69d75 !important;
-  color: #4a2e20 !important;
-  box-shadow: 0 3px 0 #c98f68 !important;
+  background: var(--seftali) !important;
+  border-color: var(--seftali-koyu) !important;
+  color: #362116 !important;
+  box-shadow: 0 3px 0 #9f6746 !important;
 }
 
 :root[data-tema="aksam"] .btn-ana:hover:not(:disabled),
 :root[data-tema="aksam"] .btn-bil:hover:not(:disabled) {
-  background: #f6cba9 !important;
+  background: #eab28e !important;
 }
 
 :root[data-tema="aksam"] .btn-ana:disabled,
 :root[data-tema="aksam"] .btn-bil:disabled {
-  background: #d9c9bc !important;
-  border-color: #c2afa0 !important;
-  color: #877164 !important;
+  background: rgba(255, 240, 220, 0.14) !important;
+  border-color: rgba(244, 222, 190, 0.16) !important;
+  color: rgba(242, 228, 208, 0.45) !important;
   box-shadow: none !important;
 }
 
 :root[data-tema="aksam"] .btn-tehlike {
-  background: #efa9a2 !important;
-  border-color: #d2877f !important;
-  color: #4e2623 !important;
-  box-shadow: 0 4px 0 #c27870 !important;
+  background: #e5938a !important;
+  border-color: #bd6f66 !important;
+  color: #3b1c19 !important;
+  box-shadow: 0 3px 0 #a15c54 !important;
 }
 
 :root[data-tema="aksam"] .btn-tehlike:hover:not(:disabled) {
-  background: #f3b8b2 !important;
+  background: #eba49c !important;
 }
 
-:root[data-tema="aksam"] #ekran-oyun .btn-arac.aktif {
-  background: #f6dfa0 !important;
-  border-color: #d6b66d !important;
-  color: #4a3519 !important;
-  box-shadow: 0 2px 0 #c6a65d !important;
+/* --- ÜST ÇUBUK: Lobi / Kalem / Silgi / Renk / Tur Bitir (koyu kakao-cam!) --- */
+:root[data-tema="aksam"] #ekran-oyun .oyun-ust-cubuk {
+  background: var(--oyun-ust-bg) !important;
+  border-bottom: 1px solid rgba(239, 208, 132, 0.16) !important;
+  box-shadow: 0 6px 18px rgba(24, 16, 10, 0.22) !important;
 }
 
-:root[data-tema="aksam"] #ekran-oyun .btn-tur-bitir {
-  background: #f9ded9 !important;
-  border-color: #e2aba3 !important;
-  color: #9f463e !important;
+:root[data-tema="aksam"] #ekran-oyun .oyun-ust-cubuk .btn-kucuk,
+:root[data-tema="aksam"] #ekran-oyun .oyun-ust-cubuk .btn-arac {
+  background: rgba(255, 240, 214, 0.11) !important;
+  border: 1px solid rgba(244, 220, 186, 0.22) !important;
+  color: #f4e7d4 !important;
+  box-shadow: none !important;
 }
 
-:root[data-tema="aksam"] #ekran-oyun .btn-tur-bitir:hover {
-  background: #f6ccc5 !important;
-  border-color: #d4887e !important;
+:root[data-tema="aksam"] #ekran-oyun .oyun-ust-cubuk .btn-kucuk:hover,
+:root[data-tema="aksam"] #ekran-oyun .oyun-ust-cubuk .btn-arac:hover {
+  background: rgba(255, 240, 214, 0.20) !important;
+  border-color: rgba(239, 208, 132, 0.42) !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .oyun-ust-cubuk .renk-grubu {
+  border-left-color: rgba(244, 220, 186, 0.20) !important;
+  border-right-color: rgba(244, 220, 186, 0.20) !important;
+}
+
+/* Aktif araç (Kalem / Silgi): temiz bal sarısı vurgu */
+:root[data-tema="aksam"] #ekran-oyun .oyun-ust-cubuk .btn-arac.aktif,
+:root[data-tema="aksam"] #ekran-oyun .oyun-ust-cubuk .btn-arac.aktif:hover {
+  background: var(--bal) !important;
+  border-color: var(--bal-koyu) !important;
+  color: #3b281c !important;
+  box-shadow: 0 2px 8px rgba(239, 208, 132, 0.26) !important;
+}
+
+/* Tur Bitir: göze batmayan transparan mercan-cam */
+:root[data-tema="aksam"] #ekran-oyun .oyun-ust-cubuk .btn-tur-bitir {
+  background: rgba(233, 154, 144, 0.16) !important;
+  border-color: rgba(233, 154, 144, 0.42) !important;
+  color: #f8c4bc !important;
+  box-shadow: none !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .oyun-ust-cubuk .btn-tur-bitir:hover {
+  background: rgba(233, 154, 144, 0.28) !important;
+  border-color: rgba(245, 178, 168, 0.60) !important;
+}
+
+/* Oda & tur bilgi rozeti */
+:root[data-tema="aksam"] #ekran-oyun .oyun-bilgi {
+  background: rgba(38, 29, 23, 0.34) !important;
+  border-color: rgba(244, 220, 186, 0.15) !important;
+  color: #ebd9c3 !important;
+}
+
+/* Alt sayfa geçiş butonları & sayfa göstergesi de aynı koyu kakao-cam dilinde */
+:root[data-tema="aksam"] #ekran-oyun .defter-sayfa-cubugu .btn,
+:root[data-tema="aksam"] #ekran-oyun .defter-alt-araclar .btn {
+  background: rgba(255, 240, 214, 0.12) !important;
+  border: 1px solid rgba(244, 220, 186, 0.22) !important;
+  color: #f4e7d4 !important;
+  box-shadow: none !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .defter-sayfa-cubugu .btn:hover:not(:disabled),
+:root[data-tema="aksam"] #ekran-oyun .defter-alt-araclar .btn:hover:not(:disabled) {
+  background: rgba(255, 240, 214, 0.22) !important;
+  border-color: rgba(239, 208, 132, 0.42) !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .sayfa-gostergesi {
+  background: var(--oyun-cam-bg) !important;
+  border-color: var(--oyun-cam-kenar) !important;
+  color: #f4e7d4 !important;
+}
+
+/* --- AKSİYON ÇUBUĞU (koyu kakao-cam) --- */
+:root[data-tema="aksam"] #ekran-oyun .oyun-aksiyon-cubugu {
+  background: var(--oyun-cam-bg) !important;
+  border-color: var(--oyun-cam-kenar) !important;
+  box-shadow: 0 8px 22px rgba(24, 16, 10, 0.26) !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .oyun-ben-ozet {
+  background: rgba(255, 240, 214, 0.10) !important;
+  border-color: rgba(244, 220, 186, 0.18) !important;
+  color: #f2e4cf !important;
 }
 
 :root[data-tema="aksam"] .sira-gostergesi {
-  background: rgba(235, 219, 206, 0.90) !important;
-  border-color: #c7ae9b !important;
-  color: #5f4437 !important;
+  background: rgba(255, 240, 214, 0.10) !important;
+  border-color: rgba(244, 220, 186, 0.20) !important;
+  color: #ead8c0 !important;
 }
 
 :root[data-tema="aksam"] .sira-gostergesi.benim-siram {
-  background: #faecc2 !important;
-  border-color: #dec072 !important;
-  color: #523b18 !important;
+  background: rgba(239, 208, 132, 0.20) !important;
+  border-color: var(--bal) !important;
+  color: #fae6b4 !important;
 }
 
 :root[data-tema="aksam"] .sira-gostergesi.benim-siram .sira-etiket::before,
 :root[data-tema="aksam"] .sira-ilerleme-cubuk.benim-siram {
-  background: #deb95e !important;
+  background: var(--bal) !important;
 }
 
 :root[data-tema="aksam"] .sira-gostergesi.az-kaldi {
-  background: #f8d5cf !important;
-  border-color: #dc8e85 !important;
-  color: #5c2823 !important;
+  background: rgba(233, 154, 144, 0.22) !important;
+  border-color: var(--mercan) !important;
+  color: #fbd2cb !important;
 }
 
 :root[data-tema="aksam"] .sira-ilerleme-cubuk {
-  background: #e9a97c;
+  background: var(--seftali);
 }
 
 :root[data-tema="aksam"] .sira-ilerleme-cubuk.az-kaldi {
-  background: #de8a80 !important;
+  background: var(--mercan) !important;
 }
 
 :root[data-tema="aksam"] .sira-ilerleme-iz {
-  background: #dfd0c3 !important;
+  background: #3f3128 !important;
 }
 
-:root[data-tema="aksam"] .oyuncu-puan-rozet {
-  background: rgba(182, 146, 124, 0.22) !important;
-  border-color: rgba(154, 118, 96, 0.26) !important;
-  color: #5d4337 !important;
+:root[data-tema="aksam"] #ekran-oyun .btn-atla {
+  background: rgba(255, 240, 214, 0.11) !important;
+  border-color: rgba(244, 220, 186, 0.24) !important;
+  color: #f4e7d4 !important;
+  box-shadow: none !important;
 }
 
-:root[data-tema="aksam"] .oyuncu-durum-rozet.sira-aktif {
-  background: #f6dfa0 !important;
-  border-color: #d6b66d !important;
-  color: #4a3519 !important;
+:root[data-tema="aksam"] #ekran-oyun .btn-atla:hover:not(:disabled) {
+  background: rgba(255, 240, 214, 0.20) !important;
 }
 
-:root[data-tema="aksam"] .oyuncu-durum-rozet.sira-aktif.acil {
-  background: #efa9a2 !important;
-  border-color: #d2877f !important;
-  color: #4e2623 !important;
-}
-
+/* Açılır renk paleti: üst çubukla uyumlu sıcak kakao */
 :root[data-tema="aksam"] .renk-palet-popover {
-  background: #efe2d6 !important;
-  border-color: rgba(148, 110, 88, 0.28) !important;
-  color: #4a342a !important;
+  background: #4e3d33 !important;
+  border-color: rgba(244, 220, 186, 0.24) !important;
+  color: #f6ead8 !important;
 }
 
 :root[data-tema="aksam"] .palet-renk-btn.secili {
-  border-color: #efe2d6 !important;
-  box-shadow: 0 0 0 2.5px #c5845e !important;
+  border-color: #4e3d33 !important;
+  box-shadow: 0 0 0 2.5px var(--bal) !important;
 }
 
 :root[data-tema="aksam"] .palet-kalinlik-btn {
-  background: rgba(255, 250, 244, 0.62) !important;
-  border-color: rgba(148, 110, 88, 0.24) !important;
+  background: rgba(255, 240, 214, 0.09) !important;
+  border-color: rgba(244, 220, 186, 0.22) !important;
+  color: #f4e7d4 !important;
 }
 
 :root[data-tema="aksam"] .palet-kalinlik-btn.secili {
-  background: #f2be98 !important;
-  border-color: #d69d75 !important;
-  color: #4a2e20 !important;
+  background: var(--bal) !important;
+  border-color: var(--bal-koyu) !important;
+  color: #3b281c !important;
 }
 
+/* Modallar & Lobi ayarları */
 :root[data-tema="aksam"] .btn-defter-ayar-ac {
-  background: #f7ece1 !important;
-  border-color: rgba(182, 134, 98, 0.42) !important;
-  color: #593d30 !important;
+  background: #f2e6d9 !important;
+  border-color: rgba(168, 122, 92, 0.42) !important;
+  color: #4c3326 !important;
 }
 
 :root[data-tema="aksam"] .defter-tarz-kart {
@@ -4041,68 +4131,69 @@ html:not([data-tema="aksam"]) .oyuncu-durum-rozet.bildi {
 }
 
 :root[data-tema="aksam"] .defter-tarz-kart.secili {
-  border-color: #d99b72 !important;
-  box-shadow: 0 0 0 2px rgba(217, 155, 114, 0.30) !important;
+  border-color: var(--seftali-koyu) !important;
+  box-shadow: 0 0 0 2px rgba(227, 162, 122, 0.34) !important;
 }
 
 :root[data-tema="aksam"] .tahmin-kelime-listesi {
-  background: #e6d6c8 !important;
+  background: #dbc8b6 !important;
 }
 
 :root[data-tema="aksam"] .tahmin-kelime-btn.secili {
-  background: #f2be98 !important;
-  border-color: #cf936c !important;
-  color: #4a2e20 !important;
+  background: var(--seftali) !important;
+  border-color: var(--seftali-koyu) !important;
+  color: #362116 !important;
 }
 
 :root[data-tema="aksam"] .modal-arka {
-  background: rgba(74, 52, 42, 0.38) !important;
+  background: rgba(44, 30, 22, 0.54) !important;
 }
 
 :root[data-tema="aksam"] .alan select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237c5c4c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236c4e3e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
 }
 
+/* Akşam podyumu */
 :root[data-tema="aksam"] .podyum-sutun.birinci .podyum-blok {
-  color: #4a3519 !important;
-  border-color: #d9bc70 !important;
-  background: linear-gradient(180deg, #fae7b2 0%, #e7c97e 100%) !important;
+  color: #422e19 !important;
+  border-color: #cca95c !important;
+  background: linear-gradient(180deg, #f5df9f 0%, #e1c072 100%) !important;
 }
 
 :root[data-tema="aksam"] .podyum-sutun.ikinci .podyum-blok {
-  color: #47362e !important;
-  border-color: #ccb7a7 !important;
-  background: linear-gradient(180deg, #f2e8de 0%, #dac7b8 100%) !important;
+  color: #423229 !important;
+  border-color: #c2ae9d !important;
+  background: linear-gradient(180deg, #eee2d6 0%, #d4c0ae 100%) !important;
 }
 
 :root[data-tema="aksam"] .podyum-sutun.ucuncu .podyum-blok {
-  color: #4b2d20 !important;
-  border-color: #d7a07d !important;
-  background: linear-gradient(180deg, #f5caa6 0%, #e2a882 100%) !important;
+  color: #472a1d !important;
+  border-color: #c88f6c !important;
+  background: linear-gradient(180deg, #f0c09a 0%, #d89b74 100%) !important;
 }
 
-/* Standart 4 defter kapağı pastel sütlü kahve tonlarında */
+/* Standart 4 defter kapağı */
 :root[data-tema="aksam"] #ekran-oyun #defter-kabugu[data-defter-tarz="spiral"] {
-  background: linear-gradient(145deg, #c9a78c, #b49076);
+  background: linear-gradient(145deg, #ab886e, #8f6f58);
 }
 
 :root[data-tema="aksam"] #ekran-oyun #defter-kabugu[data-defter-tarz="lastikli"] {
-  background: linear-gradient(150deg, #ad8278, #946960);
+  background: linear-gradient(150deg, #8c665c, #704f46);
 }
 
 :root[data-tema="aksam"] #ekran-oyun #defter-kabugu[data-defter-tarz="dikisli"] {
-  background: linear-gradient(150deg, #b8a391, #a28d7b);
+  background: linear-gradient(150deg, #988371, #7f6c5c);
 }
 
 :root[data-tema="aksam"] #ekran-oyun #defter-kabugu[data-defter-tarz="pano"] {
   background:
     repeating-linear-gradient(90deg,
-      rgba(255, 244, 230, 0.08) 0 18px,
-      rgba(122, 82, 58, 0.06) 18px 34px),
-    linear-gradient(150deg, #c59b78, #ac815f);
+      rgba(255, 240, 222, 0.06) 0 18px,
+      rgba(82, 52, 34, 0.08) 18px 34px),
+    linear-gradient(150deg, #a67f5f, #886346);
 }
 
-/* ---------- 3) TÜM DEFTERLERDE ORTAK GECE YAPRAĞI & KOYU KAHVE YAZILAR ---------- */
+/* ---------- 3) TÜM DEFTERLERDE ORTAK AKŞAM YAPRAĞI & KOYU KAHVE YAZILAR ---------- */
 :root[data-tema="aksam"] #ekran-oyun #defter-kabugu .defter-sayfa {
   background: #d4c6b4 !important;
   border-color: rgba(84, 60, 44, 0.30) !important;
@@ -4219,15 +4310,13 @@ html:not([data-tema="aksam"]) .oyuncu-durum-rozet.bildi {
   gap: 0.75rem !important;
 }
 
-#ekran-oyun .oyun-ust-cubuk,
-:root[data-tema="aksam"] #ekran-oyun .oyun-ust-cubuk {
+#ekran-oyun .oyun-ust-cubuk {
   background: var(--oyun-ust-bg) !important;
   border-bottom: 1px solid var(--oyun-cam-kenar) !important;
   box-shadow: none !important;
 }
 
-#ekran-oyun .oyun-aksiyon-cubugu,
-:root[data-tema="aksam"] #ekran-oyun .oyun-aksiyon-cubugu {
+#ekran-oyun .oyun-aksiyon-cubugu {
   background: var(--oyun-cam-bg) !important;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -4235,10 +4324,6 @@ html:not([data-tema="aksam"]) .oyuncu-durum-rozet.bildi {
   border-radius: 22px !important;
   box-shadow: 0 6px 18px rgba(32, 24, 18, 0.08) !important;
   padding: 0.44rem 0.8rem 0.62rem !important;
-}
-
-:root[data-tema="aksam"] #ekran-oyun .oyun-aksiyon-cubugu {
-  box-shadow: 0 8px 20px rgba(74, 48, 34, 0.14) !important;
 }
 
 /* ---------- 5) YUVARLAK / HAP (CAPSULE) OYUNCU ROZETLERİ ---------- */
@@ -4262,29 +4347,84 @@ html:not([data-tema="aksam"]) .oyuncu-durum-rozet.bildi {
   box-shadow: 0 3px 10px rgba(24, 20, 16, 0.07) !important;
 }
 
-:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart {
-  box-shadow: 0 4px 12px rgba(74, 48, 34, 0.12) !important;
-}
-
 #ekran-oyun .oyuncu-kart.ben {
   border-color: var(--kahve) !important;
 }
 
-:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben {
-  background: rgba(248, 237, 226, 0.94) !important;
-  border-color: #df9e72 !important;
+/* Akşam modunda koyu kakao-cam kapsüller ve bal sarısı vurgular */
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart {
+  background: rgba(78, 61, 50, 0.80) !important;
+  border-color: rgba(244, 220, 186, 0.18) !important;
+  box-shadow: 0 4px 14px rgba(24, 16, 10, 0.24) !important;
 }
 
-:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart.sirada {
-  background: #fbf0d1 !important;
-  border-color: #dec072 !important;
-  box-shadow: 0 0 0 3px rgba(246, 223, 160, 0.45), 0 8px 18px rgba(74, 48, 34, 0.16) !important;
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart .oyuncu-lakap {
+  color: #f8eedf !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart .oyuncu-kelime {
+  background: rgba(255, 240, 214, 0.12) !important;
+  border-color: rgba(244, 220, 186, 0.18) !important;
+  color: #f0dec6 !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben {
+  background: rgba(94, 73, 59, 0.86) !important;
+  border-color: rgba(239, 208, 132, 0.65) !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben .oyuncu-kelime {
+  background: var(--bal) !important;
+  border-color: rgba(164, 126, 48, 0.45) !important;
+  color: #3b281c !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben.bildi .oyuncu-kelime {
+  background: var(--seftali) !important;
+  border-color: rgba(154, 96, 62, 0.45) !important;
+  color: #362116 !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart.sirada:not(.sirada-acil) {
+  background: rgba(112, 86, 62, 0.88) !important;
+  border-color: var(--bal) !important;
+  box-shadow: 0 0 0 2.5px rgba(239, 208, 132, 0.28), 0 8px 18px rgba(24, 16, 10, 0.30) !important;
 }
 
 :root[data-tema="aksam"] #ekran-oyun .oyuncu-kart.sirada.sirada-acil {
-  background: #f9ddd8 !important;
-  border-color: #e2978f !important;
-  box-shadow: 0 0 0 3px rgba(239, 169, 162, 0.42), 0 8px 18px rgba(74, 48, 34, 0.16) !important;
+  background: rgba(114, 68, 62, 0.90) !important;
+  border-color: var(--mercan) !important;
+  box-shadow: 0 0 0 2.5px rgba(233, 154, 144, 0.28), 0 8px 18px rgba(24, 16, 10, 0.30) !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-puan-rozet {
+  background: rgba(255, 240, 214, 0.10) !important;
+  border-color: rgba(244, 220, 186, 0.16) !important;
+  color: #e6d3ba !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-durum-rozet.bildi {
+  background: rgba(227, 162, 122, 0.22) !important;
+  border-color: rgba(227, 162, 122, 0.45) !important;
+  color: #f9dac2 !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-durum-rozet.elendi {
+  background: rgba(233, 154, 144, 0.20) !important;
+  border-color: rgba(233, 154, 144, 0.42) !important;
+  color: #f9c8c0 !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-durum-rozet.sira-aktif {
+  background: var(--bal) !important;
+  border-color: var(--bal-koyu) !important;
+  color: #3b281c !important;
+}
+
+:root[data-tema="aksam"] #ekran-oyun .oyuncu-durum-rozet.sira-aktif.acil {
+  background: var(--mercan) !important;
+  border-color: #c97b72 !important;
+  color: #3b1c19 !important;
 }
 
 #ekran-oyun .oyuncu-kart.cevrimdisi::after {
@@ -4300,7 +4440,7 @@ html:not([data-tema="aksam"]) .oyuncu-durum-rozet.bildi {
   width: 44px !important;
   height: 44px !important;
   border-width: 2.5px !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14) !important;
 }
 
 #ekran-oyun .oyuncu-kart .oyuncu-lakap {
@@ -4321,18 +4461,6 @@ html:not([data-tema="aksam"]) .oyuncu-durum-rozet.bildi {
   border-radius: 999px !important;
   transform: none !important;
   box-shadow: none !important;
-}
-
-:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben .oyuncu-kelime {
-  background: #f6dfa0 !important;
-  border-color: rgba(182, 142, 62, 0.40) !important;
-  color: #4a3519 !important;
-}
-
-:root[data-tema="aksam"] #ekran-oyun .oyuncu-kart.ben.bildi .oyuncu-kelime {
-  background: #f2be98 !important;
-  border-color: rgba(178, 114, 72, 0.42) !important;
-  color: #4a2e20 !important;
 }
 
 #ekran-oyun .oyuncu-kart .oyuncu-puan-satiri {
@@ -4412,10 +4540,10 @@ html:not([data-tema="aksam"]) .oyuncu-durum-rozet.bildi {
 
 :root[data-tema="aksam"] #ekran-oyun #defter-kabugu {
   box-shadow:
-    0 2px 0 rgba(255, 248, 238, 0.30) inset,
-    0 -3px 0 rgba(94, 62, 46, 0.20) inset,
-    0 12px 22px rgba(74, 48, 34, 0.18),
-    0 28px 48px rgba(74, 48, 34, 0.20) !important;
+    0 1px 0 rgba(255, 244, 224, 0.16) inset,
+    0 -3px 0 rgba(28, 18, 12, 0.28) inset,
+    0 14px 26px rgba(24, 16, 10, 0.34),
+    0 30px 52px rgba(24, 16, 10, 0.38) !important;
 }
 
 #ekran-oyun .defter-sayfa {
@@ -4495,8 +4623,8 @@ html:not([data-tema="aksam"]) #ekran-oyun #defter-kabugu[data-defter-tarz="yapra
   }
 }
 
-/* Alt sayfa göstergesi zeminle bütünleşsin */
-#ekran-oyun .sayfa-gostergesi {
+/* Gündüz alt sayfa göstergesi */
+html:not([data-tema="aksam"]) #ekran-oyun .sayfa-gostergesi {
   background: var(--oyun-cam-bg) !important;
   border-color: var(--oyun-cam-kenar) !important;
   border-style: solid !important;
