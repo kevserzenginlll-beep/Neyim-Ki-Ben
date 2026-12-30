@@ -3461,7 +3461,7 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] {
 
 /* Yapraklar: gradient ve eski kahveyi tamamen sıfırla */
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa {
-  background: #c8c3ba !important;
+  background: #e3dfd9 !important;
   border-color: rgba(74, 88, 94, 0.24) !important;
   color: #2f2c28 !important;
 }
@@ -3502,7 +3502,7 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-s
 }
 
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .kutu-cerceve {
-  stroke: rgba(152, 135, 113, 0.18) !important;
+  stroke: rgb(16, 16, 163) !important;
 }
 
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .kutu-carpi {
