@@ -3351,14 +3351,18 @@ h3,
   box-shadow: 0 12px 28px rgba(34, 52, 60, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
-/* Akşam modunda kapak gözü yormasın */
-[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] {
-  background-color: #314148;
+/* Akşam modunda kapak: dokulu koyu gece mavisi */
+html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] {
+  background-color: #213d47 !important;
   background-image:
-    linear-gradient(rgba(22, 30, 34, 0.62), rgba(16, 22, 26, 0.7)),
-    url("assets/defterler/dismavi.jpg");
+    linear-gradient(rgba(22, 54, 66, 0.62), rgba(14, 36, 46, 0.70)),
+    url("assets/defterler/dismavi.jpg") !important;
+  background-size: auto, 240px !important;
+  background-repeat: repeat !important;
+  background-position: 0 0, 0 0 !important;
+  border-color: #355866 !important;
+  box-shadow: 0 12px 28px rgba(8, 18, 24, 0.48), inset 0 1px 0 rgba(190, 224, 236, 0.22) !important;
 }
-
 /* Sayfaların alt kısmında 5'li karakter şeridi için yer aç */
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa:not(.bos-sayfa) {
   position: relative;
