@@ -173,9 +173,6 @@ let baglantiDinleyiciKapat = null;
 let odadanCikiyorum = false;
 let yenidenEkleniyor = false;
 let sonCizilenOyunId = null;
-sonBilenOyunId = null;
-oncekiBilenSet = new Set();
-yeniBilenBaslangic = {};
 let sonBilenOyunId = null;
 let oncekiBilenSet = new Set();
 let yeniBilenBaslangic = {};
@@ -803,6 +800,7 @@ function kelimeIsaretToggle(kelimeIndex, sayfaIndex, hucreEl) {
   }
   defterYerelKaydet();
 }
+
 function aktifKalemRengi(renk) {
   const ham = renk || "#39281d";
   const aksamMi = document.documentElement.dataset.tema === "aksam";
@@ -811,6 +809,7 @@ function aktifKalemRengi(renk) {
   }
   return ham;
 }
+
 function canvasCizimUygula(ctx, genislik, yukseklik, cizgiler) {
   ctx.clearRect(0, 0, genislik, yukseklik);
   if (!cizgiler || !cizgiler.length) return;
@@ -825,12 +824,12 @@ function canvasCizimUygula(ctx, genislik, yukseklik, cizgiler) {
 
     if (cizgi.mod === "silgi") {
       ctx.globalCompositeOperation = "destination-out";
-      const gosterRenk = aktifKalemRengi(cizgi.renk);
-      ctx.strokeStyle = gosterRenk;
-      ctx.fillStyle = gosterRenk;
+      ctx.strokeStyle = "rgba(0,0,0,1)";
+      ctx.fillStyle = "rgba(0,0,0,1)";
       ctx.lineWidth = 22;
     } else {
       ctx.globalCompositeOperation = "source-over";
+      const gosterRenk = aktifKalemRengi(cizgi.renk);
       ctx.strokeStyle = gosterRenk;
       ctx.fillStyle = gosterRenk;
       ctx.lineWidth = 2.6;
@@ -910,7 +909,7 @@ function imlecGuncelle(imlec, px, py) {
   imlec.className = `defter-imlec ${defterDurum.arac}`;
   imlec.style.left = `${px}px`;
   imlec.style.top = `${py}px`;
-  imlec.style.borderColor = imlec.style.borderColor = defterDurum.arac === "kalem" ? aktifKalemRengi(defterDurum.renk) : "";
+  imlec.style.borderColor = defterDurum.arac === "kalem" ? aktifKalemRengi(defterDurum.renk) : "";
 }
 
 function silgiIleKutuSil(clientX, clientY, canvas, sayfaIndex) {
@@ -1023,6 +1022,7 @@ function canvasOlaylariBagla(canvas, imlec, sayfaIndex) {
     if (!ciziliyor) imlec.hidden = true;
   });
 }
+
 function sayfaElemaniOlustur(sayfaIndex, tarafSinifi) {
   const sayfa = document.createElement("div");
   sayfa.className = `defter-sayfa ${tarafSinifi}`;
@@ -1128,10 +1128,12 @@ function defterCiz(yon = "") {
   } else {
     kabuk.appendChild(sayfaElemaniOlustur(gorunenler[0], "sol-sayfa"));
   }
+
   if (yon === "ileri" || yon === "geri") {
     const sinif = yon === "ileri" ? "sayfa-gecis-ileri" : "sayfa-gecis-geri";
     kabuk.querySelectorAll(".defter-sayfa").forEach((s) => s.classList.add(sinif));
   }
+
   const gosterge = document.getElementById("defter-sayfa-gostergesi");
   const btnOnceki = document.getElementById("btn-sayfa-onceki");
   const btnSonraki = document.getElementById("btn-sayfa-sonraki");
@@ -1289,6 +1291,9 @@ function odaDurumunuSifirla() {
   durum.sira = { oyuncuId: "", turNo: 0, siraNo: 0, baslangicZamani: 0, bitisZamani: 0 };
   durum.ben = null;
   sonCizilenOyunId = null;
+  sonBilenOyunId = null;
+  oncekiBilenSet = new Set();
+  yeniBilenBaslangic = {};
   sonZamanAsimiSiraNo = -1;
   sonOtoGecisSiraNo = -1;
   seciliTahminKelime = "";
@@ -2116,28 +2121,6 @@ function oyunSonuCiz() {
     btnLobi.textContent = "Kurucu bekleniyor...";
   }
 }
-siralamaListesiOlustur(
-  document.getElementById("oyun-sonu-siralama"),
-  siralama,
-  (o) => {
-    const parcalar = [];
-    for (let t = 1; t <= durum.toplamTur; t++) {
-      const p = durum.turGecmisi?.[t]?.[o.id]?.puan ?? 0;
-      parcalar.push(`T${t}: ${puanFormat(p)}`);
-    }
-    return parcalar.join(" · ");
-  }
-);
-
-const btnLobi = document.getElementById("btn-oyun-sonu-lobi");
-if (kurucuMu()) {
-  btnLobi.disabled = false;
-  btnLobi.textContent = "Yeni Oyun (Lobi)";
-} else {
-  btnLobi.disabled = true;
-  btnLobi.textContent = "Kurucu bekleniyor...";
-}
-}
 
 // ---------------- TAHMİN MODALI ----------------
 function tahminListesiniCiz() {
@@ -2181,6 +2164,7 @@ function tahminListesiniCiz() {
     gonderBtn.textContent = `"${seciliTahminKelime}" Tahmin Et`;
   }
 }
+
 function tahminSonucEfektiGoster(dogruMu) {
   const sonucAlani = document.getElementById("tahmin-sonuc-alani");
   if (!sonucAlani) return;
@@ -2221,6 +2205,7 @@ function tahminSonucEfektiGoster(dogruMu) {
     setTimeout(() => katman.remove(), 1800);
   }
 }
+
 function tahminModaliniAc() {
   if (!durum.ben || durum.odaAsama !== "oyun") return;
   if (!siraBendeMi()) return;
@@ -2417,11 +2402,6 @@ document.getElementById("btn-tahmin-gonder").addEventListener("click", async () 
         : `Kelimen "${gercek}"!`;
       kapatBtn.textContent = "Harika";
       tahminSonucEfektiGoster(true);
-      baslikEl.textContent = "Doğru Bildin!";
-      detayEl.textContent = benimKayit
-        ? `Kelimen "${gercek}". Bu turda ${benimKayit.sira}. bildin ve +${puanFormat(benimKayit.puan)} puan kazandın!`
-        : `Kelimen "${gercek}"!`;
-      kapatBtn.textContent = "Harika";
     } else {
       await update(ref(db, `odalar/${durum.odaKodu}/oyuncular/${benimId}`), {
         turDurum: "yanlis",
@@ -2443,10 +2423,6 @@ document.getElementById("btn-tahmin-gonder").addEventListener("click", async () 
         `"${tahmin}" değildi. Bu tur +${puanFormat(YANLIS_PUANI)} puan aldın; gerçek kelimen tur bitince açılacak!`;
       kapatBtn.textContent = "Tamam";
       tahminSonucEfektiGoster(false);
-      baslikEl.textContent = "Yanlış Tahmin";
-      detayEl.textContent =
-        `"${tahmin}" değildi. Bu tur +${puanFormat(YANLIS_PUANI)} puan aldın; gerçek kelimen tur bitince açılacak!`;
-      kapatBtn.textContent = "Tamam";
     }
   } catch (err) {
     console.error("Tahmin gönderme hatası:", err);
@@ -2829,6 +2805,7 @@ document.getElementById("btn-cikis-onayla").addEventListener("click", async () =
     odadanCik();
   }
 });
+
 temaHazirla();
 // Sayfa açıldığında açık kalmış oda varsa otomatik geri bağlan
 otomatikOdaKontrol();
