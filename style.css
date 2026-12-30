@@ -3461,7 +3461,7 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] {
 
 /* Yapraklar: gradient ve eski kahveyi tamamen sıfırla */
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa {
-  background: #aca495 !important;
+  background: #d2c9ba !important;
   border-color: rgba(74, 88, 94, 0.24) !important;
   color: #2f2c28 !important;
 }
@@ -3498,7 +3498,7 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-s
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime-metin,
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime-no,
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-not-alani {
-  color: #2f2c28 !important;
+  color: #413d38e5 !important;
 }
 
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .kutu-cerceve {
@@ -3506,7 +3506,7 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-s
 }
 
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .kutu-carpi {
-  stroke: #ac3535a7 !important;
+  stroke: #ac3535b1 !important;
 }
 
 /* Not sayfası çizgileri */
