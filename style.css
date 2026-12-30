@@ -3325,101 +3325,20 @@ h3,
     linear-gradient(150deg, #5c3e26, #3e2817);
 }
 
-/* ===== YENİ DEFTER TARZI: MAVİ DOKULU (ASSET DENEMESİ) ===== */
+/* ===== MAVİ DOKULU DEFTER (TEMİZ VE DÜZELTİLMİŞ) ===== */
 
 /* Seçim kartındaki küçük önizleme */
 .tarz-onizleme-mavi_neseli {
-  background-color: #9ab3bc;
+  background-color: #7d9aa5;
   background-image:
-    linear-gradient(rgba(165, 196, 206, 0.25), rgba(105, 138, 150, 0.35)),
-    url("assets/defterler/dismavi.jpg");
-  background-size: auto, 90px;
-  background-repeat: repeat;
-}
-
-.tarz-onizleme-mavi_neseli .onizleme-detay {
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  bottom: 7px;
-  height: 12px;
-  background: url("assets/defterler/hareket.png") center bottom / contain no-repeat;
-  mix-blend-mode: multiply;
-  opacity: 0.75;
-}
-
-/* Oyun ekranı: Mavi dokulu dış kapak */
-#defter-kabugu[data-defter-tarz="mavi_neseli"] {
-  border-radius: 16px;
-  padding: 12px;
-  background-color: #96b0b9;
-  background-image:
-    linear-gradient(rgba(170, 202, 212, 0.28), rgba(110, 146, 158, 0.38)),
-    url("assets/defterler/dismavi.jpg");
-  background-size: auto, 240px;
-  background-repeat: repeat;
-  box-shadow: 0 12px 28px rgba(34, 52, 60, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-
-/* Akşam modunda kapak: dokulu koyu gece mavisi */
-html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] {
-  background-color: #213d47 !important;
-  background-image:
-    linear-gradient(rgba(22, 54, 66, 0.62), rgba(14, 36, 46, 0.70)),
-    url("assets/defterler/dismavi.jpg") !important;
-  background-size: auto, 240px !important;
-  background-repeat: repeat !important;
-  background-position: 0 0, 0 0 !important;
-  border-color: #355866 !important;
-  box-shadow: 0 12px 28px rgba(8, 18, 24, 0.48), inset 0 1px 0 rgba(190, 224, 236, 0.22) !important;
-}
-
-/* Sayfaların alt kısmında 5'li karakter şeridi için yer aç */
-#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa:not(.bos-sayfa) {
-  position: relative;
-  padding-bottom: 62px;
-}
-
-#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa:not(.bos-sayfa)::after {
-  content: "";
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 6px;
-  height: 50px;
-  background: url("assets/defterler/hareket.png") center bottom / contain no-repeat;
-  mix-blend-mode: multiply;
-  opacity: 0.6;
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* Not sayfasında biraz daha belirgin görünsün */
-#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa-not::after {
-  opacity: 0.82;
-}
-
-/* Akşam modunda karakter şeridi */
-[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa:not(.bos-sayfa)::after {
-  mix-blend-mode: normal;
-  opacity: 0.55;
-  filter: brightness(0.92);
-}
-
-/* ===== MAVİ DOKULU DEFTER (MAT VE SAKİN VERSİYON) ===== */
-
-/* Seçim kartındaki küçük önizleme */
-.tarz-onizleme-mavi_neseli {
-  background-color: #6f8d98;
-  background-image:
-    linear-gradient(rgba(104, 134, 146, 0.56), rgba(82, 110, 122, 0.64)),
+    linear-gradient(rgba(142, 170, 180, 0.45), rgba(114, 144, 156, 0.54)),
     url("assets/defterler/dismavi.jpg");
   background-size: auto, 90px;
   background-repeat: repeat;
 }
 
 .tarz-onizleme-mavi_neseli .onizleme-sayfa {
-  background: #e3ddd3;
+  background: #f5f3ee;
 }
 
 .tarz-onizleme-mavi_neseli .onizleme-detay {
@@ -3433,21 +3352,21 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] {
   opacity: 0.72;
 }
 
-/* Dış kapak: gündüz (dokuyu yumuşatan mat mavi-gri perde) */
+/* Dış kapak: gündüz (sabah daha ferah mavi-gri) */
 #defter-kabugu[data-defter-tarz="mavi_neseli"] {
   border-radius: 16px;
   padding: 12px;
-  background-color: #6f8d98 !important;
+  background-color: #7d9aa5 !important;
   background-image:
-    linear-gradient(rgba(106, 136, 148, 0.58), rgba(82, 110, 122, 0.66)),
+    linear-gradient(rgba(142, 170, 180, 0.45), rgba(114, 144, 156, 0.54)),
     url("assets/defterler/dismavi.jpg") !important;
   background-size: auto, 260px !important;
   background-repeat: repeat !important;
-  border-color: #5d7b87 !important;
-  box-shadow: 0 12px 26px rgba(28, 42, 48, 0.24), inset 0 1px 0 rgba(235, 244, 247, 0.32) !important;
+  border-color: #64828e !important;
+  box-shadow: 0 12px 26px rgba(28, 42, 48, 0.22), inset 0 1px 0 rgba(240, 247, 250, 0.4) !important;
 }
 
-/* Dış kapak: akşam (göz yormayan mat koyu petrol mavisi) */
+/* Dış kapak: akşam (beğendiğin koyu petrol mavisi) */
 html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] {
   background-color: #243b44 !important;
   background-image:
@@ -3459,67 +3378,89 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] {
   box-shadow: 0 12px 28px rgba(8, 16, 20, 0.45), inset 0 1px 0 rgba(185, 212, 222, 0.16) !important;
 }
 
-/* Yapraklar: gradient ve eski kahveyi tamamen sıfırla */
+/* Yaprak: gündüz ferah kırık beyaz */
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa {
-  background: #e3dfd9 !important;
-  border-color: rgba(74, 88, 94, 0.24) !important;
-  color: #2f2c28 !important;
+  background: #f5f3ee !important;
+  border-color: rgba(74, 88, 94, 0.22) !important;
+  color: #3b3732 !important;
 }
 
+/* Yaprak: akşam beğendiğin taş beji */
 html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa {
   background: #c8c3ba !important;
   border-color: rgba(34, 48, 54, 0.35) !important;
-  color: #262421a1 !important;
+  color: #2f2a25 !important;
 }
 
-/* İçteki kahverengi kalan alanları şeffaf yap */
+/* İç katmanları şeffaf yap (eski kahve arka plan görünmesin) */
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-baslik,
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-cizim-alani,
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime-izgara {
   background: transparent !important;
 }
 
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-baslik {
+  border-bottom-color: rgba(75, 59, 47, 0.28) !important;
+}
+
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime {
   background: transparent !important;
   border-color: rgba(68, 76, 80, 0.16) !important;
-  color: #2f2c28 !important;
+  color: #3b3732 !important;
 }
 
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime:hover {
-  background: rgba(82, 110, 122, 0.10) !important;
+  background: rgba(82, 110, 122, 0.09) !important;
 }
 
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime.elendi {
-  background: rgba(82, 110, 122, 0.06) !important;
-  color: rgba(47, 44, 40, 0.44) !important;
+  background: rgba(82, 110, 122, 0.05) !important;
 }
 
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-baslik,
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime-metin,
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime-no,
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-not-alani {
-  color: #413d38e5 !important;
+  color: #3b3732 !important;
 }
 
-#defter-kabugu[data-defter-tarz="mavi_neseli"] .kutu-cerceve {
-  stroke: rgb(16, 16, 163) !important;
+/* Üzeri çizilen kelimeler tekrar belirgin şekilde soluklaşsın */
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime.elendi .defter-kelime-metin {
+  color: rgba(59, 55, 50, 0.48) !important;
+  text-decoration-color: rgba(172, 53, 53, 0.65);
+}
+
+/* Kare kutular: gündüz ve gece içi tamamen renksiz, dış hat koyu kahve */
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .kutu-cerceve,
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime.elendi .kutu-cerceve,
+html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .kutu-cerceve,
+html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-kelime.elendi .kutu-cerceve {
+  fill: transparent !important;
+  stroke: #4b3b2f !important;
 }
 
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .kutu-carpi {
   stroke: #ac3535b1 !important;
 }
 
-/* Not sayfası çizgileri */
+/* Not sayfası çizgileri & akşam modunda okunabilir Temizle butonu */
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-not-alani {
-  background-image: repeating-linear-gradient(to bottom,
-      transparent 0,
-      transparent 29px,
-      rgba(154, 75, 75, 0.349) 29px,
-      rgba(154, 75, 75, 0.37) 30px) !important;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 29px,
+    rgba(154, 75, 75, 0.35) 29px,
+    rgba(154, 75, 75, 0.37) 30px
+  ) !important;
 }
 
 #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-not-alani::placeholder {
-  color: rgba(47, 44, 40, 0.48) !important;
+  color: rgba(59, 55, 50, 0.48) !important;
+}
+
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .btn-not-temizle {
+  color: #7c362c !important;
+  border-color: rgba(124, 54, 44, 0.38) !important;
 }
 
 /* Karakter şeridi */
@@ -3542,7 +3483,7 @@ html[data-tema="aksam"] #defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-s
   z-index: 2;
 }
 
-#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa-not::after {
+#defter-kabugu[data-defter-tarz="mavi_neseli"] .defter-sayfa.defter-sayfa-not::after {
   opacity: 0.80;
 }
 
