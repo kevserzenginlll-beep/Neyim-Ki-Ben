@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ben Kimim?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -54,13 +57,27 @@
     <header class="oyun-ust-cubuk">
       <div class="ust-arac-satiri" role="toolbar" aria-label="Çıkış ve çizim araçları">
         <button id="btn-lobiye-don" class="btn btn-kucuk" type="button">← Çık</button>
-        <button id="btn-arac-kalem" class="btn-arac aktif" type="button">Kalem</button>
-        <button id="btn-arac-silgi" class="btn-arac" type="button">Silgi</button>
+
+        <button id="btn-arac-kalem" class="btn-arac" type="button" aria-pressed="false" title="Çizim kalemini aç / kapat">
+          <svg class="arac-ikon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 20h4L19.5 8.5a2.12 2.12 0 0 0-3-3L5 17v3Z" />
+            <path d="M13.5 6.5l4 4" />
+          </svg>
+          <span>Kalem</span>
+        </button>
+
+        <button id="btn-arac-silgi" class="btn-arac" type="button" aria-pressed="false" title="Silgiyi aç / kapat">
+          <svg class="arac-ikon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 20H7L3 16a2 2 0 0 1 0-2.83l9.17-9.17a2 2 0 0 1 2.83 0l5 5a2 2 0 0 1 0 2.83L11.83 20" />
+            <path d="M8.5 11.5l5 5" />
+          </svg>
+          <span>Silgi</span>
+        </button>
 
         <div class="arac-grup renk-grubu" aria-label="Kalem rengi">
-          <button class="btn-renk secili" type="button" data-renk="#1f2937" style="--renk:#1f2937" aria-label="Siyah"></button>
-          <button class="btn-renk" type="button" data-renk="#c84b31" style="--renk:#c84b31" aria-label="Kırmızı"></button>
-          <button class="btn-renk" type="button" data-renk="#2563eb" style="--renk:#2563eb" aria-label="Mavi"></button>
+          <button class="btn-renk secili" type="button" data-renk="#39281d" style="--renk:#39281d" aria-label="Koyu Kahve"></button>
+          <button class="btn-renk" type="button" data-renk="#b24331" style="--renk:#b24331" aria-label="Kiremit Kırmızısı"></button>
+          <button class="btn-renk" type="button" data-renk="#3c6e47" style="--renk:#3c6e47" aria-label="Adaçayı Yeşili"></button>
         </div>
 
         <button id="btn-defter-geri-al" class="btn-arac" type="button">Geri Al</button>
@@ -90,7 +107,7 @@
 
         <div class="oyun-aksiyon-butonlar">
           <button id="btn-sirayi-atla" class="btn btn-atla" type="button" disabled>Sırayı Atla</button>
-          <button id="btn-kelime-bil" class="btn btn-bil" type="button">Kelimeyi Bil</button>
+          <button id="btn-kelime-bil" class="btn btn-bil" type="button" disabled>Sıranı Bekle</button>
         </div>
 
         <div class="sira-ilerleme-iz" aria-hidden="true">
@@ -107,8 +124,7 @@
       </div>
 
       <div class="defter-alt-araclar">
-        <button id="btn-ofset-toggle" class="btn-arac aktif" type="button" title="Telefonda parmağın ucu örtmemesi için çizgiyi biraz yukarıdan çizer">Ofset: Açık</button>
-        <button id="btn-defter-temizle" class="btn-arac" type="button">Temizle</button>
+        <button id="btn-defter-temizle" class="btn-arac" type="button">Sayfayı Temizle</button>
       </div>
     </div>
   </section>
@@ -171,7 +187,7 @@
         </div>
 
         <div class="ayar-ikili">
-         <label class="alan">
+          <label class="alan">
             <span>Kişi Sınırı</span>
             <select id="kur-kisi-siniri">
               <option value="4">4 Kişi</option>
@@ -300,8 +316,9 @@
       <ol class="bilgi-listesi">
         <li>Odayı kuran kişi kişi sınırını, kelime havuzunu, kelime sayısını, <strong>tur sayısını</strong> ve <strong>sıra süresini</strong> belirler.</li>
         <li>Oyun başlayınca herkes arkadaşlarının kelimesini görür; kendi kelimesi <strong>???</strong> olarak gizlenir.</li>
-        <li>Sıra sana geldiğinde seçilen süre içinde sorunu sor; istersen <strong>Sırayı Atla</strong> ile hemen sonraki oyuncuya geç.</li>
-        <li>Hazır olunca <strong>Kelimeyi Bil</strong> butonundan tahminini yap. İlk bilen <strong>11 puan</strong>, sonraki bilenler sırasıyla <strong>9, 7, 5, 4, 3, 2, 1</strong>; yanlış bilen o tur <strong>0.5 puan</strong> alır.</li>
+        <li>Defterdeki kelimelerin üzerine dokunup kutucuğuna çarpı atabilir ya da üstten <strong>Kalem</strong> butonunu açıp doğrudan çizebilirsin.</li>
+        <li><strong>Sadece sıra sendeyken</strong> sorunu sorabilir, <strong>Sırayı Atla</strong> diyebilir veya <strong>Kelimeyi Bil</strong> ile tahminini yapabilirsin.</li>
+        <li>İlk bilen <strong>23 puan</strong>, sonraki bilenler sırasıyla <strong>21, 19, 17, 15, 13, 11, 9, 7, 6, 5, 4, 3, 2, 1</strong>; yanlış bilen o tur <strong>0.5 puan</strong> alır. Yanlışlıkla çıkarsan aynı oda kodu ve aynı isimle oyun sırasında geri katılabilirsin.</li>
       </ol>
       <button class="btn btn-ikincil tam-genislik" type="button" data-kapat>Anladım</button>
     </div>
