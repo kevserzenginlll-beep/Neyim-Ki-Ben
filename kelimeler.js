@@ -24,26 +24,18 @@ export const KELIME_HAVUZLARI = {
     ],
 
     "Kitaplar": [
-        "Suç ve Ceza", "Sefiller", "Küçük Prens", "1984", "Hayvan Çiftliği",
-        "Simyacı", "Şeker Portakalı", "Kürk Mantolu Madonna", "Çalıkuşu", "Tutunamayanlar",
-        "Saatleri Ayarlama Enstitüsü", "İnce Memed", "Aşk-ı Memnu", "Mai ve Siyah", "Araba Sevdası",
-        "Eylül", "Yaban", "Kiralık Konak", "Sinekli Bakkal", "Ateşten Gömlek",
-        "Kuyucaklı Yusuf", "İçimizdeki Şeytan", "Bereketli Topraklar Üzerinde", "Huzur", "Anayurt Oteli",
-        "Aylak Adam", "Puslu Kıtalar Atlası", "Kırmızı Pazartesi", "Yüzyıllık Yalnızlık", "Dönüşüm",
-        "Dava", "Satranç", "Bilinmeyen Bir Kadının Mektubu", "Korku", "Olağanüstü Bir Gece",
-        "Beyaz Diş", "Martin Eden", "Fareler ve İnsanlar", "Gazap Üzümleri", "İnci",
-        "Bülbülü Öldürmek", "Çavdar Tarlasında Çocuklar", "Muhteşem Gatsby", "Yaşlı Adam ve Deniz", "Çanlar Kimin İçin Çalıyor",
-        "Aşk ve Gurur", "Jane Eyre", "Uğultulu Tepeler", "Frankenstein", "Dracula",
-        "Dorian Gray'in Portresi", "Büyük Umutlar", "Oliver Twist", "İki Şehrin Hikayesi", "Monte Cristo Kontu",
-        "Üç Silahşorlar", "Don Kişot", "Hamlet", "Romeo ve Juliet", "Macbeth",
-        "Moby Dick", "Robinson Crusoe", "Gulliver'in Gezileri", "Alice Harikalar Diyarında", "Tom Sawyer",
-        "Anna Karenina", "Savaş ve Barış", "Karamazov Kardeşler", "Budala", "Yeraltından Notlar",
-        "Baba", "Yüzüklerin Efendisi", "Hobbit", "Harry Potter", "Dune",
-        "Cesur Yeni Dünya", "Fahrenheit 451", "Uçurtma Avcısı", "Benim Adım Kırmızı", "Kar",
-        "Masumiyet Müzesi", "Serenad", "Sırça Köşk", "Veba", "Yabancı",
-        "Vadideki Zambak", "Goriot Baba", "Madame Bovary", "Genç Werther'in Acıları", "Faust",
-        "İnsan Ne İle Yaşar", "Palto", "Ölü Canlar", "Babalar ve Oğullar", "Çizgili Pijamalı Çocuk",
-        "Körlük", "Siddhartha", "Bozkırkurdu", "Momo", "Sofie'nin Dünyası",
+        "Zeytin(kedi)", "Prenses(kedi)", "Meloş(kedi)", "Sedat(kedi)", "Şeker(kedi)",
+        "Sümük(kedi)", "Adem Hoca", "Sabri Abi", "Ziyat", "Meryem", "hafsa", "kevser", "Nebiye", "Osman",
+        "sarıgül(inek)", "Horoz", "Kurt(köpek)", "kıtmir(köpek)", "Karşıki ev", "Hocanın Atölyesi", "Camii",
+        "Ahmet Hoca", "Gülsüme", "Hişam", "Sare", "Ahmet Yasir", "İsa", "Mahmut Abi", "Gülsüm", "İslam",
+        "Fatma Zengin", "İskorden", "Hocanın Atolyesi", "Nuri Amca", "Sucuksu(kedi)",
+        "Bilal", "Cemalettin", "Mehmet Selim", "Çorap(kedi)", "Zizil(kedi)", "",
+        "Atölyeci", "Pembe ev", "Yukarki Camii", "Musa Kurt", "Asiye Kurt",
+        "Halil Amca", "Larhanlı Yenge", "Bakkal Mustafa", "Şafak Hoca", "Safinaz", "Zilif Abla",
+        "Enes Zengin", "Fatma Abla(gül)", "Zekeriya Gül", "Kartopu(kedi)", "Patik(kedi)",
+        "Duman(kedi)", "Rercep(civciv)", "Kınalı(inek)", "", "Dönek", "Aysel Abla", "Recep Abi",
+        
+
     ],
 
     "Nesneler": [
